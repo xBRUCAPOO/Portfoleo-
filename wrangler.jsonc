@@ -1,8 +1,0 @@
-// Configuración de Wrangler: publica el sitio estático como Worker con assets
-{
-  "name": "portfolio", // Nombre del Worker: tiene que coincidir con el nombre del proyecto en Cloudflare
-  "compatibility_date": "2026-12-01", // Fecha de compatibilidad del runtime de Workers
-  "assets": {
-    "directory": "./" // Carpeta que se publica: la raíz, donde está el index.html
-  }
-}
