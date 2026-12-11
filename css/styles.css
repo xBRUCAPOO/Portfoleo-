@@ -1,0 +1,1017 @@
+/* =====================================================================
+   css/styles.css — ESTILOS GLOBALES (se cargan en TODAS las páginas)
+   Temática: futurista roja / BO3 / Absolute Solver
+
+   REGLA DEL PROYECTO
+   - Aquí va lo que se usa en 2 o más páginas (navbar, botones, footer...).
+   - Lo que solo usa una página va en su propio css/<pagina>.css
+     (index.css, redes.css, proyectos.css, habilidades.css, 404.css).
+
+   ÍNDICE
+    1. Variables (colores, fuentes, tiempos)
+    2. Reset y base
+    3. Accesibilidad (sr-only, skip-link, foco)
+    4. Fondo animado (scanlines, línea de escaneo, partículas, canvas)
+    5. Iconos Material Symbols
+    6. Scrollbar
+    7. Animación de entrada (reveal) y texto descifrado
+    8. Navbar (enlace activo, botón CONTACTAR, barra de progreso, menú móvil)
+    9. Secciones y títulos
+   10. Botones
+   11. Tarjetas base (.tile) con brillo que sigue al mouse
+   12. Texto glitch y marca
+   13. Páginas de estado (EN PROCESO y 404) + terminal
+   14. Footer
+   15. Controles flotantes (SFX/FX y volver arriba)
+   16. Keyframes
+   17. Modo "reducir efectos"
+   18. Transición entre páginas
+   19. Responsive
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. VARIABLES
+   QUÉ ES:       Todos los valores que se repiten (colores, fuentes, tiempos).
+   CÓMO FUNCIONA: Se usan como var(--nombre) en el resto del CSS.
+   CÓMO MODIFICAR: Cambia un valor aquí y cambia en TODA la web.
+   ===================================================================== */
+:root {
+  /* — Rojos — */
+  --red:        #e60012;               /* principal: bordes, líneas, fondos, textos GRANDES */
+  --red-bright: #ff1a2e;               /* acentos y brillos */
+  --red-dim:    #8b0000;               /* rojo apagado: bordes en reposo */
+  --red-glow:   rgba(230, 0, 18, 0.35);/* resplandor (sombras) */
+  --red-text:   #ff3347;               /* rojo SOLO para texto pequeño (contraste 4.8:1 o más) */
+
+  /* — Negros y grises de fondo — */
+  --black:   #000000;
+  --black-1: #0a0a0a;
+  --black-2: #111111;
+  --black-3: #1a1a1a;
+  --black-4: #222222;
+  --grey:    #333333;                  /* SOLO bordes y líneas (nunca para texto) */
+
+  /* — Textos — */
+  --white:      #f0f0f0;
+  --text-muted: #8a8a8a;               /* texto secundario (contraste 5.0:1 o más) */
+  --text-faint: #7a7a7a;               /* texto tenue: footer, placeholders (4.6:1) */
+
+  /* — Colores de apoyo — */
+  --code-keyword:  #ff79c6;
+  --code-string:   #f1fa8c;
+  --orange:        #b77400;            /* nivel Intermedio */
+  --green:         #009c22;            /* nivel Experto */
+  --online-green:  #00ff88;            /* estado "Activo" */
+
+  /* — Fuentes — */
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-hud:  'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+
+  /* — Tiempos y curvas de animación (un solo lugar para toda la web) —
+       --ease-out: arranca rápido y frena suave (sensación fluida).
+       Para animaciones más lentas, sube las duraciones.             */
+  --ease-out:    cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-flip:   cubic-bezier(0.5, 0.1, 0.2, 1);
+  --dur-fast:    0.2s;
+  --dur:         0.35s;
+  --dur-reveal:  0.7s;
+
+  /* — Medidas — */
+  --nav-h: 3.75rem;
+}
+
+
+/* =====================================================================
+   2. RESET Y BASE
+   ===================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;   /* los enlaces #seccion se deslizan en vez de saltar */
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--black-1);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; }
+[hidden] { display: none !important; }   /* el atributo hidden siempre gana */
+
+
+/* =====================================================================
+   3. ACCESIBILIDAD
+   ===================================================================== */
+
+/* Oculto a la vista pero leído por lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* "Saltar al contenido": invisible hasta que se navega con Tab */
+.skip-link {
+  position: fixed;
+  top: 0.6rem; left: 0.6rem;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  background: var(--red);
+  color: #fff;
+  font-family: var(--font-hud);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  transform: translateY(-250%);
+  transition: transform var(--dur) var(--ease-out);
+}
+.skip-link:focus { transform: none; }
+
+/* Anillo de foco visible SOLO al navegar con teclado */
+:focus-visible {
+  outline: 2px solid var(--red-bright);
+  outline-offset: 3px;
+}
+
+::selection { background: var(--red); color: #fff; }   /* color al seleccionar texto */
+
+
+/* =====================================================================
+   4. FONDO ANIMADO
+   QUÉ ES:        Capas decorativas detrás del contenido.
+   CÓMO FUNCIONA: - body::before  = scanlines (rayas tipo monitor CRT)
+                  - body::after   = línea roja que baja por la pantalla
+                  - #matrix-canvas y .particle los crea js/script.js
+   CÓMO MODIFICAR: opacidades aquí; cantidad/velocidad en js/script.js.
+   ===================================================================== */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent, transparent 2px,
+    rgba(0, 0, 0, 0.07) 2px, rgba(0, 0, 0, 0.07) 4px
+  );
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, rgba(230, 0, 18, 0.4), transparent);
+  animation: scan-line 6s linear infinite;   /* sube la duración para hacerla más lenta */
+}
+
+#matrix-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  opacity: 0.13;           /* intensidad de la lluvia de código (0 a 1) */
+  pointer-events: none;
+}
+
+.particle {
+  position: fixed;
+  z-index: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 4px rgba(230, 0, 18, 0.5);
+  animation: float-particle 8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+
+/* =====================================================================
+   5. ICONOS (Material Symbols Outlined)
+   Uso:  <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+   OJO:  cada icono nuevo hay que agregarlo a &icon_names= en el <link> de
+         Google Fonts de los HTML (ver README, sección "Agregar un icono").
+   ===================================================================== */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 200, 'GRAD' 0, 'opsz' 24;
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1;
+  user-select: none;
+}
+
+
+/* =====================================================================
+   6. SCROLLBAR
+   ===================================================================== */
+* { scrollbar-width: thin; scrollbar-color: var(--red) var(--black); }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--black-2); border-left: 1px solid var(--black-3); }
+::-webkit-scrollbar-thumb { background: var(--red-dim); }
+::-webkit-scrollbar-thumb:hover { background: var(--red-bright); box-shadow: 0 0 8px var(--red-glow); }
+::-webkit-scrollbar-corner { background: var(--black); }
+
+
+/* =====================================================================
+   7. ANIMACIÓN DE ENTRADA (.mw2-reveal) Y TEXTO DESCIFRADO
+   QUÉ ES:        Los elementos aparecen subiendo y con fundido al entrar en pantalla.
+   CÓMO FUNCIONA: 1) .mw2-reveal los deja invisibles (solo si hay JavaScript).
+                  2) js/script.js usa IntersectionObserver: al entrar en pantalla
+                     agrega .mw2-active y arranca la animación reveal-up.
+                  3) Se usa "animation" y no "transition" a propósito: así NO choca
+                     con los efectos hover de las tarjetas (ese era un bug antiguo
+                     que anulaba los retrasos escalonados).
+   CÓMO USARLO:   Añade class="mw2-reveal" a cualquier elemento.
+                  Retraso manual: mw2-delay-1 … mw2-delay-5.
+                  Efecto de texto descifrado: añade también el atributo data-decipher.
+                  Los grupos de tarjetas se escalonan solos (ver js/script.js).
+   CÓMO MODIFICAR: --dur-reveal (velocidad) y el translateY de reveal-up (distancia).
+   ===================================================================== */
+@media (scripting: enabled) {
+  .mw2-reveal:not(.mw2-active) { opacity: 0; }
+}
+.mw2-active {
+  animation: reveal-up var(--dur-reveal) var(--ease-out) var(--reveal-delay, 0s) backwards;
+}
+
+.mw2-delay-1 { --reveal-delay: 0.08s; }
+.mw2-delay-2 { --reveal-delay: 0.18s; }
+.mw2-delay-3 { --reveal-delay: 0.30s; }
+.mw2-delay-4 { --reveal-delay: 0.44s; }
+.mw2-delay-5 { --reveal-delay: 0.58s; }
+
+.decipher-char { color: var(--red-bright); }   /* letra "en descifrado" */
+
+
+/* =====================================================================
+   8. NAVBAR
+   QUÉ ES:        Barra fija superior, igual en todas las páginas.
+   CÓMO FUNCIONA: - La sección en la que estás se marca en BLANCO con una línea roja
+                    debajo: js/script.js pone aria-current en el enlace activo
+                    (en index al hacer scroll; en otras páginas va escrito en el HTML).
+                  - .is-scrolled (la pone el JS al bajar) la hace más compacta.
+                  - .scroll-progress (la crea el JS) es la línea roja que crece al bajar.
+                  - Menú hamburguesa: desde 1100px de ancho hacia abajo (ver sección 19).
+   CÓMO MODIFICAR: color activo → .nav-link[aria-current]; botón CONTACTAR → .nav-cta.
+   ===================================================================== */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.85rem 2rem;
+  background: rgba(0, 0, 0, 0.85);
+  border-bottom: 1px solid var(--red-dim);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: padding var(--dur) var(--ease-out), background var(--dur), border-color var(--dur), box-shadow var(--dur);
+}
+.navbar.is-scrolled {
+  padding-block: 0.55rem;
+  background: rgba(0, 0, 0, 0.94);
+  border-bottom-color: var(--red);
+  box-shadow: 0 2px 20px rgba(230, 0, 18, 0.2);
+}
+
+/* Logo (es un enlace al inicio) */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  font-family: var(--font-hud);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: var(--white);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-logo-sep   { color: var(--white); }
+.nav-logo-small { color: var(--red-bright); font-size: 0.5rem; letter-spacing: 1em; }
+
+.nav-menu { flex: 1; display: flex; justify-content: flex-end; }
+.nav-links { list-style: none; display: flex; gap: clamp(1rem, 2vw, 2rem); }
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 0.35rem 0;
+  font-family: var(--font-hud);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--dur) var(--ease-out);
+}
+/* Línea roja inferior: crece desde la izquierda */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0; bottom: -2px;
+  height: 2px;
+  background: var(--red-bright);
+  box-shadow: 0 0 8px var(--red-bright);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--dur) var(--ease-out);
+}
+.nav-link:hover { color: var(--red-text); }
+.nav-link:hover::after { transform: scaleX(1); }
+/* SECCIÓN ACTIVA: texto blanco + línea roja (va después de :hover para ganarle) */
+.nav-link[aria-current] { color: var(--white); }
+.nav-link[aria-current]::after { transform: scaleX(1); }
+
+/* Acciones de la derecha: botón CONTACTAR + hamburguesa */
+.nav-actions { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+
+/* Botón CONTACTAR — el único botón relleno de la web, por eso destaca.
+   Hoy lleva a Instagram. Para cambiar el destino: cambia el href en los HTML. */
+.nav-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  overflow: hidden;
+  font-family: var(--font-hud);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: #fff;                       /* blanco puro sobre rojo = contraste 4.8:1 */
+  text-decoration: none;
+  background: var(--red);
+  border: 1px solid var(--red-bright);
+  animation: cta-pulse 3s ease-out infinite;
+  transition: background var(--dur), transform var(--dur) var(--ease-out), box-shadow var(--dur);
+}
+.nav-cta .material-symbols-outlined { font-size: 1rem; }
+/* Destello que cruza el botón al pasar el mouse */
+.nav-cta::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: -60%;
+  width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+}
+.nav-cta:hover {
+  background: var(--red-bright);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px var(--red-glow);
+}
+.nav-cta:hover::before { animation: cta-shine 0.7s var(--ease-out); }
+.nav-cta:active { transform: translateY(0) scale(0.97); }
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid var(--red-dim);
+  color: var(--red-text);
+  cursor: pointer;
+  padding: 4px 6px;
+  transition: border-color var(--dur), color var(--dur);
+}
+.nav-toggle:hover { border-color: var(--red-bright); color: var(--red-bright); }
+.nav-toggle .material-symbols-outlined { font-size: 1.4rem; }
+
+/* Barra de progreso de scroll (la crea script.js dentro del navbar).
+   --scroll va de 0 a 1 y lo actualiza el JS. */
+.scroll-progress {
+  position: absolute;
+  left: 0; bottom: -1px;
+  width: 100%; height: 2px;
+  background: linear-gradient(to right, var(--red-dim), var(--red-bright));
+  box-shadow: 0 0 8px var(--red-glow);
+  transform: scaleX(var(--scroll, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
+
+
+/* =====================================================================
+   9. SECCIONES Y TÍTULOS
+   ===================================================================== */
+.section {
+  position: relative;
+  z-index: 2;                  /* por encima del fondo animado */
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 7rem 4rem 4rem;
+}
+
+.section-header { margin-bottom: 3rem; text-align: center; }
+
+.section-tag {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: var(--red-text);
+}
+
+.section-title {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-hud);
+  font-size: clamp(1.7rem, 5vw, 3.5rem);
+  letter-spacing: 0.3em;
+  color: var(--white);
+  text-shadow: 0 0 20px var(--red-glow);
+}
+
+.section-line {
+  width: 100px; height: 2px;
+  margin: 1rem auto 0;
+  background: linear-gradient(to right, transparent, var(--red), transparent);
+  box-shadow: 0 0 12px var(--red-glow);
+}
+.section-line.mw2-active { animation-name: reveal-line; }   /* la línea se "dibuja" desde el centro */
+
+
+/* =====================================================================
+   10. BOTONES (.btn)
+   QUÉ ES:        Botón de contorno rojo con relleno que sube al pasar el mouse
+                  y efecto glitch encima.
+   CÓMO FUNCIONA: - ::before = relleno rojo que sube desde abajo.
+                  - ::after  = copia del texto (atributo data-text) que "tiembla".
+                  - Si el texto del botón cambia por JS, actualiza también data-text.
+   CÓMO USARLO:   <a class="btn" href="..." data-text="[ TEXTO ]">[ TEXTO ]</a>
+   CÓMO MODIFICAR: color de relleno → background del ::before.
+   ===================================================================== */
+.btn {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding: 0.75rem 1.8rem;
+  overflow: hidden;
+  font-family: var(--font-hud);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: var(--white);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--red);
+  cursor: pointer;
+  transition: color var(--dur) var(--ease-out), border-color var(--dur), transform var(--dur-fast) var(--ease-out);
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  z-index: -1;
+  width: 100%; height: 0;
+  background: var(--red-bright);     /* el texto negro sobre #ff1a2e da contraste 5.4:1 */
+  transition: height var(--dur) var(--ease-out);
+}
+.btn:hover::before { height: 100%; }
+.btn:hover { color: var(--black); border-color: var(--red-bright); }
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn[data-text]::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--red-bright);
+  pointer-events: none;
+  clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);   /* invisible hasta el hover */
+}
+.btn[data-text]:hover::after { animation: glitch-clip 0.4s steps(1) infinite; }
+
+.btn-icon { font-size: 1rem; }
+
+
+/* =====================================================================
+   11. TARJETAS BASE (.tile)
+   QUÉ ES:        Tarjeta oscura reutilizable: la usan las habilidades (index)
+                  y las redes (Redes.html). Cada página le añade lo suyo.
+   CÓMO FUNCIONA: - ::before = línea roja superior que crece al pasar el mouse.
+                  - ::after  = brillo radial que sigue al mouse (--mx / --my los
+                    actualiza js/script.js; solo en dispositivos con mouse).
+                  - Hijos: .tile-icon (caja del icono), .tile-name, .tile-caption.
+   CÓMO MODIFICAR: intensidad del brillo → rgba(...) del ::after.
+   ===================================================================== */
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.5rem 1rem;
+  overflow: hidden;
+  color: var(--white);
+  text-decoration: none;
+  background: linear-gradient(135deg, var(--black-2), var(--black-3));
+  border: 1px solid var(--grey);
+  transition: border-color var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out);
+}
+.tile::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 2px;
+  background: var(--red);
+  box-shadow: 0 0 10px var(--red-glow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.5s var(--ease-out);
+}
+.tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(230, 0, 18, 0.16), transparent 65%);
+  transition: opacity var(--dur);
+}
+@media (hover: hover) {
+  .tile:hover {
+    transform: translateY(-4px);
+    border-color: var(--red-dim);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  }
+  .tile:hover::before { transform: scaleX(1); }
+  .tile:hover::after  { opacity: 1; }
+}
+
+.tile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px; height: 64px;
+  background: var(--black-1);
+  border: 1px solid var(--grey);
+  transition: border-color var(--dur), box-shadow var(--dur);
+}
+@media (hover: hover) {
+  .tile:hover .tile-icon { border-color: var(--red); box-shadow: 0 0 12px var(--red-glow); }
+}
+.tile-icon img { width: 30px; height: 30px; object-fit: contain; }
+
+.tile-name {
+  font-family: var(--font-hud);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--white);
+}
+.tile-caption {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+
+/* =====================================================================
+   12. TEXTO GLITCH Y MARCA
+   ===================================================================== */
+/* Marca: "x BRUCA" + "P.O.O." en rojo.   <span class="poo">P.O.O.</span> */
+.poo { color: var(--red-bright); }
+/* Versión neón con parpadeo (títulos grandes) */
+.poo-neon {
+  display: inline-block;   /* necesario para poder moverla con transform (glitch del JS) */
+  color: var(--red-bright);
+  text-shadow: 0 0 10px var(--red-bright), 0 0 30px var(--red-glow), 0 0 60px var(--red-glow);
+  animation: flicker 4s infinite;
+}
+
+/* Texto con copias de colores desplazadas.  Requiere data-text="mismo texto". */
+.glitch-text { position: relative; display: inline-block; }
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+}
+.glitch-text::before {
+  left: -2px;
+  color: var(--red-bright);
+  opacity: 0.7;
+  clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%);
+  animation: glitch-a 3s infinite steps(1);
+}
+.glitch-text::after {
+  left: 2px;
+  color: var(--red-dim);
+  opacity: 0.6;
+  clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%);
+  animation: glitch-b 2.5s infinite steps(1);
+}
+
+.cursor-blink { color: var(--red-bright); animation: blink 1s step-end infinite; }
+
+/* Esquinas decorativas estilo HUD */
+.hud-corner { position: absolute; width: 40px; height: 40px; pointer-events: none; z-index: 1; }
+.hud-tl { top: 5rem;    left: 1rem;  border-top: 2px solid var(--red);    border-left: 2px solid var(--red); }
+.hud-tr { top: 5rem;    right: 1rem; border-top: 2px solid var(--red);    border-right: 2px solid var(--red); }
+.hud-bl { bottom: 1rem; left: 1rem;  border-bottom: 2px solid var(--red); border-left: 2px solid var(--red); }
+.hud-br { bottom: 1rem; right: 1rem; border-bottom: 2px solid var(--red); border-right: 2px solid var(--red); }
+
+
+/* =====================================================================
+   13. PÁGINAS DE ESTADO (EN PROCESO y 404) + TERMINAL
+   QUÉ ES:        Pantalla centrada con título grande, texto, un "log" de terminal
+                  que se escribe solo y botones. La usan Proyectos, Habilidades y 404.
+   CÓMO FUNCIONA: - La palabra gigante de fondo sale de la variable --watermark,
+                    que define el CSS de cada página:  :root { --watermark: "PROYECTOS"; }
+                  - Las líneas del terminal las escribe js/<pagina>.js con typeLines().
+   ===================================================================== */
+.status-page {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.2rem;
+  min-height: 100vh;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8rem 4rem 5rem;
+  overflow: hidden;
+}
+.status-page::before {                      /* palabra gigante de fondo */
+  content: var(--watermark, '');
+  position: absolute;
+  right: 2rem; bottom: 1rem;
+  z-index: -1;
+  font-family: var(--font-hud);
+  font-size: clamp(2.5rem, 9vw, 7.5rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(230, 0, 18, 0.18);
+  pointer-events: none;
+  user-select: none;
+}
+.status-title {
+  font-family: var(--font-hud);
+  font-size: clamp(2rem, 8vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: 0.05em;
+}
+.status-text { max-width: 640px; font-size: 1.15rem; line-height: 1.6; color: var(--text-muted); }
+.status-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.8rem; }
+
+/* Caja tipo terminal */
+.terminal-log {
+  width: 100%;
+  max-width: 640px;
+  min-height: 7.5em;                 /* reserva el alto para que no "salte" al escribirse */
+  padding: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  color: var(--text-muted);
+  background: rgba(0, 0, 0, 0.35);
+  border-left: 2px solid var(--red-dim);
+}
+.terminal-log:empty { display: none; }    /* sin JavaScript no se escribe: no deja una caja vacía */
+.terminal-log .ok  { color: var(--online-green); }
+.terminal-log .err { color: var(--red-text); }
+
+
+/* =====================================================================
+   14. FOOTER
+   ===================================================================== */
+.footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 2.5rem 2rem 1.5rem;
+  text-align: center;
+  background: var(--black);
+}
+.footer-line {
+  width: 100%; height: 1px;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(to right, transparent, var(--red), transparent);
+  box-shadow: 0 0 12px var(--red-glow);
+}
+.footer-copy {
+  font-family: var(--font-hud);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+}
+.footer-bracket { color: var(--text-faint); }
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 1.6rem;
+  list-style: none;
+}
+.footer-links a {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--dur);
+}
+.footer-links a:hover { color: var(--red-text); }
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--text-faint);
+}
+.footer-icon { font-size: 0.9rem; color: var(--red-dim); animation: blink 2s step-end infinite; }
+
+
+/* =====================================================================
+   15. CONTROLES FLOTANTES (los crea js/script.js)
+   QUÉ ES:        - .dock: interruptores [SFX] y [FX] abajo a la izquierda.
+                  - .back-to-top: botón [↑] abajo a la derecha (aparece al bajar).
+   CÓMO MODIFICAR: posición → left/right/bottom; cuándo aparece el botón ↑ → js/script.js.
+   ===================================================================== */
+.dock {
+  position: fixed;
+  left: 1rem; bottom: 1rem;
+  z-index: 90;
+  display: flex;
+  gap: 0.5rem;
+}
+.dock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  background: rgba(0, 0, 0, 0.75);
+  border: 1px solid var(--grey);
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: color var(--dur), border-color var(--dur), transform var(--dur-fast) var(--ease-out);
+}
+.dock-btn .material-symbols-outlined { font-size: 1rem; }
+.dock-btn:hover { color: var(--white); border-color: var(--red-dim); }
+.dock-btn:active { transform: scale(0.95); }
+.dock-btn[aria-pressed="true"] { color: var(--white); border-color: var(--red-dim); }
+.dock-state { color: var(--red-text); }
+.dock-btn[aria-pressed="true"] .dock-state { color: var(--online-green); }
+
+.back-to-top {
+  position: fixed;
+  right: 1rem; bottom: 1rem;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem; height: 2.6rem;
+  color: var(--red-text);
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid var(--red-dim);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), border-color var(--dur), box-shadow var(--dur);
+}
+.back-to-top.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+.back-to-top:hover { border-color: var(--red-bright); box-shadow: 0 0 14px var(--red-glow); }
+.back-to-top:active { transform: scale(0.94); }
+
+
+/* =====================================================================
+   16. KEYFRAMES (todas las animaciones en un solo lugar)
+   ===================================================================== */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes reveal-line {
+  from { opacity: 0; transform: scaleX(0); }
+  to   { opacity: 1; transform: scaleX(1); }
+}
+@keyframes flicker {
+  0%, 96%, 100% { opacity: 1; }
+  97% { opacity: 0.4; }
+  98% { opacity: 1; }
+  99% { opacity: 0.2; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50%      { transform: translateX(-50%) translateY(8px); }
+}
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes scan-line {                 /* usa transform (más fluido que animar "top") */
+  0%   { transform: translateY(-2px);  opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+@keyframes float-particle {
+  0%   { transform: translate(0, 0);       opacity: 0.3; }
+  25%  { transform: translate(10px, -30px); opacity: 0.8; }
+  50%  { transform: translate(-10px, -60px); opacity: 0.5; }
+  75%  { transform: translate(15px, -30px); opacity: 0.9; }
+  100% { transform: translate(0, 0);       opacity: 0.3; }
+}
+@keyframes cta-pulse {                 /* aro rojo que se expande en el botón CONTACTAR */
+  0%   { box-shadow: 0 0 0 0 rgba(230, 0, 18, 0.55); }
+  70%  { box-shadow: 0 0 0 12px rgba(230, 0, 18, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(230, 0, 18, 0); }
+}
+@keyframes cta-shine {
+  from { left: -60%; }
+  to   { left: 130%; }
+}
+@keyframes nav-item-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes glitch-a {
+  0%, 100% { clip-path: polygon(0 20%, 100% 20%, 100% 40%, 0 40%); transform: translate(-2px, 0); }
+  25%      { clip-path: polygon(0 55%, 100% 55%, 100% 70%, 0 70%); transform: translate(2px, 0); }
+  50%      { clip-path: polygon(0 5%, 100% 5%, 100% 15%, 0 15%);   transform: translate(0, 0); }
+  75%      { clip-path: polygon(0 80%, 100% 80%, 100% 95%, 0 95%); transform: translate(-1px, 0); }
+}
+@keyframes glitch-b {
+  0%, 100% { clip-path: polygon(0 60%, 100% 60%, 100% 80%, 0 80%); transform: translate(2px, 0); }
+  33%      { clip-path: polygon(0 30%, 100% 30%, 100% 50%, 0 50%); transform: translate(-2px, 0); }
+  66%      { clip-path: polygon(0 70%, 100% 70%, 100% 85%, 0 85%); transform: translate(1px, 0); }
+}
+@keyframes glitch-clip {
+  0%   { clip-path: polygon(0 10%, 100% 10%, 100% 30%, 0 30%);  transform: translate(-3px); }
+  25%  { clip-path: polygon(0 50%, 100% 50%, 100% 70%, 0 70%);  transform: translate(3px); }
+  50%  { clip-path: polygon(0 80%, 100% 80%, 100% 100%, 0 100%); transform: translate(-2px); }
+  75%  { clip-path: polygon(0 0, 100% 0, 100% 20%, 0 20%);      transform: translate(2px); }
+  100% { clip-path: polygon(0 10%, 100% 10%, 100% 30%, 0 30%);  transform: translate(0); }
+}
+
+
+/* =====================================================================
+   17. MODO "REDUCIR EFECTOS"
+   QUÉ ES:        Apaga lluvia de código, partículas, scanlines y animaciones decorativas.
+   CÓMO FUNCIONA: js/script.js pone la clase .reduce-effects en <html> cuando:
+                  - el dispositivo pide "menos movimiento" (accesibilidad), o
+                  - la persona pulsa el interruptor [FX] (se recuerda su elección).
+   CÓMO MODIFICAR: agrega aquí cualquier animación que quieras que se apague.
+   ===================================================================== */
+.reduce-effects body::before,
+.reduce-effects body::after,
+.reduce-effects #matrix-canvas,
+.reduce-effects .particle { display: none; }
+
+.reduce-effects *,
+.reduce-effects *::before,
+.reduce-effects *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+.reduce-effects .mw2-reveal { opacity: 1 !important; }   /* todo visible sin animar */
+
+
+/* =====================================================================
+   18. TRANSICIÓN ENTRE PÁGINAS
+   QUÉ ES:        Al pasar de una página a otra (mismo sitio) hay un fundido suave
+                  en vez de un corte brusco.
+   CÓMO FUNCIONA: API "View Transitions" del navegador (Chrome/Edge/Safari recientes;
+                  en los demás simplemente no hay fundido, todo sigue funcionando).
+   CÓMO MODIFICAR: duración abajo; para quitarlo borra el bloque @view-transition.
+   ===================================================================== */
+@view-transition { navigation: auto; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.3s; }
+
+
+/* =====================================================================
+   19. RESPONSIVE
+   Puntos de corte usados en toda la web:
+     ≥1920 pantalla muy grande · ≥1440 grande · ≤1100 menú hamburguesa
+     ≤768 móvil/tablet vertical · ≤520 móvil chico
+   ===================================================================== */
+
+/* — Menú hamburguesa (≤1100px): los 6 enlaces + CONTACTAR ya no caben en línea — */
+@media (max-width: 1100px) {
+  .navbar { padding-inline: 1.2rem; gap: 0.8rem; }
+  .nav-menu { justify-content: flex-start; }
+  .nav-toggle { display: flex; }
+  .nav-actions { margin-left: auto; }
+
+  /* El menú desplegable se anima con opacidad + desplazamiento (no con display:none) */
+  .nav-links {
+    position: absolute;
+    top: 100%; left: 0; right: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    padding: 0.5rem 0 1rem;
+    background: rgba(0, 0, 0, 0.97);
+    border-bottom: 1px solid var(--red-dim);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), visibility 0s linear var(--dur);
+  }
+  .nav-links.open {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition-delay: 0s;
+  }
+  .nav-links li { width: 100%; text-align: center; }
+  .nav-link { padding: 0.9rem 0.5rem; font-size: 0.8rem; }
+  .nav-link::after { left: 0.5rem; right: 0.5rem; }
+  /* los enlaces entran uno tras otro al abrir el menú */
+  .nav-links.open li { animation: nav-item-in 0.4s var(--ease-out) backwards; }
+  .nav-links.open li:nth-child(2) { animation-delay: 0.04s; }
+  .nav-links.open li:nth-child(3) { animation-delay: 0.08s; }
+  .nav-links.open li:nth-child(4) { animation-delay: 0.12s; }
+  .nav-links.open li:nth-child(5) { animation-delay: 0.16s; }
+  .nav-links.open li:nth-child(6) { animation-delay: 0.20s; }
+}
+
+/* — Móvil / tablet vertical — */
+@media (max-width: 768px) {
+  .section { padding: 5.5rem 1.2rem 3rem; }
+  .status-page { padding: 6.5rem 1.2rem 4rem; align-items: center; text-align: center; }
+  .status-page::before { right: 50%; transform: translateX(50%); }
+  .hud-corner { width: 20px; height: 20px; }
+  .dock-label { display: none; }        /* solo icono + estado para ahorrar espacio */
+}
+
+/* — Móvil chico — */
+@media (max-width: 520px) {
+  .nav-logo { font-size: 0.85rem; }
+  .nav-logo-sep, .nav-logo-small { display: none; }
+  .nav-cta { padding: 0.45rem 0.7rem; font-size: 0.62rem; letter-spacing: 0.1em; }
+  .btn { padding: 0.7rem 1.1rem; font-size: 0.72rem; letter-spacing: 0.12em; }
+  .hud-tl, .hud-tr { top: 4.6rem; }
+}
+
+/* — Móvil muy chico (≤380px, ej. iPhone SE antiguo de 320px) — */
+@media (max-width: 380px) {
+  .navbar { padding-inline: 0.8rem; gap: 0.5rem; }
+  .nav-logo { font-size: 0.78rem; }
+  .nav-cta { padding: 0.45rem 0.55rem; letter-spacing: 0.06em; }
+  .section-title { font-size: 1.5rem; letter-spacing: 0.18em; }
+}
+
+/* — Pantallas grandes — */
+@media (min-width: 1440px) {
+  .section { max-width: 1400px; padding: 7rem 5rem 5rem; }
+}
+@media (min-width: 1920px) {
+  html { font-size: 18px; }
+  .section { max-width: 1700px; padding: 8rem 6rem 6rem; }
+  .nav-link { font-size: 0.8rem; }
+  .nav-logo { font-size: 1.1rem; }
+}

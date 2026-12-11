@@ -1,0 +1,350 @@
+# x BRUCAP.O.O. — Portfolio
+
+Portfolio personal con estética HUD futurista (rojo y negro). Es una página **estática**: HTML + CSS + JavaScript puro, sin frameworks ni paso de compilación. Se publica en **Cloudflare Pages**: <https://portfolio-5cu.pages.dev>
+
+> Versión actual: **V 1.2.0** (el texto está fijo en el footer de cada HTML).
+
+---
+
+## Índice
+
+1. [Estructura del proyecto](#1-estructura-del-proyecto)
+2. [Probarlo en tu computadora](#2-probarlo-en-tu-computadora)
+3. [Guía rápida: cómo cambiar cosas](#3-guía-rápida-cómo-cambiar-cosas)
+4. [Qué se hizo en esta versión](#4-qué-se-hizo-en-esta-versión)
+5. [Carga y calidad (Lighthouse)](#5-carga-y-calidad-lighthouse)
+6. [Contraste de colores](#6-contraste-de-colores)
+7. [Protección anti-spam: qué cubre y qué no](#7-protección-anti-spam-qué-cubre-y-qué-no)
+8. [Pendiente en el código](#8-pendiente-en-el-código)
+9. [Pendiente FUERA del código (paso a paso)](#9-pendiente-fuera-del-código-paso-a-paso)
+
+---
+
+## 1. Estructura del proyecto
+
+```
+Portfoleo-/
+├── index.html            Página principal (inicio, habilidades, proyectos, sobre mí, contacto)
+├── Redes.html            Mis redes
+├── Proyectos.html        "EN PROCESO" (página real pendiente)
+├── Habilidades.html      "EN PROCESO" (página real pendiente)
+├── 404.html              Página de error (Cloudflare la sirve sola para cualquier URL inexistente)
+│
+├── css/
+│   ├── styles.css        GLOBAL: variables, navbar, botones, tarjetas, fondo, footer, responsive
+│   ├── index.css         Solo del index (arranque, hero, habilidades, proyectos, formulario)
+│   ├── redes.css         Solo de Redes
+│   ├── proyectos.css     Solo de Proyectos
+│   ├── habilidades.css   Solo de Habilidades
+│   └── 404.css           Solo del 404
+│
+├── js/
+│   ├── script.js         GLOBAL: lluvia, partículas, navbar, animaciones, sonidos, botones flotantes
+│   ├── index.js          Solo del index (arranque, escritura de roles, filtro, formulario anti-spam)
+│   ├── redes.js          Arma el enlace mailto: del Gmail
+│   ├── proyectos.js      Log de terminal de la página en proceso
+│   ├── habilidades.js    Log de terminal de la página en proceso
+│   └── 404.js            Muestra la ruta que no existe
+│
+├── assets/
+│   ├── icons/            favicon, iconos de celular
+│   │   ├── tech/         logos de tecnologías (Python, HTML, CSS...)
+│   │   └── social/       logos de redes (YouTube, GitHub...)
+│   ├── img/              imagen para compartir (og-image.png), logos de proyectos
+│   ├── sounds/           hover / click / success / error (.wav)
+│   └── docs/             aquí va tu CV: cv.pdf (ver paso 9.5)
+│
+├── tools/                Scripts para REGENERAR iconos, sonidos, imágenes (no son parte de la web)
+├── _headers              Cabeceras de seguridad y caché para Cloudflare Pages
+├── robots.txt            Indicaciones para buscadores
+├── sitemap.xml           Lista de páginas para Google
+├── site.webmanifest      Nombre/icono si alguien agrega la web a su pantalla de inicio
+└── README.md             Este archivo
+```
+
+**Regla de oro:** lo que se usa en todas las páginas va en `css/styles.css` y `js/script.js`; lo que es de una sola página va en su propio `.css`/`.js` con el mismo nombre del HTML.
+
+Todos los archivos tienen comentarios al inicio y en cada bloque con cuatro datos: **qué es, cómo funciona, cómo modificarlo y qué hace**.
+
+---
+
+## 2. Probarlo en tu computadora
+
+Abrir `index.html` con doble clic funciona, pero **la página 404 y las rutas sin `.html` solo se prueban con un servidor**. Desde la carpeta del proyecto:
+
+```bash
+python -m http.server 8000
+```
+
+y abre <http://localhost:8000>. (Para detenerlo: `Ctrl + C`.) Con Python no se ve la 404 personalizada al escribir una URL inexistente; esa parte solo la sirve Cloudflare.
+
+---
+
+## 3. Guía rápida: cómo cambiar cosas
+
+| Quiero cambiar... | Dónde |
+|---|---|
+| **Colores, tipografías, tiempos de animación** | `css/styles.css`, sección **1. VARIABLES** (arriba del todo). Cambias el valor y se aplica a toda la web. |
+| **Colores de cada proyecto** | `css/index.css`, variables `--project-N-color / -bright / -glow` |
+| **Texto del hero / frases que se escriben solas** | `index.html` (hero) y `js/index.js` → lista `ROLES` |
+| **Código que rota en el hero** | `js/index.js` → lista `CODE_BLOCKS` |
+| **Cantidad de partículas / velocidad de la lluvia** | `js/script.js` → objeto `CONFIG` (arriba) |
+| **Enlace del botón CONTACTAR (hoy va a Instagram)** | Busca `class="nav-cta"` y cambia su `href`. **Está repetido en los 5 HTML** (la navbar se copia en cada uno): cámbialo en todos. |
+| **Datos para Google (título, descripción)** | En el `<head>` de cada HTML: `<title>`, `meta description`, `og:*`, `twitter:*` |
+
+### Agregar una habilidad
+En `index.html`, sección `#habilidades`: copia una `<div class="tile skill-card ...">` completa y cambia icono, nombre, descripción y el **porcentaje** (el texto `60%` es el único lugar donde se define el nivel). Nivel de color: `skill-level--junior`, `--intermediate` o `--expert`. El icono va en `assets/icons/tech/`.
+
+### Agregar un proyecto
+1. Pon el logo en `assets/img/projects/` (usa `tools/optimize_images.py`, ver abajo).
+2. En `index.html`, sección `#proyectos`: copia un `<article class="flip-card flip-card--pN ...">` y cambia `N` por el siguiente número (7, 8...). El atributo `data-tech="..."` define bajo qué filtro aparece (`python`, `mysql`, `web`...). Los botones del filtro se crean solos a partir de ese atributo.
+3. En `css/index.css`: agrega `--project-7-color / -bright / -glow` y la línea `.flip-card--p7 { ... }` (copia la del 6 y cambia el número).
+
+### Agregar una red social
+En `Redes.html`: copia una `<a class="tile redes-card ...">`, cambia `href`, el icono (`assets/icons/social/`) y los textos.
+
+### Agregar un icono de Material Symbols (los iconos de línea: menú, flecha, etc.)
+La lista `icon_names=` del enlace de Google Fonts **debe ser idéntica en todos los HTML** y estar en orden alfabético. Agrega el nombre en los 5 archivos. Así solo se descargan los iconos que se usan (3,7 KB en vez de 353 KB).
+
+### Cambiar sonidos
+Los 4 `.wav` están en `assets/sounds/`. Puedes reemplazarlos por los tuyos con el mismo nombre, o regenerar los actuales: `python tools/generate_sounds.py` (el script explica cómo ajustar volumen, duración y tono).
+
+### Regenerar imágenes e iconos (`tools/`)
+Requiere `pip install pillow`.
+
+| Qué | Comando |
+|---|---|
+| Optimizar una imagen a WebP liviano | `python tools/optimize_images.py original.png assets/img/projects/nombre.webp 256` |
+| Favicon + iconos de celular | `python tools/generate_favicons.py` |
+| Sonidos | `python tools/generate_sounds.py` |
+| Imagen para compartir (`og-image.png`) | Comando de Edge en el comentario de cabecera de `tools/og-image.html` |
+
+Después de cambiar un favicon o una imagen: recarga con `Ctrl + F5` (el navegador y Cloudflare los guardan en caché).
+
+### Reducir o quitar efectos
+- Los visitantes tienen dos botones flotantes: **FX** (efectos) y **SFX** (sonidos). La preferencia se guarda en su navegador.
+- Si el sistema del visitante pide "reducir movimiento", los efectos se apagan solos y no se muestra la pantalla de arranque.
+- Para que **tú** desactives la pantalla de arranque tipo terminal, borra el bloque `#boot-screen` de `index.html` (el resto sigue funcionando).
+
+---
+
+## 4. Qué se hizo en esta versión
+
+### Interfaz y estética
+- Navbar unificada en **todas** las páginas. La sección en la que estás se marca en **blanco con línea roja** debajo (en el index se actualiza sola mientras haces scroll).
+- Botón **CONTACTAR** destacado arriba (rojo, con pulso). Por ahora lleva a tu Instagram.
+- Barra de progreso de scroll, brillo que sigue al mouse en las tarjetas, botón flotante "volver arriba", pantalla de arranque tipo terminal (una vez por sesión).
+- Menú hamburguesa animado en celular.
+- Página **404** propia con estética de terminal.
+- Texto "descifrado" en títulos y esquinas HUD en tarjetas.
+
+### Animaciones más fluidas
+- La entrada de elementos usa `animation` con retrasos escalonados automáticos (antes los retrasos no se aplicaban nunca por un conflicto de CSS).
+- La línea de escaneo se mueve con `transform` (antes animaba `top`, que obliga al navegador a recalcular el layout cada cuadro).
+- La lluvia de código ahora usa `requestAnimationFrame` y **se pausa** cuando la pestaña no se ve o los efectos están apagados (antes corría siempre con `setInterval`).
+- Transición suave entre páginas (View Transitions, donde el navegador lo soporte).
+
+### Estructura y código
+- Un CSS y un JS **global** + uno por página. Cada JS está en una función aislada (IIFE) para que nunca choquen las variables.
+- Un solo estilo de botón (`.btn`) y una sola tarjeta base (`.tile`): antes había `.btn-primary`/`.glitch-btn` duplicados, tres clases para el nivel de habilidad, un listener de sonido por tarjeta y etiquetas `<style>` inyectadas desde JS.
+- Variables CSS para colores, tiempos y curvas.
+
+### Errores de lógica / redundancias que se encontraron y corrigieron
+- **Gmail**: la tarjeta enlazaba a un *borrador dentro de tu propia cuenta* (roto para cualquier visitante). Ahora abre un `mailto:` (ver nota de privacidad en 9.8).
+- **Tarjetas de proyecto**: solo giraban con hover → en celular y con teclado no se podían ver. Ahora giran con toque (táctil) y con foco (teclado).
+- **Mermaid**: el icono apuntaba a una URL que daba 404 desde antes. Reemplazado.
+- `--project-4-glow` tenía un valor inválido.
+- `<div href>` (inválido) → enlaces `<a>` reales.
+- `.hero-poo` era `inline`, así que el efecto glitch con `transform` no hacía nada.
+- Elementos aún sin animar eran `visibility:hidden`, lo que los volvía imposibles de enfocar con teclado.
+- El canvas se borraba en cada resize del celular (aparece/desaparece la barra del navegador) → ahora solo reacciona a cambios de ancho.
+- El formulario usaba `alert()` → mensajes dentro de la página.
+- Versión inconsistente (1.1.1 / 1.0.1 según la página) → V 1.2.0 en todas.
+- `Proyectos.html` y `Habilidades.html` tenían el mismo título y descripción → ahora cada una tiene el suyo.
+- Todas las imágenes de proyectos tenían el alt "ÉLIX" → textos alternativos reales en las 33 imágenes del index.
+
+### SEO / compartir
+- `<title>` y `meta description` propios en cada página, `canonical`, Open Graph y Twitter Card, datos estructurados (JSON-LD `Person`).
+- Imagen al compartir: `assets/img/og-image.png` (1200×630).
+- Favicon (SVG + ICO), icono de iPhone, iconos 192/512 y `site.webmanifest`.
+- `robots.txt` y `sitemap.xml`. Las páginas "en proceso" y la 404 llevan `noindex` para que Google no las muestre aún.
+
+### Rendimiento
+- **Antes:** ~28 imágenes pedidas a ~14 sitios externos (wikis, iconos, CDN), 9 pesos de fuente sin usar y una fuente de iconos completa de 353 KB.
+- **Ahora:** todas las imágenes son locales (WebP/SVG), p. ej. el icono de Instagram pasó de 3840×2160 / 471 KB a 128 px / 3,9 KB. Solo se piden las fuentes y pesos usados y el subconjunto de iconos (3,7 KB). Único host externo: Google Fonts.
+- `loading="lazy"` y `width`/`height` en las imágenes (sin saltos de diseño), caché configurada en `_headers`.
+
+### Accesibilidad
+- Enlace "Saltar al contenido", foco visible con teclado, `aria-current` en la navbar, `aria-pressed` en los botones FX/SFX, iconos decorativos con `aria-hidden`, respeto de `prefers-reduced-motion`.
+
+### Anti-spam
+Ver [sección 7](#7-protección-anti-spam-qué-cubre-y-qué-no).
+
+### Mejoras opcionales que aceptaste
+Barra de progreso de scroll · brillo que sigue al mouse · botón volver arriba · pantalla de arranque tipo terminal · reducir efectos (automático + botón) · botón silenciar sonidos · enlace saltar al contenido · analítica de Cloudflare (falta el token) · filtro de proyectos por tecnología · botón de descargar CV (oculto hasta que subas el PDF).
+
+> No se agregó el cursor HUD personalizado (no lo elegiste).
+
+---
+
+## 5. Carga y calidad (Lighthouse)
+
+Medido en local (servidor Python, emulación móvil con red lenta, que es el modo por defecto de Lighthouse):
+
+| Página | Rendimiento | Accesibilidad | Buenas prácticas | SEO | Peso total |
+|---|---|---|---|---|---|
+| `index.html` | 94 | 96 | 100 | 100 | 281 KiB |
+| `Redes.html` | 96 | 100 | 100 | 100 | 161 KiB |
+| `404.html` | 97 | 100 | 100 | 63* | 139 KiB |
+
+\* La 404 baja en SEO **a propósito**: lleva `noindex` para que Google no la indexe.
+
+- Tiempo de bloqueo (TBT): **0 ms** en las tres. Desplazamiento de diseño (CLS): 0,007 en index/Redes.
+- LCP ~2,5–2,9 s en emulación móvil lenta; en conexión normal es mucho menor.
+- Lo único que baja Accesibilidad del index (96) es el contraste del código decorativo del hero (ver sección 6).
+- **Mide también en producción** (en local no hay compresión ni CDN): <https://pagespeed.web.dev/> con la URL de Cloudflare.
+
+---
+
+## 6. Contraste de colores
+
+Como pediste, **se te preguntó antes** de cambiar colores y elegiste corregir estos tres (ya aplicado, en `css/styles.css` sección 1):
+
+| Antes | Problema | Ahora |
+|---|---|---|
+| Gris `#666` (texto secundario) | 3,0–3,5 : 1 | `#8a8a8a` (`--text-muted`) |
+| Gris `#333` usado como **texto** | 1,3–1,6 : 1 | `#7a7a7a` (`--text-faint`). Como **borde** sigue `#333`. |
+| Rojo `#e60012` en texto **pequeño** | 3,3–4,1 : 1 | `#ff3347` (`--red-text`). `--red` queda para bordes y elementos grandes. |
+
+Mínimo recomendado (WCAG AA): 4,5 : 1 para texto normal.
+
+**Aún pendiente de tu decisión** (no lo toqué):
+
+1. **Código del hero** (`--red-dim` = `#8b0000` sobre negro, 9 px): **2,0 : 1**. Es decorativo (el bloque de código del hero), pero es lo único que Lighthouse reporta como fallo de contraste. Opciones: cambiar su color a `var(--red-text)` (`#ff3347`, 5,6 : 1; se ve bastante más fuerte) o a `#e0304a` (4,5 : 1, más sobrio); dejarlo como está; o marcarlo como decorativo. Es la línea `color: var(--red-dim);` de `css/index.css` (~línea 137, selector del bloque de código). **No cambies la variable `--red-dim`**: también se usa para bordes en toda la web.
+2. **Colores de proyecto usados como texto pequeño** (por ejemplo el morado `#ae00ff`, calculado ≈ 3,5 : 1, y el azul `#0095ff`, en `.btn-small` y etiquetas). Lighthouse no los marcó, pero **no los verifiqué uno por uno**. Si quieres cumplir AA ahí, hay que aclarar esos tonos solo para el texto (el borde/brillo puede quedar igual).
+
+---
+
+## 7. Protección anti-spam: qué cubre y qué no
+
+El formulario de contacto (`js/index.js`) tiene:
+
+- **Honeypot**: un campo oculto que los humanos no ven. Si un bot lo llena, el envío se descarta en silencio (el bot cree que funcionó).
+- **Tiempo mínimo**: si se envía en menos de 3 segundos desde que se abrió la página, se rechaza.
+- **Límite por visitante**: 1 envío cada 60 s y máximo 3 por hora (se guarda en su navegador).
+- **Validaciones**: largo de cada campo, formato del email, máximo 2 enlaces en el mensaje.
+- Botón bloqueado mientras se envía (evita doble clic).
+
+⚠️ **Limitación honesta:** todo eso corre **en el navegador del visitante**. Un bot que llame directo a la API de Web3Forms con tu clave pública se lo salta. La protección real contra eso se activa en el panel de Web3Forms (captcha) — ver paso 9.2.
+
+Otras acciones "protegidas": los botones de Instagram/YouTube/etc. son enlaces normales (no ejecutan nada), y el email de la tarjeta Gmail se arma con JavaScript (`js/redes.js`) para que los bots que leen el HTML no lo cosechen fácilmente.
+
+---
+
+## 8. Pendiente en el código
+
+- [ ] **`Proyectos.html` y `Habilidades.html`**: hoy son páginas "EN PROCESO". Hay que construir las páginas reales. Cuando estén:
+  - cambiar `noindex, follow` por `index, follow` en su `<meta name="robots">`,
+  - agregarlas a `sitemap.xml`,
+  - actualizar su `<title>` y `meta description`.
+- [ ] **Botones `[ VER MÁS ]`** de cada proyecto: hoy todos llevan a `Proyectos.html`. Ponerles el enlace real del proyecto (o a su sección en la página de Proyectos).
+- [ ] **`WEB3FORMS_KEY`** en `js/index.js` (línea ~327): hoy está vacía = formulario en "modo desarrollo" (avisa que aún no envía). Ver paso 9.2.
+- [ ] **`CONFIG.analyticsToken`** en `js/script.js` (línea ~38): token de Cloudflare Web Analytics. Ver paso 9.3.
+- [ ] **Botón de descargar CV**: en `index.html` el botón tiene el atributo `hidden`. Quitarlo cuando subas el PDF (paso 9.5).
+- [ ] **Logo del proyecto Fortnite Creativo**: la imagen original no se pudo descargar (el servidor la bloqueaba, así que no la forcé). Puse temporalmente un icono blanco de la "F". Reemplázala por tu propia imagen en `assets/img/projects/fortnite-creativo.webp`.
+- [ ] **Etiqueta de CuantoFalta**: en el original decía "[ Control De Deudas ]" (parecía copia de MeDebe). La cambié a **"[ Horarios Del Colegio ]"**. Verifica que sea lo correcto y edítala en `index.html`.
+- [ ] Revisar el resto de textos del index (corregí faltas como "Bulvos" → "Bulbos", pero conviene que los leas con calma).
+- [ ] **Cabecera `Content-Security-Policy`** en `_headers`: no se agregó porque hay que listar cada dominio permitido (Google Fonts, Web3Forms, Cloudflare) y un error la rompe. Es una mejora de seguridad extra, opcional.
+- [ ] **Fuentes autohospedadas** (opcional): bajar Orbitron/Rajdhani/Share Tech Mono a `assets/fonts/` elimina el único host externo, mejora la velocidad y la privacidad.
+- [ ] Decidir sobre los **contrastes pendientes** (sección 6).
+- [ ] Si algún día agregas una dependencia o un build: actualizar este README y el comando de despliegue.
+
+---
+
+## 9. Pendiente FUERA del código (paso a paso)
+
+### 9.1 Subir los cambios a GitHub y publicar en Cloudflare Pages
+
+Los cambios están **solo en tu computadora**: no se hizo ningún commit.
+
+1. Revisa qué cambió: `git status`
+2. Agrega todo: `git add -A`
+3. Crea el commit: `git commit -m "Rediseño: estructura por carpetas, animaciones, SEO, accesibilidad y anti-spam"`
+4. Súbelo: `git push`
+5. Cloudflare Pages lo detecta y publica solo en ~1 minuto.
+6. Si es la primera vez o el proyecto no está conectado: Cloudflare Dashboard → **Workers & Pages** → tu proyecto → **Settings → Builds**. Configuración correcta: **Framework preset: None · Build command: (vacío) · Build output directory: `/`** (la raíz).
+7. Entra a <https://portfolio-5cu.pages.dev> y revisa con `Ctrl + F5`.
+
+> Nota: se eliminaron `styles.css` y `script.js` de la raíz (ahora están en `css/` y `js/`). Si algo apuntaba a las rutas viejas, ya no existen.
+
+### 9.2 Activar el formulario de contacto (Web3Forms)
+
+El formulario no envía nada hasta que hagas esto:
+
+1. Entra a <https://web3forms.com> → **Create your Access Key** → escribe el email donde quieres recibir los mensajes. Te llega la clave a ese correo.
+2. Abre `js/index.js`, busca `const WEB3FORMS_KEY = '';` y pega la clave entre las comillas. (La clave es pública por diseño, no es un secreto.)
+3. Publica los cambios (9.1).
+4. **Prueba real:** envía un mensaje desde la web publicada y confirma que llega a tu correo.
+   - ⚠️ El código espera la respuesta `{ success: true }` de Web3Forms, pero **no pude probarlo contra el servicio real** (solo con uno simulado). Si el mensaje llega pero la web muestra error, revisa la respuesta en la consola del navegador (F12 → Network → `submit`) y ajusta `js/index.js` donde dice `data.success`.
+5. **Activa el captcha** de Web3Forms (es la protección que sí frena a los bots, ver sección 7). Sigue la guía oficial, que explica qué opciones de captcha ofrece hoy y cómo se agrega el widget al formulario: <https://docs.web3forms.com/getting-started/customizations/spam-protection/spam-protection>. El paso exacto en su panel puede cambiar; la guía manda.
+6. Una vez que funcione, el aviso de "modo desarrollo" desaparece solo (se oculta cuando la clave no está vacía).
+
+### 9.3 Analítica de visitas (Cloudflare Web Analytics, gratis y sin cookies)
+
+Opción A (más fácil): Cloudflare Dashboard → **Workers & Pages** → tu proyecto → pestaña **Metrics** → activa **Web Analytics**. No hay que tocar código. (Los nombres del panel pueden variar un poco.)
+
+Opción B (con token): Cloudflare Dashboard → **Analytics & Logs → Web Analytics → Add a site** → copia el *token* → pégalo en `js/script.js` en `analyticsToken: ''`. Publica.
+
+Usa **una sola** de las dos opciones, no ambas.
+
+### 9.4 Google Search Console (aparecer en Google)
+
+1. Ve a <https://search.google.com/search-console> → **Agregar propiedad** → tipo *Prefijo de URL* → `https://portfolio-5cu.pages.dev/`.
+2. Verifica la propiedad con la opción **Etiqueta HTML** (te da un `<meta name="google-site-verification" ...>`; pégalo en el `<head>` del `index.html` y publica) y pulsa *Verificar*.
+3. Menú **Sitemaps** → escribe `sitemap.xml` → *Enviar*.
+4. Menú **Inspección de URL** → pega la URL de tu inicio → *Solicitar indexación*.
+5. Google tarda de días a semanas en mostrarte. Para aparecer buscando tu nombre ayuda enlazar el portfolio desde tus redes (GitHub, Instagram, YouTube).
+
+### 9.5 Subir tu CV
+
+1. Guarda tu CV como `assets/docs/cv.pdf`.
+2. En `index.html` busca el botón con `href="assets/docs/cv.pdf"` y borra el atributo `hidden`.
+3. Publica (9.1).
+
+### 9.6 Comprobar la imagen al compartir
+
+Después de publicar, pega `https://portfolio-5cu.pages.dev` en:
+- WhatsApp / Discord / Telegram (envíalo a un chat contigo mismo),
+- <https://developers.facebook.com/tools/debug/> (Facebook; botón *Scrape Again* para refrescar),
+- <https://www.opengraph.xyz/>.
+
+⚠️ Estas plataformas **guardan en caché** la vista previa: si la cambias después, puede tardar en actualizarse.
+
+### 9.7 Protecciones extra en Cloudflare (opcional, recomendado)
+
+- Dashboard → tu dominio → **Security → Bots → Bot Fight Mode: ON** (solo si tienes dominio propio en Cloudflare; con `*.pages.dev` algunas opciones no aparecen).
+- **Security → WAF → Rate limiting rules**: limitar las peticiones por IP si algún día recibes abuso.
+
+### 9.8 Privacidad
+
+- **Tu email `brunovalarolo@gmail.com` ahora es público** en la tarjeta de Redes (lo pediste así). Se ofusca contra bots básicos, pero un bot que ejecute JavaScript igual lo puede leer. Considera un alias o un correo dedicado al portfolio.
+- Todo el contenido de esta carpeta se publica, incluida `tools/` y este README. `robots.txt` le pide a los buscadores que ignoren `/tools/`, pero **no lo oculta**. Si prefieres que no se publique, avísame y lo movemos fuera o se excluye con la configuración de salida.
+- Revisa los derechos de las imágenes de terceros (logos, arte de **Absolute Solver**, iconos de Fortnite/Steam/etc.). Si el portfolio es público, lo ideal es usar material propio o con licencia.
+
+### 9.9 Dominio propio (opcional)
+
+1. Compra un dominio y conéctalo en Cloudflare Pages → tu proyecto → **Custom domains**.
+2. **Busca y reemplaza** `portfolio-5cu.pages.dev` por tu dominio en: los 5 `.html` (canonical, `og:url`, `og:image`, JSON-LD), `robots.txt`, `sitemap.xml` y este README. (`site.webmanifest` no lleva dominio.)
+3. Vuelve a enviar el sitemap en Search Console.
+
+### 9.10 Pruebas finales que solo tú puedes hacer
+
+- [ ] Abrir la web en **tu celular real** (Android/iPhone): menú, giro de tarjetas con el dedo, formulario, botón volver arriba.
+- [ ] Probar con **otros navegadores** (Chrome, Firefox, Safari): el código se verificó con Edge.
+- [ ] Escribir una URL inexistente (`/cualquier-cosa`) en la web publicada y ver la 404.
+- [ ] Medir en <https://pagespeed.web.dev/> con la URL publicada (sección 5).
+- [ ] Activar el modo "reducir movimiento" del sistema y comprobar que se apaga el arranque y los efectos.
+
+---
+
+*Cada archivo del proyecto trae sus propios comentarios con "qué es / cómo funciona / cómo modificarlo". Si algo no se entiende al leerlo, es un fallo del comentario: corrígelo o pídelo.*

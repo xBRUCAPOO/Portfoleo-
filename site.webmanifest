@@ -1,0 +1,14 @@
+{
+  "name": "x BRUCAP.O.O. — Portfolio",
+  "short_name": "BRUCAP.O.O.",
+  "description": "Portfolio de x BRUCAP.O.O.: programador frontend, diseño web y edición de videos.",
+  "lang": "es",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

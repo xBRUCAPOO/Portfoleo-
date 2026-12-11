@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+  tools/og-image.html
+  QUE ES:        El diseño de la imagen que aparece al compartir la web (WhatsApp, Discord, X...).
+  COMO FUNCIONA: Es una página de exactamente 1200x630 px. Se "fotografía" con Edge/Chrome
+                 y el resultado se guarda en assets/img/og-image.png.
+  COMO REGENERARLA (PowerShell, desde la raíz del proyecto):
+     & "C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe" --headless=new `
+       --hide-scrollbars --force-device-scale-factor=1 --window-size=1200,630 `
+       --virtual-time-budget=6000 --screenshot="$PWD\assets\img\og-image.png" `
+       "file:///$($PWD -replace '\\','/')/tools/og-image.html"
+  COMO MODIFICARLA: edita textos/colores aquí y vuelve a ejecutar el comando.
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>OG image</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 1200px; height: 630px; overflow: hidden; background: #0a0a0a; }
+    .card { position: relative; width: 1200px; height: 630px; overflow: hidden;
+      background: radial-gradient(900px 500px at 78% 85%, rgba(230,0,18,.28), transparent 70%), #0a0a0a; }
+    .rain { position: absolute; inset: 0; font: 15px/1.5 'Share Tech Mono', monospace; color: #e60012; opacity: .16; white-space: pre; }
+    .scan { position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0,0,0,.18) 2px 4px); }
+    .corner { position: absolute; width: 70px; height: 70px; border: 0 solid #e60012; }
+    .tl { top: 36px; left: 36px; border-top-width: 5px; border-left-width: 5px; }
+    .tr { top: 36px; right: 36px; border-top-width: 5px; border-right-width: 5px; }
+    .bl { bottom: 36px; left: 36px; border-bottom-width: 5px; border-left-width: 5px; }
+    .br { bottom: 36px; right: 36px; border-bottom-width: 5px; border-right-width: 5px; }
+    .content { position: absolute; left: 110px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+    .tag { font: 22px 'Share Tech Mono', monospace; letter-spacing: .4em; color: #ff3347; margin-bottom: 18px; }
+    h1 { font: 900 110px/1 'Orbitron', sans-serif; letter-spacing: .02em; color: #f0f0f0; white-space: nowrap; }
+    h1 span { color: #ff1a2e; text-shadow: 0 0 18px #ff1a2e, 0 0 50px rgba(230,0,18,.6); }
+    .role { margin-top: 30px; font: 34px 'Share Tech Mono', monospace; color: #f0f0f0; }
+    .role b { color: #ff3347; font-weight: normal; }
+    .url { position: absolute; right: 110px; bottom: 62px; font: 22px 'Share Tech Mono', monospace; letter-spacing: .15em; color: #8a8a8a; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="rain" id="rain"></div>
+    <div class="scan"></div>
+    <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+    <div class="content">
+      <div class="tag">// PORTFOLIO</div>
+      <h1>x BRUCA<span>P.O.O.</span></h1>
+      <div class="role"><b>&gt;&gt;</b> Frontend Developer · Diseño Web · Edición de video_</div>
+    </div>
+    <div class="url">portfolio-5cu.pages.dev</div>
+  </div>
+  <script>
+    // Lluvia de código estática y repetible (misma imagen cada vez)
+    const tokens = ['const','let','=>','function','return','<div>','class=','git push','SELECT','def','async','await','{}','()','import','0x','===','&&','fetch()','null','True','.map','</span>'];
+    let seed = 105; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    let out = '';
+    for (let y = 0; y < 22; y++) { let line = ''; for (let x = 0; x < 11; x++) line += tokens[Math.floor(rnd()*tokens.length)].padEnd(12); out += line + '\n'; }
+    document.getElementById('rain').textContent = out;
+  </script>
+</body>
+</html>

@@ -1,56 +1,130 @@
 <!DOCTYPE html>
 <html lang="es">
-<!-- Proyectos -->
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>x BRUCAP.O.O. — Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0" rel="stylesheet"/>
+  <!-- SEO (título y descripción para Google). Ver explicación completa en index.html.
+       Esta página está EN PROCESO: tiene noindex para que Google no la indexe todavía. Cuando tenga contenido real, cambia a 'index, follow' y agrégala a sitemap.xml. -->
+  <title>Habilidades (en proceso) | x BRUCAP.O.O.</title>
+  <meta name="description" content="Sección de habilidades de x BRUCAP.O.O. Esta página todavía está en desarrollo.">
+  <meta name="author" content="x BRUCAP.O.O.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0a0a0a">
 
-  <link rel="stylesheet" href="styles.css"/>
+  <!-- Al compartir (Open Graph + Twitter/X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="x BRUCAP.O.O.">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:title" content="Habilidades (en proceso) | x BRUCAP.O.O.">
+  <meta property="og:description" content="Esta sección todavía está en desarrollo.">
+  <meta property="og:image" content="https://portfolio-5cu.pages.dev/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo x BRUCAP.O.O. en rojo y blanco sobre fondo negro con lluvia de código">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Habilidades (en proceso) | x BRUCAP.O.O.">
+  <meta name="twitter:description" content="Esta sección todavía está en desarrollo.">
+  <meta name="twitter:image" content="https://portfolio-5cu.pages.dev/assets/img/og-image.png">
+  <meta name="twitter:image:alt" content="Logo x BRUCAP.O.O. en rojo y blanco sobre fondo negro con lluvia de código">
+
+  <!-- Iconos de la pestaña -->
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- Fuentes (la lista de icon_names debe ser IDÉNTICA en todos los HTML; ver index.html) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;700&family=Share+Tech+Mono&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0&icon_names=alternate_email,auto_awesome,badge,chat,chat_bubble,close,download,keyboard_arrow_up,keyboard_double_arrow_down,manage_accounts,memory,menu,open_in_new,person,radio_button_checked,send,sentiment_excited,volume_off,volume_up&display=block">
+
+  <!-- Estilos: global + de esta página -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/habilidades.css">
+
+  <!-- Scripts: global primero, después el de esta página -->
+  <script src="js/script.js" defer></script>
+  <script src="js/habilidades.js" defer></script>
 </head>
-
 <body>
 
-  <canvas id="matrix-canvas"></canvas>
-  <div class="scanlines"></div>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <nav class="navbar" id="navbar">
-
-    <!-- Botón de volver al portfolio -->
-    <a href="index.html" class="nav-back-btn" aria-label="Volver al inicio">
-      <span class="material-symbols-outlined nav-back-icon">arrow_back</span>
-      <span class="nav-back-text">VOLVER</span>
+  <!-- NAVBAR (igual en las 5 páginas). Aquí PROYECTOS/HABILIDADES apunta a esta misma página
+       y lleva aria-current="page": por eso se ve en blanco con línea roja. -->
+  <header class="navbar" id="navbar">
+    <a class="nav-logo" href="index.html" aria-label="x BRUCAP.O.O. Portfolio, ir al inicio">
+      <span>x BRUCA<span class="poo">P.O.O.</span></span>
+      <span class="nav-logo-sep" aria-hidden="true">|</span>
+      <span class="nav-logo-small">PORTFOLIO</span>
     </a>
 
-    <!-- Logo a la derecha -->
-    <div class="nav-logo">
-      <span class="nav-logo-text">x BRUCA<span class="nav-poo">P.O.O.</span></span>
-      <span class="nav-logo-text"> | </span>
-      <span class="nav-logo-text-small">PORTFOLIO</span>
-    </div>
-
-  </nav>
-
-    <section class="section hero" id="inicio">
-      <div class="hud-corner hud-tl"></div>
-      <div class="hud-corner hud-tr"></div>
-      <div class="hud-corner hud-bl"></div>
-      <div class="hud-corner hud-br"></div>
-    <nav>
-      <h1 class="hero-name hero-name-animate">
-        <br>
-        <span class="hero-x">></span><span class="hero-poo">EN PROCESO</span><span class="hero-x">_</span>
-      </h1>
-      <br>
-      <p class="hero-subname glitch-text mw2-reveal mw2-delay-1" >La página todavia esta en desarrollo y esta parte todavía no esta terminada, lamento los inconvenientes.</p><span class="cursor-blink">_</span>
+    <nav class="nav-menu" aria-label="Principal">
+      <ul class="nav-links" id="nav-links">
+        <li><a class="nav-link" href="index.html#inicio">INICIO</a></li>
+        <li><a class="nav-link" href="Habilidades.html" aria-current="page">HABILIDADES</a></li>
+        <li><a class="nav-link" href="index.html#proyectos">PROYECTOS</a></li>
+        <li><a class="nav-link" href="index.html#sobre-mi">SOBRE MÍ</a></li>
+        <li><a class="nav-link" href="index.html#contacto">CONTACTO</a></li>
+        <li><a class="nav-link" href="Redes.html">MIS REDES</a></li>
+      </ul>
     </nav>
-  </section>
 
-  <script src="script.js"></script>
+    <div class="nav-actions">
+      <a class="nav-cta" href="https://www.instagram.com/xbrucapoo" target="_blank" rel="noopener noreferrer"
+         aria-label="Contactar por Instagram (se abre en una pestaña nueva)">
+        <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+        <span class="nav-cta-text">CONTACTAR</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido" class="status-page">
+      <div class="hud-corner hud-tl" aria-hidden="true"></div>
+      <div class="hud-corner hud-tr" aria-hidden="true"></div>
+      <div class="hud-corner hud-bl" aria-hidden="true"></div>
+      <div class="hud-corner hud-br" aria-hidden="true"></div>
+    <p class="section-tag mw2-reveal" data-decipher>// MÓDULO_HABILIDADES</p>
+
+    <h1 class="status-title mw2-reveal mw2-delay-1">
+      <span aria-hidden="true">&gt;</span><span class="poo-neon">EN PROCESO</span><span class="cursor-blink" aria-hidden="true">_</span>
+    </h1>
+
+    <p class="status-text mw2-reveal mw2-delay-2">La página todavía está en desarrollo y esta parte aún no está terminada, lamento los inconvenientes.</p>
+
+    <!-- Terminal que se escribe solo: las líneas están en js/habilidades.js -->
+    <pre class="terminal-log mw2-reveal mw2-delay-3" id="status-log" aria-label="Estado del módulo"></pre>
+
+    <div class="status-actions mw2-reveal mw2-delay-4">
+      <a href="index.html" class="btn" data-text="[ VOLVER AL INICIO ]">[ VOLVER AL INICIO ]</a>
+      <a href="Redes.html" class="btn" data-text="[ MIS REDES ]">[ MIS REDES ]</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-line"></div>
+    <p class="footer-copy">
+      <span class="footer-bracket">// </span>x BRUCA<span class="poo">P.O.O.</span>
+      <span class="footer-bracket"> — </span><span data-year>2026</span>
+    </p>
+    <ul class="footer-links">
+      <li><a href="index.html#inicio">INICIO</a></li>
+      <li><a href="index.html#habilidades">HABILIDADES</a></li>
+      <li><a href="index.html#proyectos">PROYECTOS</a></li>
+      <li><a href="index.html#sobre-mi">SOBRE MÍ</a></li>
+      <li><a href="index.html#contacto">CONTACTO</a></li>
+      <li><a href="Redes.html">MIS REDES</a></li>
+    </ul>
+    <p class="footer-bottom">
+      <span class="material-symbols-outlined footer-icon" aria-hidden="true">memory</span>
+      SYSTEM_ONLINE — V 1.2.0
+    </p>
+  </footer>
+
 </body>
 </html>

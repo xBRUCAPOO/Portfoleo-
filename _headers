@@ -1,0 +1,21 @@
+# _headers — Cloudflare Pages lee este archivo y agrega estas cabeceras a cada respuesta.
+# QUE HACE:
+#   1) Seguridad básica del navegador (bloquea que te metan en un iframe, que adivine tipos de archivo, etc.).
+#   2) Caché: las imágenes/sonidos se guardan 7 días y el CSS/JS 1 hora, para que las visitas repetidas carguen más rápido.
+# COMO MODIFICAR: cambia los números de max-age (están en SEGUNDOS: 3600 = 1 hora, 604800 = 7 días).
+#   Si subes un archivo de assets/ con el MISMO nombre que otro y no se ve el cambio, es la caché: espera o cámbiale el nombre.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()
+
+/assets/*
+  Cache-Control: public, max-age=604800
+
+/css/*
+  Cache-Control: public, max-age=3600
+
+/js/*
+  Cache-Control: public, max-age=3600

@@ -1,639 +1,594 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>x BRUCAP.O.O. — Portfolio</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600;700&display=swap" rel="stylesheet"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0" rel="stylesheet"/>
+  <!-- ===================================================================
+       SEO — lo que ve Google
+       QUÉ ES:   título y descripción que aparecen en los resultados de búsqueda.
+       CÓMO MODIFICAR: <title> ideal 50-60 caracteres; description ideal 120-160.
+       La URL https://portfolio-5cu.pages.dev es la del sitio; si cambias de dominio,
+       busca y reemplaza esa URL en todo el proyecto (ver README).
+       =================================================================== -->
+  <title>x BRUCAP.O.O. | Portfolio de programador y editor</title>
+  <meta name="description" content="Portfolio de x BRUCAP.O.O.: programador frontend, diseño web y edición de videos. Mira mis habilidades, mis proyectos y cómo contactarme.">
+  <meta name="author" content="x BRUCAP.O.O.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://portfolio-5cu.pages.dev/">
+  <meta name="theme-color" content="#0a0a0a">
 
-  <link rel="stylesheet" href="styles.css"/>
+  <!-- ===================================================================
+       AL COMPARTIR (Open Graph + Twitter/X)
+       QUÉ ES:   la tarjeta con imagen que aparece en WhatsApp, Discord, X, Facebook...
+       La imagen es assets/img/og-image.png (1200x630). Para cambiarla, ver tools/og-image.html.
+       =================================================================== -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="x BRUCAP.O.O.">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:title" content="x BRUCAP.O.O. | Portfolio de programador y editor">
+  <meta property="og:description" content="Programador frontend, diseño web y edición de videos. Mira mis habilidades y proyectos.">
+  <meta property="og:url" content="https://portfolio-5cu.pages.dev/">
+  <meta property="og:image" content="https://portfolio-5cu.pages.dev/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo x BRUCAP.O.O. en rojo y blanco sobre fondo negro con lluvia de código">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="x BRUCAP.O.O. | Portfolio de programador y editor">
+  <meta name="twitter:description" content="Programador frontend, diseño web y edición de videos.">
+  <meta name="twitter:image" content="https://portfolio-5cu.pages.dev/assets/img/og-image.png">
+  <meta name="twitter:image:alt" content="Logo x BRUCAP.O.O. en rojo y blanco sobre fondo negro con lluvia de código">
+
+  <!-- Datos estructurados: ayudan a Google a entender que esta web es el portfolio de una persona -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "x BRUCAP.O.O.",
+    "alternateName": "Bruca",
+    "url": "https://portfolio-5cu.pages.dev/",
+    "jobTitle": "Programador frontend y editor de videos",
+    "sameAs": [
+      "https://github.com/xBRUCAPOO",
+      "https://www.youtube.com/@xbrucapoo105",
+      "https://www.instagram.com/xbrucapoo",
+      "https://www.tiktok.com/@xbrucapoo"
+    ]
+  }
+  </script>
+
+  <!-- ===================================================================
+       ICONOS DE LA PESTAÑA (favicon) — archivos en assets/icons/
+       Se regeneran con tools/generate_favicons.py
+       =================================================================== -->
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <!-- ===================================================================
+       FUENTES (Google Fonts) — optimizadas para cargar rápido
+       - Solo los pesos que se usan (antes se pedían 9 que no se usaban).
+       - Los iconos se piden con &icon_names=: solo se descargan LOS ICONOS USADOS
+         (3.7 KB en vez de 353 KB).
+       CÓMO AGREGAR UN ICONO: añade su nombre a icon_names, en orden alfabético,
+       en TODOS los HTML (la lista debe ser idéntica para que el navegador la reutilice).
+       =================================================================== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;700&family=Share+Tech+Mono&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0&icon_names=alternate_email,auto_awesome,badge,chat,chat_bubble,close,download,keyboard_arrow_up,keyboard_double_arrow_down,manage_accounts,memory,menu,open_in_new,person,radio_button_checked,send,sentiment_excited,volume_off,volume_up&display=block">
+
+  <!-- ESTILOS: primero los globales y después los de esta página -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/index.css">
+
+  <!-- SCRIPTS: "defer" = se descargan en paralelo y se ejecutan al terminar de leer el HTML.
+       ORDEN IMPORTANTE: primero el global, después el de la página. -->
+  <script src="js/script.js" defer></script>
+  <script src="js/index.js" defer></script>
+
+  <!-- Evita que la pantalla de arranque "parpadee" cuando no corresponde mostrarla
+       (ya se mostró en esta sesión o se pidieron menos efectos). Las claves son las
+       mismas que usa js/script.js y js/index.js. -->
+  <script>
+    try {
+      if (sessionStorage.getItem('xb-booted') || localStorage.getItem('xb-fx') === 'off' ||
+          (!localStorage.getItem('xb-fx') && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+        document.documentElement.classList.add('no-boot');
+      }
+    } catch (e) { /* almacenamiento bloqueado: se muestra el arranque normalmente */ }
+  </script>
 </head>
 <body>
 
-  <canvas id="matrix-canvas"></canvas>
-  <div class="scanlines"></div>
+  <!-- PANTALLA DE ARRANQUE: la escribe y la quita js/index.js (ver css/index.css §2) -->
+  <div class="boot-screen" id="boot-screen" aria-hidden="true">
+    <pre class="boot-log" id="boot-log"></pre>
+  </div>
 
-  <!-- NAVBAR -->
-  <nav class="navbar" id="navbar">
-    <div class="nav-logo">
-      <span class="nav-logo-text">x BRUCA<span class="nav-poo">P.O.O.</span></span>
-      <span class="nav-logo-text"> | </span>
-      <span class="nav-logo-text-small">PORTFOLIO</span>
-    </div>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Menú">
-      <span class="material-symbols-outlined">menu</span>
-    </button>
-    <ul class="nav-links" id="nav-links">
-      <li><a href="#inicio"      class="nav-link">INICIO</a></li>
-      <li><a href="#habilidades" class="nav-link">HABILIDADES</a></li>
-      <li><a href="#proyectos"   class="nav-link">PROYECTOS</a></li>
-      <li><a href="#sobre-mi"    class="nav-link">SOBRE MÍ</a></li>
-      <li><a href="#contacto"    class="nav-link">CONTACTO</a></li>
-      <li><a href="Redes.html"   class="nav-link">MIS REDES</a></li>
-    </ul>
-  </nav>
+  <!-- Enlace para quienes navegan con teclado: salta directo al contenido -->
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-  <!-- HERO -->
-  <section class="section hero" id="inicio">
-    <div class="hud-corner hud-tl"></div>
-    <div class="hud-corner hud-tr"></div>
-    <div class="hud-corner hud-bl"></div>
-    <div class="hud-corner hud-br"></div>
-
-    <p class="hero-subname glitch-text mw2-reveal mw2-delay-1" data-text="BRUNO VALAROLO">BяџN0 V4L4я0L0</p>
-
-    <h1 class="hero-name hero-name-animate">
-      <span class="hero-x">x BRUCA</span><span class="hero-poo">P.O.O.</span>
-    </h1>
-
-    <p class="hero-role mw2-reveal mw2-delay-3">
-      <span class="role-prefix">&gt;&gt;</span>
-      <span class="typing-text" id="typing-role">Frontend Developer</span>
-      <span class="cursor-blink">_</span>
-    </p>
-
-    <div class="code-rotator mw2-reveal mw2-delay-4" id="code-rotator">
-      <pre class="code-block" id="code-display"></pre>
-    </div>
-
-    <a href="#proyectos" class="btn-primary glitch-btn mw2-reveal mw2-delay-5" data-text="[ EXPLORAR PROYECTOS ]">
-      [ EXPLORAR PROYECTOS ]
+  <!-- ===================================================================
+       NAVBAR (igual en las 5 páginas; solo cambian los href y qué enlace tiene aria-current)
+       - El enlace de la sección donde estás se marca solo en blanco con línea roja.
+       - CONTACTAR es el único botón relleno de la web; hoy lleva a Instagram.
+         Para cambiar el destino, cambia su href (está en cada HTML).
+       Si editas el navbar, haz el mismo cambio en los otros 4 HTML.
+       =================================================================== -->
+  <header class="navbar" id="navbar">
+    <a class="nav-logo" href="#inicio" aria-label="x BRUCAP.O.O. Portfolio, ir al inicio">
+      <span>x BRUCA<span class="poo">P.O.O.</span></span>
+      <span class="nav-logo-sep" aria-hidden="true">|</span>
+      <span class="nav-logo-small">PORTFOLIO</span>
     </a>
 
-    <div class="scroll-indicator">
-      <span class="material-symbols-outlined">keyboard_double_arrow_down</span>
+    <nav class="nav-menu" aria-label="Principal">
+      <ul class="nav-links" id="nav-links">
+        <li><a class="nav-link" href="#inicio">INICIO</a></li>
+        <li><a class="nav-link" href="#habilidades">HABILIDADES</a></li>
+        <li><a class="nav-link" href="#proyectos">PROYECTOS</a></li>
+        <li><a class="nav-link" href="#sobre-mi">SOBRE MÍ</a></li>
+        <li><a class="nav-link" href="#contacto">CONTACTO</a></li>
+        <li><a class="nav-link" href="Redes.html">MIS REDES</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="nav-cta" href="https://www.instagram.com/xbrucapoo" target="_blank" rel="noopener noreferrer"
+         aria-label="Contactar por Instagram (se abre en una pestaña nueva)">
+        <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+        <span class="nav-cta-text">CONTACTAR</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
     </div>
-  </section>
+  </header>
 
-  <!-- HABILIDADES -->
-  <section class="section" id="habilidades">
-    <div class="section-header">
-      <span class="section-tag mw2-reveal">// SYSTEM_SKILLS</span>
-      <h2 class="section-title mw2-reveal mw2-delay-1">HABILIDADES</h2>
-      <div class="section-line mw2-reveal mw2-delay-2"></div>
-    </div>
+  <main id="contenido">
 
-    <div class="skills-grid">
+    <!-- ===================================================================
+         HERO (inicio)
+         data-decipher = el texto se "descifra" al aparecer.
+         mw2-reveal + mw2-delay-N = entra con animación y retraso escalonado.
+         =================================================================== -->
+    <section class="section hero" id="inicio">
+      <div class="hud-corner hud-tl" aria-hidden="true"></div>
+      <div class="hud-corner hud-tr" aria-hidden="true"></div>
+      <div class="hud-corner hud-bl" aria-hidden="true"></div>
+      <div class="hud-corner hud-br" aria-hidden="true"></div>
 
-      <!-- Git -->
-      <div class="skill-card mw2-reveal" data-percent="60" data-level="Intermediate">
-        <div class="skill-icon-wrap">
-          <img class="leguaje_img" src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/git/git-plain.svg" alt="Git">
-        </div>
-        <p class="skill-name">Git</p>
-        <span class="tipo_de_lenguaje">sistema de control de versiones</span>
-        <div class="skill-bar-wrap">
-          <div class="skill-bar"><div class="skill-fill"></div></div>
-          <span class="skill-percent-label">60%</span>
-        </div>
-        <span class="skill-level_2">Intermediate</span>
+      <p class="hero-subname glitch-text mw2-reveal mw2-delay-1" data-text="BRUNO VALAROLO" data-decipher>BяџN0 V4L4я0L0</p>
+
+      <h1 class="hero-name mw2-reveal mw2-delay-2"><span>x BRUCA</span><span class="poo-neon">P.O.O.</span></h1>
+
+      <!-- El rol se escribe y borra solo (js/index.js → ROLES). El texto inicial es el primero de la lista. -->
+      <p class="hero-role mw2-reveal mw2-delay-3">
+        <span class="role-prefix" aria-hidden="true">&gt;&gt;</span>
+        <span id="typing-role">Frontend Developer</span>
+        <span class="cursor-blink" aria-hidden="true">_</span>
+      </p>
+
+      <!-- Bloques de código decorativos que rotan (js/index.js → CODE_BLOCKS) -->
+      <div class="code-rotator mw2-reveal mw2-delay-4" aria-hidden="true">
+        <pre class="code-block" id="code-display"></pre>
       </div>
 
-      <!-- HTML -->
-      <div class="skill-card mw2-reveal" data-percent="50" data-level="Intermediate">
-        <div class="skill-icon-wrap">
-          <img class="leguaje_img" src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/html5/html5-plain.svg" alt="HTML5">
-        </div>
-        <p class="skill-name">HTML</p>
-        <span class="tipo_de_lenguaje">Pagina Web</span>
-        <div class="skill-bar-wrap">
-          <div class="skill-bar"><div class="skill-fill"></div></div>
-          <span class="skill-percent-label">50%</span>
-        </div>
-        <span class="skill-level_2">Intermediate</span>
-      </div>
-
-      <!-- CSS -->
-      <div class="skill-card mw2-reveal" data-percent="50" data-level="Intermediate">
-        <div class="skill-icon-wrap">
-          <img class="leguaje_img" src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/css3/css3-plain.svg" alt="CSS3">
-        </div>
-        <p class="skill-name">CSS</p>
-        <span class="tipo_de_lenguaje">Pagina Web</span>
-        <div class="skill-bar-wrap">
-          <div class="skill-bar"><div class="skill-fill"></div></div>
-          <span class="skill-percent-label">50%</span>
-        </div>
-        <span class="skill-level_2">Intermediate</span>
-      </div>
-
-      <!-- JavaScript -->
-      <div class="skill-card mw2-reveal" data-percent="30" data-level="Junior">
-        <div class="skill-icon-wrap">
-          <img class="leguaje_img" src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/javascript/javascript-plain.svg" alt="JavaScript">
-        </div>
-        <p class="skill-name">JavaScript</p>
-        <span class="tipo_de_lenguaje">Lenguaje de Programación</span>
-        <div class="skill-bar-wrap">
-          <div class="skill-bar"><div class="skill-fill"></div></div>
-          <span class="skill-percent-label">30%</span>
-        </div>
-        <span class="skill-level_1">Junior</span>
-      </div>
-
-      <!-- Python -->
-      <div class="skill-card mw2-reveal" data-percent="60" data-level="Intermediate">
-        <div class="skill-icon-wrap">
-          <img class="leguaje_img" src="https://cdn.iconscout.com/icon/free/png-256/free-python-logo-icon-svg-download-png-2945099.png?f=webp&w=128" alt="Python">
-        </div>
-        <p class="skill-name">Python</p>
-        <span class="tipo_de_lenguaje">Lenguaje de Programación</span>
-        <div class="skill-bar-wrap">
-          <div class="skill-bar"><div class="skill-fill"></div></div>
-          <span class="skill-percent-label">60%</span>
-        </div>
-        <span class="skill-level_2">Intermediate</span>
-      </div>
-
-      <!-- Python - Flet -->
-      <div class="skill-card mw2-reveal" data-percent="70" data-level="Intermediate">
-        <div class="skill-icon-wrap">
-          <img class="leguaje_img" src="https://sobytes.gallerycdn.vsassets.io/extensions/sobytes/flet-control-wrap/0.0.2/1712393898571/Microsoft.VisualStudio.Services.Icons.Default" alt="Flet">
-        </div>
-        <p class="skill-name">Python + Flet</p>
-        <span class="tipo_de_lenguaje">Libreria de Python</span>
-        <div class="skill-bar-wrap">
-          <div class="skill-bar"><div class="skill-fill"></div></div>
-          <span class="skill-percent-label">70%</span>
-        </div>
-        <span class="skill-level_2">Intermediate</span>
-      </div>
-
-      <!-- MySQL -->
-      <div class="skill-card mw2-reveal" data-percent="60" data-level="Intermediated">
-        <div class="skill-icon-wrap">
-          <img class="leguaje_img" src="https://tecnologia.uniandes.edu.co/wp-content/uploads/Mysql-Server-8.0-logo.png" alt="MySQL">
-        </div>
-        <p class="skill-name">MySQL</p>
-        <span class="tipo_de_lenguaje">Base de Datos</span>
-        <div class="skill-bar-wrap">
-          <div class="skill-bar"><div class="skill-fill"></div></div>
-          <span class="skill-percent-label">60%</span>
-        </div>
-        <span class="skill-level_2">Intermediate</span>
-      </div>
-
-      <!-- Mermaid -->
-      <div class="skill-card mw2-reveal" data-percent="80" data-level="Expert">
-        <div class="skill-icon-wrap">
-          <img class="leguaje_img" src="https://raw.githubusercontent.com/mermaid-js/mermaid/develop/docs/public/favicon.svg" alt="Mermaid">
-        </div>
-        <p class="skill-name">Mermaid</p>
-        <span class="tipo_de_lenguaje">Estructura de Base de Datos</span>
-        <div class="skill-bar-wrap">
-          <div class="skill-bar"><div class="skill-fill"></div></div>
-          <span class="skill-percent-label">80%</span>
-        </div>
-        <span class="skill-level_3">Expert</span>
-      </div>
-
-      <!-- CapCut -->
-      <div class="skill-card mw2-reveal" data-percent="90" data-level="Expert">
-        <div class="skill-icon-wrap">
-          <img class="leguaje_img" src="https://play-lh.googleusercontent.com/M78HyakHaxKrjoeqYx41E9DXfVYYtx67nvc7Ks4G4zFQeaAJdGCi8gzzGSrHIwlrmnJS6zD9S4fAXqdEwfuHQAQ=w240-h480-rw" alt="CapCut">
-        </div>
-        <p class="skill-name">CapCut v1.5</p>
-        <span class="tipo_de_lenguaje">Edición de Videos</span>
-        <div class="skill-bar-wrap">
-          <div class="skill-bar"><div class="skill-fill"></div></div>
-          <span class="skill-percent-label">90%</span>
-        </div>
-        <span class="skill-level_3">Expert</span>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- PROYECTOS -->
-  <section class="section" id="proyectos">
-    <div class="section-header">
-      <span class="section-tag mw2-reveal">// PROJECT_LOG</span>
-      <h2 class="section-title mw2-reveal mw2-delay-1">PROYECTOS</h2>
-      <div class="section-line mw2-reveal mw2-delay-2"></div>
-    </div>
-
-    <div class="projects-grid">
-
-      <!--
-        flip-card--p1 aplica el color del Proyecto 1 (ÉLIX).
-        Para cambiar el color de toda la tarjeta, editá
-        --project-1-color en :root dentro de styles.css.
-      -->
-      <div class="flip-card flip-card--p1 mw2-reveal">
-        <div class="flip-inner">
-
-          <!-- FRENTE: logo grande + nombre + tag -->
-          <div class="flip-front">
-            <img class="project-logo" src="https://i.postimg.cc/yxWP5HmN/ELIX-logo.png" alt="ÉLIX">
-            <h3 class="project-title">ÉLIX</h3>
-            <p class="project-tag">[ Red Social ]</p>
-          </div>
-
-          <!-- DORSO: descripción + techs con logos + botón -->
-          <div class="flip-back" href="#habilidades">
-            <h3 class="project-back-title">ÉLIX</h3>
-            <p class="project-desc">Una mini red social que programé con Python Flet junto 2 amigos para una feria de ciencias.</p>
-
-            <div class="project-techs">
-
-              <!-- Python -->
-              <a class="tech-tag" href="#habilidades">
-                <img class="tech-logo"
-                     src="https://cdn.iconscout.com/icon/free/png-256/free-python-logo-icon-svg-download-png-2945099.png?f=webp&w=128"
-                     alt="Python">
-                Python
-              </a>
-
-              <!-- Flet - Python -->
-              <a class="tech-tag" href="#habilidades">
-                <img class="tech-logo"
-                     src="https://sobytes.gallerycdn.vsassets.io/extensions/sobytes/flet-control-wrap/0.0.2/1712393898571/Microsoft.VisualStudio.Services.Icons.Default"
-                     alt="Python - Flet">
-                Python - Flet
-              </a>
-
-              <!-- MySQL -->
-              <a class="tech-tag" href="#habilidades">
-                <img class="tech-logo"
-                     src="https://tecnologia.uniandes.edu.co/wp-content/uploads/Mysql-Server-8.0-logo.png"
-                     alt="MySQL">
-                MySQL
-              </a>
-
-            </div>
-
-            <a href="Proyectos.html" class="btn-small">[ VER MÁS ]</a>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="flip-card flip-card--p2 mw2-reveal">
-        <div class="flip-inner">
-
-          <!-- FRENTE: logo grande + nombre + tag -->
-          <div class="flip-front">
-            <img class="project-logo" src="https://i.postimg.cc/kX1nVYj4/Me-Debe-Icono.png" alt="ÉLIX">
-            <h3 class="project-title">MeDebe</h3>
-            <p class="project-tag">[ Control De Deudas ]</p>
-          </div>
-
-          <!-- DORSO: descripción + techs con logos + botón -->
-          <div class="flip-back" href="#habilidades">
-            <h3 class="project-back-title">MeDebe</h3>
-            <p class="project-desc">Una pagina web de uso personal que sirve para gestionar deudas.</p>
-
-            <div class="project-techs">
-
-              <!-- HTML -->
-              <a class="tech-tag" href="#habilidades">
-                <img class="tech-logo"
-                     src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/html5/html5-plain.svg"
-                     alt="HTML">
-                HTML
-              </a>
-
-              <!-- CSS -->
-              <a class="tech-tag" href="#habilidades">
-                <img class="tech-logo"
-                     src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/css3/css3-plain.svg"
-                     alt="CSS">
-                CSS
-              </a>
-
-              <!-- JavaScript -->
-              <a class="tech-tag" href="#habilidades">
-                <img class="tech-logo"
-                     src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/javascript/javascript-plain.svg"
-                     alt="JavaScript">
-                JavaScript
-              </a>
-
-            </div>
-
-            <a href="Proyectos.html" class="btn-small">[ VER MÁS ]</a>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="flip-card flip-card--p3 mw2-reveal">
-        <div class="flip-inner">
-
-          <!-- FRENTE: logo grande + nombre + tag -->
-          <div class="flip-front">
-            <img class="project-logo" src="https://i.postimg.cc/Ty1wWwCD/icono-azafran.png" alt="ÉLIX">
-            <h3 class="project-title">Azafrán Mediterráneo</h3>
-            <p class="project-tag">[ Calculadora De Bulvos ]</p>
-          </div>
-
-          <!-- DORSO: descripción + techs con logos + botón -->
-          <div class="flip-back" href="#habilidades">
-            <h3 class="project-back-title">Calculadora para Azafrán Mediterráneo</h3>
-            <p class="project-desc">Una calculadora en forma de pagina web en la que se pueden hacer varios tipos de operacines para ver tu producción como cliente de la empresa.</p>
-
-            <div class="project-techs">
-
-              <!-- HTML -->
-              <a class="tech-tag" href="#habilidades">
-                <img class="tech-logo"
-                     src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/html5/html5-plain.svg"
-                     alt="HTML">
-                HTML
-              </a>
-
-              <!-- CSS -->
-              <a class="tech-tag" href="#habilidades">
-                <img class="tech-logo"
-                     src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/css3/css3-plain.svg"
-                     alt="CSS">
-                CSS
-              </a>
-
-              <!-- JavaScript -->
-              <a class="tech-tag" href="#habilidades">
-                <img class="tech-logo"
-                     src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/javascript/javascript-plain.svg"
-                     alt="JavaScript">
-                JavaScript
-              </a>
-
-            </div>
-
-            <a href="Proyectos.html" class="btn-small">[ VER MÁS ]</a>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="flip-card flip-card--p4 mw2-reveal">
-        <div class="flip-inner">
-
-          <!-- FRENTE: logo grande + nombre + tag -->
-          <div class="flip-front">
-            <img class="project-logo" src="https://i.postimg.cc/wxkT3XYn/Caunto-Falta-Reloj.png" alt="ÉLIX">
-            <h3 class="project-title">CuantoFalta?</h3>
-            <p class="project-tag">[ Control De Deudas ]</p>
-          </div>
-
-          <!-- DORSO: descripción + techs con logos + botón -->
-          <div class="flip-back" href="#habilidades">
-            <h3 class="project-back-title">CuantoFalta?</h3>
-            <p class="project-desc">Una pagina web de uso personal que informa sobre todos los datos de los sobre los horarios de mi colegio.</p>
-
-            <div class="project-techs">
-
-              <!-- HTML -->
-              <a class="tech-tag" href="#habilidades">
-                <img class="tech-logo"
-                     src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/html5/html5-plain.svg"
-                     alt="HTML">
-                HTML
-              </a>
-
-              <!-- CSS -->
-              <a class="tech-tag" href="#habilidades">
-                <img class="tech-logo"
-                     src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/css3/css3-plain.svg"
-                     alt="CSS">
-                CSS
-              </a>
-
-              <!-- JavaScript -->
-              <a class="tech-tag" href="#habilidades">
-                <img class="tech-logo"
-                     src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/javascript/javascript-plain.svg"
-                     alt="JavaScript">
-                JavaScript
-              </a>
-
-            </div>
-
-            <a href="Proyectos.html" class="btn-small">[ VER MÁS ]</a>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="flip-card flip-card--p5 mw2-reveal">
-        <div class="flip-inner">
-
-          <!-- FRENTE: logo grande + nombre + tag -->
-          <div class="flip-front">
-            <img class="project-logo" src="https://i.postimg.cc/FRyFycdC/Booking-Logo-Texto.png" alt="ÉLIX">
-            <h3 class="project-title">Booking</h3>
-            <p class="project-tag">[ Gestor De Estudio ]</p>
-          </div>
-
-          <!-- DORSO: descripción + techs con logos + botón -->
-          <div class="flip-back" href="#habilidades">
-            <h3 class="project-back-title">Booking</h3>
-            <p class="project-desc">Una pagina web de uso personal que estoy desarrollando con unos amigos para nustro curso del colegio, gestiona todo lo que tiene que ver con lso estudios, materias, fechas, horarios, ETC.</p>
-
-            <div class="project-techs">
-
-              <!-- HTML -->
-              <a class="tech-tag" href="#habilidades">
-                <img class="tech-logo"
-                     src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/html5/html5-plain.svg"
-                     alt="HTML">
-                HTML
-              </a>
-
-              <!-- CSS -->
-              <a class="tech-tag" href="#habilidades">
-                <img class="tech-logo"
-                     src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/css3/css3-plain.svg"
-                     alt="CSS">
-                CSS
-              </a>
-
-              <!-- JavaScript -->
-              <a class="tech-tag" href="#habilidades">
-                <img class="tech-logo"
-                     src="https://cdn.jsdelivr.net/npm/devicon@2.16.0/icons/javascript/javascript-plain.svg"
-                     alt="JavaScript">
-                JavaScript
-              </a>
-
-            </div>
-
-            <a href="Proyectos.html" class="btn-small">[ VER MÁS ]</a>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="flip-card flip-card--p6 mw2-reveal">
-        <div class="flip-inner">
-
-          <!-- FRENTE: logo grande + nombre + tag -->
-          <div class="flip-front">
-            <img class="project-logo" src="https://static.wikia.nocookie.net/fortnite/images/e/e6/Creative_-_Logo_-_Fortnite.png/revision/latest/scale-to-width/360?cb=20240407004918" alt="ÉLIX">
-            <h3 class="project-title">MAPAS DE FORTNITE</h3>
-            <p class="project-tag">[ Fortnite - Modo Creativo ]</p>
-          </div>
-
-          <!-- DORSO: descripción + techs con logos + botón -->
-          <div class="flip-back" href="#habilidades">
-            <h3 class="project-back-title">MAPAS DE FORTNITE</h3>
-            <p class="project-desc">De vez en cuando, utilizando el Modo Creativo hago mapas de Fortnite con un amigo.</p>
-
-            <div class="project-techs">
-
-              <!-- Fortnite - Creativo -->
-              <a class="tech-tag" href="https://dev.epicgames.com/documentation/fortnite/fortnite-creative?lang=es-ES">
-                <img class="tech-logo"
-                     src="https://img.icons8.com/ios11/512/FFFFFF/fortnite.png"
-                     alt="Fortnite - Creativo">
-                Fortnite - Creativo
-                <span class="material-symbols-outlined text-icon">open_in_new</span>
-              </a>
-
-            </div>
-
-            <a href="Proyectos.html" class="btn-small">[ VER MÁS ]</a>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Para agregar más proyectos, copiar el bloque .flip-card
-           y cambiar la clase a flip-card--p2, flip-card--p3, etc.
-           Luego definir --project-2-color y demás en :root de styles.css -->
-
-    </div>
-  </section>
-
-  <!-- SOBRE MÍ -->
-  <section class="section" id="sobre-mi">
-    <div class="section-header">
-      <span class="section-tag mw2-reveal">// INFORMACIÓN</span>
-      <h2 class="section-title mw2-reveal mw2-delay-1">SOBRE MÍ</h2>
-      <div class="section-line mw2-reveal mw2-delay-2"></div>
-    </div>
-
-    <div class="about-wrap mw2-reveal">
-      <div class="about-avatar-wrap">
-        <div class="avatar-ring-outer">
-          <div class="avatar-ring-inner">
-            <img  class="solver" src="https://preview.redd.it/absolute-solver-rotate-v0-d0rxedewwdme1.png?width=1131&format=png&auto=webp&s=dc111e0491669f5e237d7161741c4800eb328de4" alt="Absolute_Solver">
-          </div>
-        </div>
-        <div class="avatar-stats">
-          <div class="stat-row">
-            <span class="material-symbols-outlined stat-icon">badge</span>
-            <span class="stat-label">NOMBRE:</span>
-            <span class="stat-val">BяџN0 V4L4я0L0</span>
-          </div>
-          <div class="stat-row">
-            <span class="material-symbols-outlined stat-icon">sentiment_excited</span>
-            <span class="stat-label">APODO PREFERIDO:</span>
-            <span class="stat-val">Bruca</span>
-          </div>
-          <div class="stat-row">
-            <span class="material-symbols-outlined stat-icon">manage_accounts</span>
-            <span class="stat-label">ROL:</span>
-            <span class="stat-val">Programador — Editor</span>
-          </div>
-          <div class="stat-row">
-            <span class="material-symbols-outlined stat-icon">radio_button_checked</span>
-            <span class="stat-label">ESTADO:</span>
-            <span class="stat-val blink-green">Activo</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="about-text-wrap">
-        <p class="about-paragraph">
-          &gt;&gt; Inicializando perfil de usuario...<br><br>
-          Soy <strong>Bruca</strong>, un joven programador que busca convertir ideas en realidad, actualmente cursando en un instituto técnico para recibirme como programador.
-        </p>
-        <p class="about-paragraph">
-          Actualmete <strong>estoy emprendiendo en la micro-empresa</strong>
-            
-        <a class="tech-tag" href="https://tuwebcom.vercel.app/?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAb21jcASgC2JleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA81NjcwNjczNDMzNTI0MjcAAacNAxXlCvdBejDGEM4kRCjuZQBCslFjJzcNLoByfs9QPe9ic9sq7DlMUvpNmg_aem_VJqb4x4_JL_3hvk5-hXSJg">
-          <img class="tech-logo"
-                src="https://i.postimg.cc/mk9nzNPB/Tuweb-logo.png"
-                alt="Tu Web_com">
-          Tu Web_com
-          <span class="material-symbols-outlined text-icon">open_in_new</span>
+      <div class="hero-actions mw2-reveal mw2-delay-5">
+        <a href="#proyectos" class="btn" data-text="[ EXPLORAR PROYECTOS ]">[ EXPLORAR PROYECTOS ]</a>
+
+        <!-- BOTÓN DE CV — hoy oculto (atributo "hidden").
+             PARA ACTIVARLO: 1) guarda tu CV como assets/docs/cv.pdf  2) borra la palabra "hidden" de esta línea. -->
+        <a href="assets/docs/cv.pdf" class="btn" data-text="[ DESCARGAR CV ]" download hidden>
+          [ DESCARGAR CV ]
+          <span class="material-symbols-outlined btn-icon" aria-hidden="true">download</span>
         </a>
+      </div>
+
+      <a class="scroll-indicator" href="#habilidades" aria-label="Bajar a habilidades">
+        <span class="material-symbols-outlined" aria-hidden="true">keyboard_double_arrow_down</span>
+      </a>
+    </section>
+
+    <!-- ===================================================================
+         HABILIDADES
+         CÓMO AGREGAR UNA: copia una <div class="tile skill-card ..."> completa y cambia
+         icono, nombre, descripción, el porcentaje (texto "60%": es el ÚNICO lugar donde
+         se define el nivel) y el nivel (skill-level--junior / --intermediate / --expert).
+         Los iconos van en assets/icons/tech/.
+         =================================================================== -->
+    <section class="section" id="habilidades">
+      <div class="section-header">
+        <span class="section-tag mw2-reveal" data-decipher>// SYSTEM_SKILLS</span>
+        <h2 class="section-title mw2-reveal mw2-delay-1" data-decipher>HABILIDADES</h2>
+        <div class="section-line mw2-reveal mw2-delay-2"></div>
+      </div>
+
+      <div class="skills-grid">
+
+        <div class="tile skill-card mw2-reveal">
+          <div class="tile-icon"><img src="assets/icons/tech/git.svg" alt="Logo de Git" width="30" height="30" loading="lazy" decoding="async"></div>
+          <p class="tile-name">Git</p>
+          <span class="tile-caption">Sistema de control de versiones</span>
+          <div class="skill-bar-wrap"><div class="skill-bar"><div class="skill-fill"></div></div><span class="skill-percent">60%</span></div>
+          <span class="skill-level skill-level--intermediate">Intermediate</span>
+        </div>
+
+        <div class="tile skill-card mw2-reveal">
+          <div class="tile-icon"><img src="assets/icons/tech/html5.svg" alt="Logo de HTML5" width="30" height="30" loading="lazy" decoding="async"></div>
+          <p class="tile-name">HTML</p>
+          <span class="tile-caption">Página Web</span>
+          <div class="skill-bar-wrap"><div class="skill-bar"><div class="skill-fill"></div></div><span class="skill-percent">50%</span></div>
+          <span class="skill-level skill-level--intermediate">Intermediate</span>
+        </div>
+
+        <div class="tile skill-card mw2-reveal">
+          <div class="tile-icon"><img src="assets/icons/tech/css3.svg" alt="Logo de CSS3" width="30" height="30" loading="lazy" decoding="async"></div>
+          <p class="tile-name">CSS</p>
+          <span class="tile-caption">Página Web</span>
+          <div class="skill-bar-wrap"><div class="skill-bar"><div class="skill-fill"></div></div><span class="skill-percent">50%</span></div>
+          <span class="skill-level skill-level--intermediate">Intermediate</span>
+        </div>
+
+        <div class="tile skill-card mw2-reveal">
+          <div class="tile-icon"><img src="assets/icons/tech/javascript.svg" alt="Logo de JavaScript" width="30" height="30" loading="lazy" decoding="async"></div>
+          <p class="tile-name">JavaScript</p>
+          <span class="tile-caption">Lenguaje de Programación</span>
+          <div class="skill-bar-wrap"><div class="skill-bar"><div class="skill-fill"></div></div><span class="skill-percent">30%</span></div>
+          <span class="skill-level skill-level--junior">Junior</span>
+        </div>
+
+        <div class="tile skill-card mw2-reveal">
+          <div class="tile-icon"><img src="assets/icons/tech/python.webp" alt="Logo de Python" width="30" height="30" loading="lazy" decoding="async"></div>
+          <p class="tile-name">Python</p>
+          <span class="tile-caption">Lenguaje de Programación</span>
+          <div class="skill-bar-wrap"><div class="skill-bar"><div class="skill-fill"></div></div><span class="skill-percent">60%</span></div>
+          <span class="skill-level skill-level--intermediate">Intermediate</span>
+        </div>
+
+        <div class="tile skill-card mw2-reveal">
+          <div class="tile-icon"><img src="assets/icons/tech/flet.webp" alt="Logo de Flet" width="30" height="30" loading="lazy" decoding="async"></div>
+          <p class="tile-name">Python + Flet</p>
+          <span class="tile-caption">Librería de Python</span>
+          <div class="skill-bar-wrap"><div class="skill-bar"><div class="skill-fill"></div></div><span class="skill-percent">70%</span></div>
+          <span class="skill-level skill-level--intermediate">Intermediate</span>
+        </div>
+
+        <div class="tile skill-card mw2-reveal">
+          <div class="tile-icon"><img src="assets/icons/tech/mysql.webp" alt="Logo de MySQL" width="30" height="30" loading="lazy" decoding="async"></div>
+          <p class="tile-name">MySQL</p>
+          <span class="tile-caption">Base de Datos</span>
+          <div class="skill-bar-wrap"><div class="skill-bar"><div class="skill-fill"></div></div><span class="skill-percent">60%</span></div>
+          <span class="skill-level skill-level--intermediate">Intermediate</span>
+        </div>
+
+        <div class="tile skill-card mw2-reveal">
+          <div class="tile-icon"><img src="assets/icons/tech/mermaid.svg" alt="Logo de Mermaid" width="30" height="30" loading="lazy" decoding="async"></div>
+          <p class="tile-name">Mermaid</p>
+          <span class="tile-caption">Estructura de Base de Datos</span>
+          <div class="skill-bar-wrap"><div class="skill-bar"><div class="skill-fill"></div></div><span class="skill-percent">80%</span></div>
+          <span class="skill-level skill-level--expert">Expert</span>
+        </div>
+
+        <div class="tile skill-card mw2-reveal">
+          <div class="tile-icon"><img src="assets/icons/tech/capcut.webp" alt="Logo de CapCut" width="30" height="30" loading="lazy" decoding="async"></div>
+          <p class="tile-name">CapCut v1.5</p>
+          <span class="tile-caption">Edición de Videos</span>
+          <div class="skill-bar-wrap"><div class="skill-bar"><div class="skill-fill"></div></div><span class="skill-percent">90%</span></div>
+          <span class="skill-level skill-level--expert">Expert</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PROYECTOS
+         CÓMO AGREGAR UNO:
+           1) Copia un <article class="flip-card ..."> completo.
+           2) Cambia la clase flip-card--pN por la siguiente (p7, p8...) y define sus
+              colores --project-N-* en css/index.css §1.
+           3) data-tech="..." = etiquetas para el filtro (separadas por espacio).
+              Si usas una etiqueta nueva, el botón del filtro aparece solo.
+           4) Pon el logo en assets/img/projects/ (WebP, ~260px de ancho).
+         Las tarjetas giran al pasar el mouse (PC) o al tocarlas (celular).
+         =================================================================== -->
+    <section class="section" id="proyectos">
+      <div class="section-header">
+        <span class="section-tag mw2-reveal" data-decipher>// PROJECT_LOG</span>
+        <h2 class="section-title mw2-reveal mw2-delay-1" data-decipher>PROYECTOS</h2>
+        <div class="section-line mw2-reveal mw2-delay-2"></div>
+      </div>
+
+      <!-- Los botones del filtro los crea js/index.js a partir de los data-tech de abajo -->
+      <div class="projects-filter" id="projects-filter" role="group" aria-label="Filtrar proyectos por tecnología"></div>
+
+      <div class="projects-grid">
+
+        <!-- ÉLIX -->
+        <article class="flip-card flip-card--p1 mw2-reveal" data-tech="python mysql">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img class="project-logo" src="assets/img/projects/elix.webp" alt="Logo de ÉLIX, una mini red social" width="90" height="90" loading="lazy" decoding="async">
+              <h3 class="project-title">ÉLIX</h3>
+              <p class="project-tag">[ Red Social ]</p>
+            </div>
+            <div class="flip-back">
+              <p class="project-back-title">ÉLIX</p>
+              <p class="project-desc">Una mini red social que programé con Python Flet junto 2 amigos para una feria de ciencias.</p>
+              <div class="project-techs">
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/python.webp" alt="Logo de Python" width="14" height="14" loading="lazy">Python</a>
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/flet.webp" alt="Logo de Flet" width="14" height="14" loading="lazy">Python - Flet</a>
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/mysql.webp" alt="Logo de MySQL" width="14" height="14" loading="lazy">MySQL</a>
+              </div>
+              <a href="Proyectos.html" class="btn-small">[ VER MÁS ]</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- MeDebe -->
+        <article class="flip-card flip-card--p2 mw2-reveal" data-tech="web">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img class="project-logo" src="assets/img/projects/medebe.webp" alt="Logo de MeDebe, un billete con un signo de dólar" width="90" height="90" loading="lazy" decoding="async">
+              <h3 class="project-title">MeDebe</h3>
+              <p class="project-tag">[ Control De Deudas ]</p>
+            </div>
+            <div class="flip-back">
+              <p class="project-back-title">MeDebe</p>
+              <p class="project-desc">Una página web de uso personal que sirve para gestionar deudas.</p>
+              <div class="project-techs">
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/html5.svg" alt="Logo de HTML" width="14" height="14" loading="lazy">HTML</a>
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/css3.svg" alt="Logo de CSS" width="14" height="14" loading="lazy">CSS</a>
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/javascript.svg" alt="Logo de JavaScript" width="14" height="14" loading="lazy">JavaScript</a>
+              </div>
+              <a href="Proyectos.html" class="btn-small">[ VER MÁS ]</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Azafrán Mediterráneo -->
+        <article class="flip-card flip-card--p3 mw2-reveal" data-tech="web">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img class="project-logo" src="assets/img/projects/azafran.webp" alt="Icono de Azafrán Mediterráneo, una flor de azafrán" width="90" height="90" loading="lazy" decoding="async">
+              <h3 class="project-title">Azafrán Mediterráneo</h3>
+              <p class="project-tag">[ Calculadora De Bulbos ]</p>
+            </div>
+            <div class="flip-back">
+              <p class="project-back-title">Calculadora para Azafrán Mediterráneo</p>
+              <p class="project-desc">Una calculadora en forma de página web en la que se pueden hacer varios tipos de operaciones para ver tu producción como cliente de la empresa.</p>
+              <div class="project-techs">
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/html5.svg" alt="Logo de HTML" width="14" height="14" loading="lazy">HTML</a>
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/css3.svg" alt="Logo de CSS" width="14" height="14" loading="lazy">CSS</a>
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/javascript.svg" alt="Logo de JavaScript" width="14" height="14" loading="lazy">JavaScript</a>
+              </div>
+              <a href="Proyectos.html" class="btn-small">[ VER MÁS ]</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- CuantoFalta? -->
+        <article class="flip-card flip-card--p4 mw2-reveal" data-tech="web">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img class="project-logo" src="assets/img/projects/cuantofalta.webp" alt="Logo de CuantoFalta?, un reloj azul" width="90" height="90" loading="lazy" decoding="async">
+              <h3 class="project-title">CuantoFalta?</h3>
+              <p class="project-tag">[ Horarios Del Colegio ]</p>
+            </div>
+            <div class="flip-back">
+              <p class="project-back-title">CuantoFalta?</p>
+              <p class="project-desc">Una página web de uso personal que informa todos los datos sobre los horarios de mi colegio.</p>
+              <div class="project-techs">
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/html5.svg" alt="Logo de HTML" width="14" height="14" loading="lazy">HTML</a>
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/css3.svg" alt="Logo de CSS" width="14" height="14" loading="lazy">CSS</a>
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/javascript.svg" alt="Logo de JavaScript" width="14" height="14" loading="lazy">JavaScript</a>
+              </div>
+              <a href="Proyectos.html" class="btn-small">[ VER MÁS ]</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Booking -->
+        <article class="flip-card flip-card--p5 mw2-reveal" data-tech="web">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img class="project-logo" src="assets/img/projects/booking.webp" alt="Logo de Booking, un libro abierto" width="90" height="90" loading="lazy" decoding="async">
+              <h3 class="project-title">Booking</h3>
+              <p class="project-tag">[ Gestor De Estudio ]</p>
+            </div>
+            <div class="flip-back">
+              <p class="project-back-title">Booking</p>
+              <p class="project-desc">Una página web de uso personal que estoy desarrollando con unos amigos para nuestro curso del colegio, gestiona todo lo que tiene que ver con los estudios, materias, fechas, horarios, etc.</p>
+              <div class="project-techs">
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/html5.svg" alt="Logo de HTML" width="14" height="14" loading="lazy">HTML</a>
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/css3.svg" alt="Logo de CSS" width="14" height="14" loading="lazy">CSS</a>
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/javascript.svg" alt="Logo de JavaScript" width="14" height="14" loading="lazy">JavaScript</a>
+              </div>
+              <a href="Proyectos.html" class="btn-small">[ VER MÁS ]</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Mapas de Fortnite -->
+        <article class="flip-card flip-card--p6 mw2-reveal" data-tech="fortnite">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img class="project-logo" src="assets/img/projects/fortnite-creativo.webp" alt="Logo de Fortnite, la letra F" width="90" height="90" loading="lazy" decoding="async">
+              <h3 class="project-title">MAPAS DE FORTNITE</h3>
+              <p class="project-tag">[ Fortnite - Modo Creativo ]</p>
+            </div>
+            <div class="flip-back">
+              <p class="project-back-title">MAPAS DE FORTNITE</p>
+              <p class="project-desc">De vez en cuando, utilizando el Modo Creativo hago mapas de Fortnite con un amigo.</p>
+              <div class="project-techs">
+                <a class="tech-tag" href="https://dev.epicgames.com/documentation/fortnite/fortnite-creative?lang=es-ES" target="_blank" rel="noopener noreferrer">
+                  <img class="tech-logo" src="assets/icons/tech/fortnite.webp" alt="Logo de Fortnite" width="14" height="14" loading="lazy">Fortnite - Creativo
+                  <span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+              <a href="Proyectos.html" class="btn-small">[ VER MÁS ]</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SOBRE MÍ
+         =================================================================== -->
+    <section class="section" id="sobre-mi">
+      <div class="section-header">
+        <span class="section-tag mw2-reveal" data-decipher>// INFORMACIÓN</span>
+        <h2 class="section-title mw2-reveal mw2-delay-1" data-decipher>SOBRE MÍ</h2>
+        <div class="section-line mw2-reveal mw2-delay-2"></div>
+      </div>
+
+      <div class="about-wrap mw2-reveal">
+        <div class="about-avatar-wrap">
+          <div class="avatar-ring-outer">
+            <div class="avatar-ring-inner">
+              <img class="avatar-img" src="assets/img/absolute-solver.webp" alt="Emblema rojo de Absolute Solver, mi avatar" width="120" height="120" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="avatar-stats">
+            <div class="stat-row">
+              <span class="material-symbols-outlined stat-icon" aria-hidden="true">badge</span>
+              <span class="stat-label">NOMBRE:</span>
+              <span class="stat-val">BяџN0 V4L4я0L0</span>
+            </div>
+            <div class="stat-row">
+              <span class="material-symbols-outlined stat-icon" aria-hidden="true">sentiment_excited</span>
+              <span class="stat-label">APODO PREFERIDO:</span>
+              <span class="stat-val">Bruca</span>
+            </div>
+            <div class="stat-row">
+              <span class="material-symbols-outlined stat-icon" aria-hidden="true">manage_accounts</span>
+              <span class="stat-label">ROL:</span>
+              <span class="stat-val">Programador — Editor</span>
+            </div>
+            <div class="stat-row">
+              <span class="material-symbols-outlined stat-icon" aria-hidden="true">radio_button_checked</span>
+              <span class="stat-label">ESTADO:</span>
+              <span class="stat-val blink-green">Activo</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-text-wrap">
+          <p class="about-paragraph">
+            &gt;&gt; Inicializando perfil de usuario...<br><br>
+            Soy <strong>Bruca</strong>, un joven programador que busca convertir ideas en realidad, actualmente cursando en un instituto técnico para recibirme como programador.
+          </p>
+          <p class="about-paragraph">
+            Actualmente <strong>estoy emprendiendo en la micro-empresa</strong>
+            <a class="tech-tag" href="https://tuwebcom.vercel.app/" target="_blank" rel="noopener noreferrer">
+              <img class="tech-logo" src="assets/img/tuweb-logo.webp" alt="Logo de Tu Web_com" width="14" height="14" loading="lazy">Tu Web_com
+              <span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span>
+            </a>
             en donde desarrollamos sistemas personalizados y sitios web que se adaptan exactamente a tu negocio. A diferencia de las grandes empresas, nosotros te conocemos, te escuchamos y estamos con vos en cada paso.
-        </p>
-
-        <p class="about-paragraph">
-          Me gusta mucho <strong>programar, diseñar, editar y aprender cosas nuevas.<br><br></strong>
-        </p>
-        <p class="about-code-line">
-          <span class="code-kw">const</span> status = <span class="code-str">"disponible para proyectos"</span>;
-        </p>
+          </p>
+          <p class="about-paragraph">
+            Me gusta mucho <strong>programar, diseñar, editar y aprender cosas nuevas.</strong>
+          </p>
+          <p class="about-code-line">
+            <span class="code-kw">const</span> status = <span class="code-str">"disponible para proyectos"</span>;
+          </p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CONTACTO -->
-  <section class="section" id="contacto">
-    <div class="section-header">
-      <span class="section-tag mw2-reveal">// CONTACTO</span>
-      <h2 class="section-title mw2-reveal mw2-delay-1">CONTACTO</h2>
-      <div class="section-line mw2-reveal mw2-delay-2"></div>
-    </div>
-
-    <div class="contact-wrap">
-      <div class="contact-form-box mw2-reveal">
-        <div class="form-row">
-          <label class="form-label">
-            <span class="material-symbols-outlined form-icon">person</span>
-            // TU_NOMBRE
-          </label>
-          <input class="form-input" type="text" placeholder="Tu nombre" id="Nombre" />
-        </div>
-        <div class="form-row">
-          <label class="form-label">
-            <span class="material-symbols-outlined form-icon">alternate_email</span>
-            // TU_CORREO
-          </label>
-          <input class="form-input" type="email" placeholder="Tu email" />
-        </div>
-        <div class="form-row">
-          <label class="form-label">
-            <span class="material-symbols-outlined form-icon">chat_bubble</span>
-            // MENSAJE
-          </label>
-          <p class="hero-subname glitch-text mw2-reveal mw2-delay-1" >La página todavia esta en desarrollo y esta parte todavía no esta terminada, lamento los inconvenientes.</p><span class="cursor-blink">_</span>
-          <!-- <textarea class="form-textarea" placeholder="Escribe tu mensaje..."></textarea> -->
-        </div>
-        <button class="btn-primary glitch-btn" data-text="[ ENVIAR ]" id="bt_enviar_correo" onclick="Boton_Enviar_Correo()"> 
-          [ ENVIAR ]
-          <span class="material-symbols-outlined btn-icon">send</span>
-        </button>
+    <!-- ===================================================================
+         CONTACTO — formulario con protección anti-spam
+         La lógica está en js/index.js §5 (leer ahí cómo activarlo y qué protecciones tiene).
+         - #cf-website es un campo SEÑUELO invisible: si algo lo rellena, es un bot.
+         - #cf-dev-notice se muestra solo mientras el formulario no tenga su clave de envío.
+         =================================================================== -->
+    <section class="section" id="contacto">
+      <div class="section-header">
+        <span class="section-tag mw2-reveal" data-decipher>// CONTACTO</span>
+        <h2 class="section-title mw2-reveal mw2-delay-1" data-decipher>CONTACTO</h2>
+        <div class="section-line mw2-reveal mw2-delay-2"></div>
       </div>
-    </div>
-  </section>
 
-  <!-- FOOTER -->
+      <div class="contact-wrap">
+        <form class="contact-form-box mw2-reveal" id="contact-form" novalidate>
+
+          <p class="form-notice" id="cf-dev-notice" hidden>
+            El envío de mensajes todavía está en desarrollo. Mientras tanto puedes contactarme con el botón
+            <strong>CONTACTAR</strong> de arriba o desde <a href="Redes.html">Mis Redes</a>.
+          </p>
+
+          <div class="form-row">
+            <label class="form-label" for="cf-name">
+              <span class="material-symbols-outlined form-icon" aria-hidden="true">person</span>// TU_NOMBRE
+            </label>
+            <input class="form-input" id="cf-name" name="name" type="text" placeholder="Tu nombre" autocomplete="name" maxlength="60" required aria-describedby="cf-name-error">
+            <span class="form-error" id="cf-name-error"></span>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="cf-email">
+              <span class="material-symbols-outlined form-icon" aria-hidden="true">alternate_email</span>// TU_CORREO
+            </label>
+            <input class="form-input" id="cf-email" name="email" type="email" placeholder="Tu email" autocomplete="email" maxlength="120" required aria-describedby="cf-email-error">
+            <span class="form-error" id="cf-email-error"></span>
+          </div>
+
+          <div class="form-row">
+            <label class="form-label" for="cf-message">
+              <span class="material-symbols-outlined form-icon" aria-hidden="true">chat_bubble</span>// MENSAJE
+            </label>
+            <textarea class="form-textarea" id="cf-message" name="message" placeholder="Escribe tu mensaje..." maxlength="1000" required aria-describedby="cf-message-error"></textarea>
+            <span class="form-count" id="cf-count" aria-hidden="true">0/1000</span>
+            <span class="form-error" id="cf-message-error"></span>
+          </div>
+
+          <!-- SEÑUELO ANTI-BOTS: las personas no lo ven ni lo rellenan; muchos bots sí -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="cf-website">No rellenes este campo</label>
+            <input type="text" id="cf-website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button class="btn" type="submit" data-text="[ ENVIAR ]">
+            <span class="btn-label">[ ENVIAR ]</span>
+            <span class="material-symbols-outlined btn-icon" aria-hidden="true">send</span>
+          </button>
+
+          <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================
+       FOOTER (igual en las 5 páginas)
+       data-year se actualiza solo con el año actual. La versión "V 1.2.0" es texto fijo:
+       al publicar cambios importantes, búscala y súbela en los 5 HTML.
+       =================================================================== -->
   <footer class="footer">
     <div class="footer-line"></div>
     <p class="footer-copy">
-      <span class="footer-bracket">// </span>x BRUCA<span class="footer-poo">P.O.O.</span>
-      <span class="footer-bracket"> — </span>2026
+      <span class="footer-bracket">// </span>x BRUCA<span class="poo">P.O.O.</span>
+      <span class="footer-bracket"> — </span><span data-year>2026</span>
     </p>
-    <div class="footer-socials">
-      <a href="Redes.html" class="btn-primary glitch-btn mw2-reveal mw2-delay-5" data-text="[ MIS REDES ]">
-        [ MIS REDES ]
-      </a>
-    </div>
+    <ul class="footer-links">
+      <li><a href="#inicio">INICIO</a></li>
+      <li><a href="#habilidades">HABILIDADES</a></li>
+      <li><a href="#proyectos">PROYECTOS</a></li>
+      <li><a href="#sobre-mi">SOBRE MÍ</a></li>
+      <li><a href="#contacto">CONTACTO</a></li>
+      <li><a href="Redes.html">MIS REDES</a></li>
+    </ul>
+    <a href="Redes.html" class="btn" data-text="[ MIS REDES ]">[ MIS REDES ]</a>
     <p class="footer-bottom">
-      <span class="material-symbols-outlined footer-icon">memory</span>
-      SYSTEM_ONLINE — V 1.1.1
+      <span class="material-symbols-outlined footer-icon" aria-hidden="true">memory</span>
+      SYSTEM_ONLINE — V 1.2.0
     </p>
   </footer>
 
-  <script src="script.js"></script>
 </body>
 </html>

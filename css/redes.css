@@ -1,0 +1,81 @@
+/* =====================================================================
+   css/redes.css — SOLO para Redes.html
+   Las tarjetas usan la base .tile de styles.css; aquí solo se ajusta su tamaño
+   y se estilan la separación animada y el texto de "otras redes".
+
+   CÓMO AGREGAR UNA RED:
+   1) Copia una <a class="tile redes-card ..."> de Redes.html.
+   2) Pon el icono en assets/icons/social/ (WebP o PNG cuadrado de ~128px).
+   3) Cambia href, alt, nombre y descripción.
+   Para una red "secundaria" (más chica) agrega también redes-card--secundaria
+   y ponla en el segundo .redes-grid.
+   ===================================================================== */
+
+.redes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+.redes-grid--secundaria { gap: 1rem; }
+
+.redes-card { width: 160px; cursor: pointer; }
+.redes-card .tile-icon img { width: 100%; height: 100%; padding: 6px; }
+
+/* Versión pequeña para las redes que casi no uso */
+.redes-card--secundaria { width: 120px; padding: 1rem 0.7rem; gap: 0.5rem; }
+.redes-card--secundaria .tile-icon { width: 48px; height: 48px; }
+.redes-card--secundaria .tile-name { font-size: 0.7rem; }
+.redes-card--secundaria .tile-caption { font-size: 0.65rem; }
+
+/* Línea separadora con un destello que viaja de izquierda a derecha
+   CÓMO MODIFICAR: velocidad → duración de "viajar" (2.5s); grosor → height. */
+.redes-separator {
+  position: relative;
+  width: 100%; height: 2px;
+  margin: 3rem 0 1.5rem;
+  overflow: hidden;
+  background: var(--red-glow);
+  border-radius: 2px;
+}
+.redes-separator-glow {
+  position: absolute;
+  left: -55%;
+  width: 55%; height: 100%;
+  background: linear-gradient(90deg, transparent, var(--red), transparent);
+  animation: viajar 2.5s ease-in-out infinite;
+}
+@keyframes viajar {
+  0%   { left: -55%; opacity: 0; }
+  8%   { opacity: 1; }
+  92%  { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+.redes-aside {
+  display: block;
+  margin-bottom: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: var(--red-text);
+}
+
+@media (max-width: 768px) {
+  .redes-card { width: calc(50% - 0.75rem); }          /* 2 por fila en celular */
+  .redes-card--secundaria { width: 120px; }
+}
+
+@media (min-width: 1440px) {
+  .redes-card { width: 185px; padding: 1.8rem 1.2rem; }
+  .redes-card .tile-icon { width: 76px; height: 76px; }
+  .redes-card--secundaria { width: 140px; padding: 1.2rem 0.9rem; }
+  .redes-card--secundaria .tile-icon { width: 56px; height: 56px; }
+}
+@media (min-width: 1920px) {
+  .redes-card { width: 210px; padding: 2rem 1.4rem; }
+  .redes-card .tile-icon { width: 84px; height: 84px; }
+  .redes-card--secundaria { width: 160px; }
+  .redes-card--secundaria .tile-icon { width: 64px; height: 64px; }
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  sitemap.xml — lista de páginas que quieres que Google indexe.
+  COMO MODIFICAR: agrega un <url> por cada página nueva; actualiza <lastmod> (AAAA-MM-DD) cuando cambie.
+  Las URLs van SIN ".html" porque Cloudflare Pages las sirve así (/Redes en vez de /Redes.html).
+  Proyectos y Habilidades NO están a propósito: están EN PROCESO. Agrégalas cuando tengan contenido
+  (y cambia su <meta name="robots"> de "noindex" a "index, follow").
+  Si cambias de dominio, reemplaza portfolio-5cu.pages.dev (ver README).
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://portfolio-5cu.pages.dev/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-5cu.pages.dev/Redes</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.6</priority>
+  </url>
+</urlset>

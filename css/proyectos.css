@@ -1,0 +1,12 @@
+/* =====================================================================
+   css/proyectos.css — SOLO para Proyectos.html (página EN PROCESO)
+   El diseño de la pantalla de estado está en styles.css (.status-page).
+   Aquí solo va lo propio de esta página.
+
+   CÓMO MODIFICAR:
+   - Palabra gigante de fondo: cambia el texto de --watermark.
+   - Cuando la página tenga contenido real, agrega sus estilos aquí abajo.
+   ===================================================================== */
+:root {
+  --watermark: "PROYECTOS";
+}

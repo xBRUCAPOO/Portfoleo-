@@ -1,0 +1,10 @@
+# robots.txt — le dice a Google y otros buscadores qué pueden rastrear.
+# QUE HACE: permite todo, excepto la carpeta tools/ (herramientas internas, no es contenido).
+# Las páginas EN PROCESO (Proyectos/Habilidades) y la 404 llevan <meta name="robots" content="noindex">
+# en su HTML; NO las bloqueo aquí a propósito, porque si el buscador no puede entrar, no ve el "noindex".
+# Si cambias de dominio, cambia la URL del Sitemap.
+User-agent: *
+Allow: /
+Disallow: /tools/
+
+Sitemap: https://portfolio-5cu.pages.dev/sitemap.xml

@@ -1,0 +1,28 @@
+/* =====================================================================
+   css/404.css — SOLO para 404.html (página de error)
+   La estructura (.status-page, .terminal-log, botones) está en styles.css.
+   Aquí va el "404" gigante con efecto glitch.
+
+   OJO: Cloudflare sirve este archivo en CUALQUIER ruta inexistente
+   (ej. /algo/que/no/existe), por eso 404.html usa rutas que empiezan con "/".
+
+   CÓMO MODIFICAR:
+   - Tamaño del número: font-size de .error-code.
+   - Palabra de fondo: --watermark.
+   ===================================================================== */
+:root {
+  --watermark: "ERROR";
+}
+
+/* Título más chico que el de las páginas EN PROCESO (el texto es más largo) */
+.status-title { font-size: clamp(1.5rem, 5.5vw, 3.6rem); }
+
+.error-code {
+  font-family: var(--font-hud);
+  font-size: clamp(5rem, 24vw, 13rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: 0.04em;
+  color: var(--white);
+  /* el efecto glitch usa data-text (definido en styles.css, .glitch-text) */
+}
