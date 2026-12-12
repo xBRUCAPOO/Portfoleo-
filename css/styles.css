@@ -1,6 +1,6 @@
 /* =====================================================================
    css/styles.css — ESTILOS GLOBALES (se cargan en TODAS las páginas)
-   Temática: futurista celeste / BO3 / Absolute Solver
+   Temática: futurista roja / BO3 / Absolute Solver
 
    REGLA DEL PROYECTO
    - Aquí va lo que se usa en 2 o más páginas (navbar, botones, footer...).
@@ -39,14 +39,14 @@
    CÓMO MODIFICAR: Cambia un valor aquí y cambia en TODA la web.
    ===================================================================== */
 :root {
-  /* — Color de acento: CELESTE (es el color de toda la web; cámbialo aquí y cambia todo) — */
-  --accent-rgb:    63, 184, 245;                 /* el mismo celeste en R, G, B: sirve para rgba(var(--accent-rgb), 0.2) */
-  --accent:        #3fb8f5;                      /* principal: bordes, líneas, fondos, textos GRANDES */
-  --accent-bright: #7dd3fc;                      /* acentos y brillos */
-  --accent-dim:    #15597d;                      /* celeste apagado: bordes en reposo */
+  /* — Color de acento: ROJO (es el color de toda la web; cámbialo aquí y cambia todo) — */
+  --accent-rgb:    230, 0, 0;                    /* el mismo rojo en R, G, B: sirve para rgba(var(--accent-rgb), 0.2) */
+  --accent:        #e60000;                      /* principal: bordes, líneas, fondos, textos GRANDES */
+  --accent-bright: #ff1a1a;                      /* acentos y brillos */
+  --accent-dim:    #8b0000;                      /* rojo apagado: bordes en reposo */
   --accent-glow:   rgba(var(--accent-rgb), 0.35);/* resplandor (sombras) */
-  --accent-text:   #66ccff;                      /* celeste para texto pequeño (contraste 11:1 sobre negro) */
-  --danger:        #ff2a2a;                      /* el ÚNICO rojo que queda: errores (formulario, terminal) y nivel Junior */
+  --accent-text:   #ff2a2a;                      /* rojo SOLO para texto pequeño (contraste 4.8:1 o más) */
+  --danger:        #ff2a2a;                      /* rojo de ERRORES (formulario, terminal) y nivel Junior: va aparte para que no cambie si cambias el acento */
 
   /* — Negros y grises de fondo — */
   --black:   #000000;
@@ -74,7 +74,7 @@
   --project-9-color: #ffd400;  --project-9-bright: #ffe033;  --project-9-glow: rgba(255, 212, 0, 0.35);
 
   /* — Colores de apoyo — */
-  --code-keyword:  #66ccff;
+  --code-keyword:  #ff2a2a;
   --code-string:   #f1fa8c;
   --orange:        #b77400;            /* nivel Intermedio */
   --green:         #009c22;            /* nivel Experto */
@@ -148,7 +148,7 @@ img { max-width: 100%; height: auto; }
   z-index: 2000;
   padding: 0.6rem 1rem;
   background: var(--accent);
-  color: var(--black);
+  color: #fff;
   font-family: var(--font-hud);
   font-size: 0.75rem;
   letter-spacing: 0.1em;
@@ -164,14 +164,14 @@ img { max-width: 100%; height: auto; }
   outline-offset: 3px;
 }
 
-::selection { background: var(--accent); color: var(--black); }   /* color al seleccionar texto */
+::selection { background: var(--accent); color: #fff; }   /* color al seleccionar texto */
 
 
 /* =====================================================================
    4. FONDO ANIMADO
    QUÉ ES:        Capas decorativas detrás del contenido.
    CÓMO FUNCIONA: - body::before  = scanlines (rayas tipo monitor CRT)
-                  - body::after   = línea celeste que baja por la pantalla
+                  - body::after   = línea roja que baja por la pantalla
                   - #matrix-canvas y .particle los crea js/script.js
    CÓMO MODIFICAR: opacidades aquí; cantidad/velocidad en js/script.js.
    ===================================================================== */
@@ -281,11 +281,11 @@ body::after {
 /* =====================================================================
    8. NAVBAR
    QUÉ ES:        Barra fija superior, igual en todas las páginas.
-   CÓMO FUNCIONA: - La sección en la que estás se marca en BLANCO con una línea celeste
+   CÓMO FUNCIONA: - La sección en la que estás se marca en BLANCO con una línea roja
                     debajo: js/script.js pone aria-current en el enlace activo
                     (en index al hacer scroll; en otras páginas va escrito en el HTML).
                   - .is-scrolled (la pone el JS al bajar) la hace más compacta.
-                  - .scroll-progress (la crea el JS) es la línea celeste que crece al bajar.
+                  - .scroll-progress (la crea el JS) es la línea roja que crece al bajar.
                   - Menú hamburguesa: desde 1100px de ancho hacia abajo (ver sección 19).
    CÓMO MODIFICAR: color activo → .nav-link[aria-current]; botón CONTACTAR → .nav-cta.
    ===================================================================== */
@@ -340,7 +340,7 @@ body::after {
   text-decoration: none;
   transition: color var(--dur) var(--ease-out);
 }
-/* Línea celeste inferior: crece desde la izquierda */
+/* Línea roja inferior: crece desde la izquierda */
 .nav-link::after {
   content: '';
   position: absolute;
@@ -354,7 +354,7 @@ body::after {
 }
 .nav-link:hover { color: var(--accent-text); }
 .nav-link:hover::after { transform: scaleX(1); }
-/* SECCIÓN ACTIVA: texto blanco + línea celeste (va después de :hover para ganarle) */
+/* SECCIÓN ACTIVA: texto blanco + línea roja (va después de :hover para ganarle) */
 .nav-link[aria-current] { color: var(--white); }
 .nav-link[aria-current]::after { transform: scaleX(1); }
 
@@ -373,7 +373,7 @@ body::after {
   font-family: var(--font-hud);
   font-size: 0.7rem;
   letter-spacing: 0.15em;
-  color: var(--black);               /* negro sobre celeste = contraste 8.9:1 (el blanco no se lee) */
+  color: #fff;                       /* blanco puro sobre rojo = contraste 4.8:1 */
   text-decoration: none;
   background: var(--accent);
   border: 1px solid var(--accent-bright);
@@ -470,9 +470,9 @@ body::after {
 
 /* =====================================================================
    10. BOTONES (.btn)
-   QUÉ ES:        Botón de contorno celeste con relleno que sube al pasar el mouse
+   QUÉ ES:        Botón de contorno rojo con relleno que sube al pasar el mouse
                   y efecto glitch encima.
-   CÓMO FUNCIONA: - ::before = relleno celeste que sube desde abajo.
+   CÓMO FUNCIONA: - ::before = relleno rojo que sube desde abajo.
                   - ::after  = copia del texto (atributo data-text) que "tiembla".
                   - Si el texto del botón cambia por JS, actualiza también data-text.
    CÓMO USARLO:   <a class="btn" href="..." data-text="[ TEXTO ]">[ TEXTO ]</a>
@@ -506,7 +506,7 @@ body::after {
   bottom: 0; left: 0;
   z-index: -1;
   width: 100%; height: 0;
-  background: var(--accent-bright);     /* el texto negro sobre celeste claro da contraste 11:1 */
+  background: var(--accent-bright);     /* el texto negro sobre #ff1a1a da contraste 5.4:1 */
   transition: height var(--dur) var(--ease-out);
 }
 .btn:hover::before { height: 100%; }
@@ -679,7 +679,7 @@ body::after {
 /* =====================================================================
    12. TEXTO GLITCH Y MARCA
    ===================================================================== */
-/* Marca: "x BRUCA" + "P.O.O." en celeste.   <span class="poo">P.O.O.</span> */
+/* Marca: "x BRUCA" + "P.O.O." en rojo.   <span class="poo">P.O.O.</span> */
 .poo { color: var(--accent-bright); }
 /* Versión neón con parpadeo (títulos grandes) */
 .poo-neon {
@@ -785,7 +785,7 @@ body::after {
 .terminal-log .err { color: var(--danger); }
 
 
-/* Barra de carga: una línea celeste que barre la parte superior mientras la página
+/* Barra de carga: una línea roja que barre la parte superior mientras la página
    todavía no terminó de cargar (la crea y la quita js/script.js). Evita que parezca colgada. */
 .load-bar {
   position: fixed;
@@ -967,7 +967,7 @@ body::after {
   75%  { transform: translate(15px, -30px); opacity: 0.9; }
   100% { transform: translate(0, 0);       opacity: 0.3; }
 }
-@keyframes cta-pulse {                 /* aro celeste que se expande en el botón CONTACTAR */
+@keyframes cta-pulse {                 /* aro rojo que se expande en el botón CONTACTAR */
   0%   { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0.55); }
   70%  { box-shadow: 0 0 0 12px rgba(var(--accent-rgb), 0); }
   100% { box-shadow: 0 0 0 0 rgba(var(--accent-rgb), 0); }

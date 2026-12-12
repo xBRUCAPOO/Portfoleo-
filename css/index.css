@@ -20,7 +20,7 @@
    CÓMO FUNCIONA: Los colores --project-N-* viven en styles.css §1 (los comparten la
                   tarjeta del index, la lista Proyectos.html y cada página de proyecto).
                   .flip-card--pN define --proj-* a partir de ellos; todo el estilo de la
-                  tarjeta usa --proj-*, con el celeste como color por defecto.
+                  tarjeta usa --proj-*, con el rojo como color por defecto.
    CÓMO MODIFICAR: cambia SOLO --project-N-color/bright/glow en styles.css §1.
                   Proyecto nuevo: usa el número siguiente y agrega .flip-card--pN abajo.
    ===================================================================== */

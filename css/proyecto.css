@@ -402,7 +402,7 @@
    QUÉ ES:        Una tarjeta por persona. Cada perfil lleva SU PROPIO color (no el del proyecto).
    COLOR:         Se define con --person-color en la propia tarjeta; el resto (brillo, borde,
                   resplandor) se calcula solo a partir de ese color.
-                  Por defecto es el celeste de la web (--accent). Las tarjetas is-pending son
+                  Por defecto es el color de la web (--accent, hoy rojo). Las tarjetas is-pending son
                   grises hasta que tengan dueño.
                   Ejemplo para dar a un amigo su color:
                   <a class="tile team-card" style="--person-color: #ff8a00" ...>

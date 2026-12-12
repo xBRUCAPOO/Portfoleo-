@@ -1,6 +1,6 @@
 /* =====================================================================
    js/script.js — JAVASCRIPT GLOBAL (se carga en TODAS las páginas)
-   Temática: futurista celeste / BO3 / Absolute Solver
+   Temática: futurista roja / BO3 / Absolute Solver
 
    REGLA DEL PROYECTO
    - Aquí va lo que se usa en 2 o más páginas.
@@ -85,7 +85,7 @@ const ready = new Promise((resolve) => {
 let isReady = false;
 ready.then(() => { isReady = true; });
 
-/* Barra de carga: línea celeste que barre el borde superior mientras la página no está lista
+/* Barra de carga: línea roja que barre el borde superior mientras la página no está lista
    (estilos en styles.css §13). En index la tapa la pantalla de arranque; en el resto de
    páginas es lo único que indica que sigue cargando. */
 function initLoadBar() {
@@ -188,9 +188,9 @@ function initSounds() {
    QUÉ ES:        Decoración detrás del contenido.
    CÓMO FUNCIONA: - Lluvia: un <canvas> donde caen palabras de código. Se pausa sola
                     si la pestaña está oculta o si los efectos están apagados (ahorra batería).
-                  - Partículas: puntos celestes que flotan (su animación está en styles.css).
+                  - Partículas: puntos rojos que flotan (su animación está en styles.css).
    CÓMO MODIFICAR: tokens del código → CODE_TOKENS; cantidad/velocidad → CONFIG arriba;
-                  colores → el celeste sale de --accent (css/styles.css §1).
+                  colores → salen de --accent (css/styles.css §1).
    ===================================================================== */
 const CODE_TOKENS = [
   'const', 'let', 'var', 'function', 'return', 'async', 'await',
@@ -209,13 +209,13 @@ const CODE_TOKENS = [
   'SELECT', 'FROM', 'WHERE', 'JOIN', 'INSERT',
 ];
 
-/* Lee una variable de css/styles.css §1 (así el JS y el CSS usan siempre el mismo celeste) */
+/* Lee una variable de css/styles.css §1 (así el JS y el CSS usan siempre el mismo color) */
 const cssVar = (name, fallback) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
 
 const rain = (() => {
   const { fontSize, frameMs } = CONFIG.rain;
   const columnWidth = fontSize * 6;
-  let canvas, ctx, drops = [], lastWidth = 0, lastFrame = 0, running = false, color = '#3fb8f5';
+  let canvas, ctx, drops = [], lastWidth = 0, lastFrame = 0, running = false, color = '#e60000';
 
   function resize() {
     /* En celulares el scroll cambia solo la ALTURA (barra del navegador):
@@ -274,7 +274,7 @@ const rain = (() => {
 function initParticles() {
   const count = window.innerWidth < 768 ? CONFIG.particles.mobile : CONFIG.particles.desktop;
   const fragment = document.createDocumentFragment();
-  const rgb = cssVar('--accent-rgb', '63, 184, 245');
+  const rgb = cssVar('--accent-rgb', '230, 0, 0');
   for (let i = 0; i < count; i++) {
     const p = document.createElement('div');
     p.className = 'particle';
@@ -303,7 +303,7 @@ function initParticles() {
                   - Menú hamburguesa: abre/cierra, cambia el icono, se cierra con Escape,
                     al tocar un enlace o al tocar fuera.
                   - Sección activa (solo si hay enlaces #ancla, como en index): marca en
-                    BLANCO + línea celeste el enlace de la sección que cruza el centro de la
+                    BLANCO + línea roja el enlace de la sección que cruza el centro de la
                     pantalla (aria-current="location").
                   - En otras páginas el enlace activo va escrito en el HTML con aria-current="page".
    CÓMO MODIFICAR: umbral de .is-scrolled → SCROLLED_AT; qué parte de la pantalla
@@ -453,7 +453,7 @@ function initReveal() {
        con el evento 'intro:done' (y ya espera a que la página esté cargada).
        El setTimeout es un seguro por si el aviso nunca llegara.
      - Cualquier otra página: cuando la página terminó de cargar (XB.ready). Si la conexión
-       es lenta, los elementos esperan (la barra de carga celeste indica que sigue cargando). */
+       es lenta, los elementos esperan (la barra de carga roja indica que sigue cargando). */
   const hasIntro = $('#boot-screen') && !document.documentElement.classList.contains('no-boot');
   if (hasIntro) {
     document.addEventListener('intro:done', observeAll, { once: true });
@@ -466,7 +466,7 @@ function initReveal() {
 
 /* =====================================================================
    6. BRILLO QUE SIGUE AL MOUSE
-   QUÉ ES:        Un resplandor celeste suave dentro de las tarjetas (.tile) que sigue al cursor.
+   QUÉ ES:        Un resplandor rojo suave dentro de las tarjetas (.tile) que sigue al cursor.
    CÓMO FUNCIONA: Un solo listener guarda la posición del mouse dentro de la tarjeta en
                   las variables CSS --mx y --my; el CSS (styles.css §11) dibuja el brillo.
                   Solo se activa en dispositivos con mouse.
