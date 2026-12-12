@@ -37,11 +37,11 @@
   line-height: 1.2;
   letter-spacing: 0.12em;
   color: var(--white);
-  text-shadow: 0 0 18px var(--proj-glow, var(--red-glow));
+  text-shadow: 0 0 18px var(--proj-glow, var(--accent-glow));
 }
 .proj-text p { margin-bottom: 1.2rem; font-size: 1.08rem; line-height: 1.85; color: var(--text-muted); }
 .proj-text p:last-child { margin-bottom: 0; }
-.proj-text a { color: var(--red-text); }
+.proj-text a { color: var(--accent-text); }
 .proj-text .section-tag { text-align: left; }
 
 /* Botones de imagen (abren el visor): sin aspecto de botón */
@@ -69,7 +69,7 @@
   font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
   color: #fff;
   background: rgba(0, 0, 0, 0.7);
-  border: 1px solid var(--proj-color, var(--red));
+  border: 1px solid var(--proj-color, var(--accent));
   opacity: 0;
   transition: opacity var(--dur);
 }
@@ -145,7 +145,7 @@
   transition: color var(--dur);
 }
 .proj-back .material-symbols-outlined { font-size: 1rem; transition: transform var(--dur) var(--ease-out); }
-.proj-back:hover { color: var(--red-text); }
+.proj-back:hover { color: var(--accent-text); }
 .proj-back:hover .material-symbols-outlined { transform: translateX(-4px); }
 
 .proj-id { display: flex; align-items: center; gap: 1.6rem; }
@@ -303,7 +303,7 @@
 }
 .proj-facts-title { margin-bottom: 1.1rem; font-family: var(--font-hud); font-size: 0.85rem; letter-spacing: 0.2em; color: var(--white); }
 .proj-facts dl { display: grid; gap: 0.95rem; }
-.proj-facts dt { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; color: var(--red-text); }
+.proj-facts dt { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; color: var(--accent-text); }
 .proj-facts dd { margin-top: 0.15rem; font-size: 1.02rem; line-height: 1.4; color: var(--white); }
 .proj-facts .project-techs { justify-content: flex-start; margin-top: 0.4rem; }
 .proj-facts-actions { display: grid; gap: 0.7rem; margin-top: 1.4rem; }
@@ -399,6 +399,13 @@
 
 /* =====================================================================
    7. PARTICIPANTES (cards)
+   QUÉ ES:        Una tarjeta por persona. Cada perfil lleva SU PROPIO color (no el del proyecto).
+   COLOR:         Se define con --person-color en la propia tarjeta; el resto (brillo, borde,
+                  resplandor) se calcula solo a partir de ese color.
+                  Por defecto es el celeste de la web (--accent). Las tarjetas is-pending son
+                  grises hasta que tengan dueño.
+                  Ejemplo para dar a un amigo su color:
+                  <a class="tile team-card" style="--person-color: #ff8a00" ...>
    CÓMO AGREGAR UNO: copia un <li class="tile team-card"> y cambia nombre, usuario, rol e imagen.
                   Las cards con la clase is-pending (borde punteado y "?") son marcadores:
                   reemplázalas por los datos reales de la persona.
@@ -410,8 +417,23 @@
   gap: 1.5rem;
   list-style: none;
 }
-.team-card { gap: 0.55rem; padding: 2rem 1.2rem 1.6rem; text-align: center; }
-.team-card:hover { border-color: var(--proj-color); }
+.team-card {
+  --person-color:  var(--accent);
+  --person-bright: color-mix(in srgb, var(--person-color) 65%, #fff);
+  --person-glow:   color-mix(in srgb, var(--person-color) 35%, transparent);
+  gap: 0.55rem;
+  padding: 2rem 1.2rem 1.6rem;
+  text-align: center;
+}
+.team-card.is-pending { --person-color: var(--text-muted); }
+
+/* La línea superior y el brillo que siguen al mouse (vienen de .tile) toman el color de la persona */
+.team-card::before { background: var(--person-color); box-shadow: 0 0 10px var(--person-glow); }
+.team-card::after  { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--person-color) 16%, transparent), transparent 65%); }
+@media (hover: hover) {
+  .team-card:hover { border-color: var(--person-color); }
+}
+
 .team-avatar {
   display: grid;
   place-items: center;
@@ -419,14 +441,14 @@
   margin-bottom: 0.6rem;
   overflow: hidden;
   background: var(--black-1);
-  border: 2px solid var(--proj-color);
+  border: 2px solid var(--person-color);
   border-radius: 50%;
-  box-shadow: 0 0 24px var(--proj-glow);
+  box-shadow: 0 0 24px var(--person-glow);
 }
 .team-avatar img { width: 74px; height: 74px; object-fit: contain; }
 .team-avatar-q { font-family: var(--font-hud); font-size: 2.2rem; color: var(--text-muted); }
 .team-name { font-family: var(--font-hud); font-size: 0.95rem; letter-spacing: 0.1em; color: var(--white); }
-.team-handle { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; color: var(--red-text); }
+.team-handle { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; color: var(--person-bright); }
 .team-role { font-size: 1rem; line-height: 1.4; color: var(--text-muted); }
 .team-card.is-pending { background: transparent; border-style: dashed; }
 .team-card.is-pending .team-avatar { border-style: dashed; box-shadow: none; }
@@ -473,8 +495,8 @@
   overflow: visible;
   color: var(--white);
   background: var(--black-1);
-  border: 1px solid var(--proj-color, var(--red));
-  box-shadow: 0 0 60px var(--proj-glow, var(--red-glow));
+  border: 1px solid var(--proj-color, var(--accent));
+  box-shadow: 0 0 60px var(--proj-glow, var(--accent-glow));
 }
 .lightbox::backdrop { background: rgba(0, 0, 0, 0.9); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 .lightbox-img { display: block; max-width: 92vw; max-height: 80vh; margin: 0 auto; object-fit: contain; }
@@ -496,11 +518,11 @@
   width: 2.6rem; height: 2.6rem;
   color: #fff;
   background: rgba(0, 0, 0, 0.75);
-  border: 1px solid var(--proj-color, var(--red));
+  border: 1px solid var(--proj-color, var(--accent));
   cursor: pointer;
   transition: background var(--dur), color var(--dur);
 }
-.lightbox-btn:hover { background: var(--proj-bright, var(--red-bright)); color: var(--black); }
+.lightbox-btn:hover { background: var(--proj-bright, var(--accent-bright)); color: var(--black); }
 .lightbox-prev, .lightbox-next { position: absolute; top: calc(50% - 1.6rem); }
 .lightbox-prev { left: 0.6rem; }
 .lightbox-next { right: 0.6rem; }

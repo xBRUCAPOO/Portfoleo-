@@ -20,7 +20,7 @@
    CÓMO FUNCIONA: Los colores --project-N-* viven en styles.css §1 (los comparten la
                   tarjeta del index, la lista Proyectos.html y cada página de proyecto).
                   .flip-card--pN define --proj-* a partir de ellos; todo el estilo de la
-                  tarjeta usa --proj-*, con el rojo como color por defecto.
+                  tarjeta usa --proj-*, con el celeste como color por defecto.
    CÓMO MODIFICAR: cambia SOLO --project-N-color/bright/glow en styles.css §1.
                   Proyecto nuevo: usa el número siguiente y agrega .flip-card--pN abajo.
    ===================================================================== */
@@ -30,6 +30,9 @@
 .flip-card--p4 { --proj-color: var(--project-4-color); --proj-bright: var(--project-4-bright); --proj-glow: var(--project-4-glow); }
 .flip-card--p5 { --proj-color: var(--project-5-color); --proj-bright: var(--project-5-bright); --proj-glow: var(--project-5-glow); }
 .flip-card--p6 { --proj-color: var(--project-6-color); --proj-bright: var(--project-6-bright); --proj-glow: var(--project-6-glow); }
+.flip-card--p7 { --proj-color: var(--project-7-color); --proj-bright: var(--project-7-bright); --proj-glow: var(--project-7-glow); }
+.flip-card--p8 { --proj-color: var(--project-8-color); --proj-bright: var(--project-8-bright); --proj-glow: var(--project-8-glow); }
+.flip-card--p9 { --proj-color: var(--project-9-color); --proj-bright: var(--project-9-bright); --proj-glow: var(--project-9-glow); }
 
 
 /* =====================================================================
@@ -42,15 +45,18 @@
                     si ya se mostró en esta sesión o si los efectos (FX) se apagaron.
                   - Seguridad: sin JavaScript no se muestra, y si el JS fallara se
                     oculta sola a los 12 segundos (animación boot-failsafe).
-   CÓMO MODIFICAR: textos y velocidad → js/index.js (BOOT_LINES); fondo/colores aquí.
+   CÓMO MODIFICAR: textos y velocidad → js/index.js (BOOT_LINES); fondo/colores/icono aquí.
+                  El icono es <img class="boot-logo"> en index.html (el mismo archivo que el favicon).
    ===================================================================== */
 .boot-screen {
   position: fixed;
   inset: 0;
   z-index: 1000;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 1.6rem;
   padding: 1.5rem;
   background: var(--black);
   transition: opacity var(--dur-boot-out) var(--ease-out), visibility var(--dur-boot-out);
@@ -60,20 +66,32 @@
 .no-boot .boot-screen { display: none; }
 @media (scripting: none) { .boot-screen { display: none; } }
 
+/* Icono de la página (el mismo de la pestaña): aparece al instante y late con un resplandor mientras carga */
+.boot-logo {
+  width: clamp(64px, 18vw, 88px);
+  height: auto;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 0 14px var(--accent-glow));
+  animation: boot-logo-in 0.3s var(--ease-out) both, boot-logo-glow 1.6s ease-in-out 0.3s infinite;
+}
+@keyframes boot-logo-in   { from { opacity: 0; transform: scale(0.8); } }
+@keyframes boot-logo-glow { 50% { filter: drop-shadow(0 0 26px var(--accent-bright)); } }
+
 .boot-log {
   width: min(100%, 520px);
+  min-height: 12.6em;                /* 7 líneas reservadas desde el principio: así el icono no se mueve mientras se escribe */
   font-family: var(--font-mono);
   font-size: clamp(0.72rem, 2.6vw, 0.9rem);
   line-height: 1.8;
   white-space: pre-wrap;
   color: var(--text-muted);
-  border-left: 2px solid var(--red);
+  border-left: 2px solid var(--accent);
   padding-left: 1rem;
 }
 /* Mientras el JS no llegó (conexión lenta) el <pre> está vacío: se muestra un aviso con
    solo CSS para que la pantalla no quede negra. Al escribir la primera línea desaparece. */
 .boot-log:empty::before { content: "> x BRUCAP.O.O. // CARGANDO"; }
-.boot-log:empty::after  { content: "_"; color: var(--red-text); animation: boot-blink 1s steps(1) infinite; }
+.boot-log:empty::after  { content: "_"; color: var(--accent-text); animation: boot-blink 1s steps(1) infinite; }
 @keyframes boot-blink { 50% { opacity: 0; } }
 @keyframes boot-failsafe { to { opacity: 0; visibility: hidden; } }
 
@@ -114,7 +132,7 @@
   font-family: var(--font-mono);
   font-size: 1.1rem;
 }
-.role-prefix { color: var(--red-text); }
+.role-prefix { color: var(--accent-text); }
 
 /* Rotador de código */
 .code-rotator { width: 100%; max-width: 700px; margin-bottom: 2.5rem; }
@@ -127,9 +145,9 @@
   line-height: 1.5;
   text-align: left;
   white-space: pre;
-  color: var(--red-dim);
+  color: var(--accent-dim);
   background: rgba(0, 0, 0, 0.3);
-  border-left: 2px solid var(--red-dim);
+  border-left: 2px solid var(--accent-dim);
   transition: opacity 0.3s ease, transform 0.3s var(--ease-out);
 }
 .code-block.is-swapping { opacity: 0; transform: translateY(-6px); }   /* fundido entre bloques */
@@ -139,7 +157,7 @@
 .scroll-indicator {
   position: absolute;
   bottom: 2rem; left: 50%;
-  color: var(--red-text);
+  color: var(--accent-text);
   text-decoration: none;
   transform: translateX(-50%);
   animation: bounce 2s infinite;
@@ -172,8 +190,8 @@
 .skill-bar { flex: 1; height: 4px; overflow: hidden; background: var(--grey); }
 .skill-fill {
   height: 100%;
-  background: linear-gradient(to right, var(--red-dim), var(--red-bright));
-  box-shadow: 0 0 6px var(--red-glow);
+  background: linear-gradient(to right, var(--accent-dim), var(--accent-bright));
+  box-shadow: 0 0 6px var(--accent-glow);
   transform: scaleX(0);              /* lo anima el JS */
   transform-origin: left;
 }
@@ -182,7 +200,7 @@
   font-family: var(--font-mono);
   font-size: 0.7rem;
   text-align: right;
-  color: var(--red-text);
+  color: var(--accent-text);
 }
 
 /* Etiqueta de nivel: una sola regla + un color por nivel */
@@ -196,7 +214,7 @@
   text-transform: uppercase;
   border-top: 1px solid var(--grey);
 }
-.skill-level--junior       { color: var(--red-text); }
+.skill-level--junior       { color: var(--danger); }
 .skill-level--intermediate { color: var(--orange); }
 .skill-level--expert       { color: var(--green); }
 
@@ -226,12 +244,12 @@
   cursor: pointer;
   transition: color var(--dur), border-color var(--dur), background var(--dur), transform var(--dur-fast) var(--ease-out);
 }
-.chip:hover { color: var(--white); border-color: var(--red-dim); }
+.chip:hover { color: var(--white); border-color: var(--accent-dim); }
 .chip:active { transform: scale(0.95); }
 .chip[aria-pressed="true"] {
   color: var(--white);
-  background: rgba(230, 0, 0, 0.14);
-  border-color: var(--red);
+  background: rgba(var(--accent-rgb), 0.14);
+  border-color: var(--accent);
 }
 
 .projects-grid {
@@ -285,25 +303,25 @@
 }
 .flip-card:hover .flip-front,
 .flip-card:hover .flip-back,
-.flip-card.is-flipped .flip-back { box-shadow: 0 0 28px var(--proj-glow, var(--red-glow)); }
+.flip-card.is-flipped .flip-back { box-shadow: 0 0 28px var(--proj-glow, var(--accent-glow)); }
 
-.flip-front { border-top: 2px solid var(--proj-color, var(--red)); }
+.flip-front { border-top: 2px solid var(--proj-color, var(--accent)); }
 .flip-back {
   gap: 0.8rem;
   text-align: center;
   background: linear-gradient(135deg, var(--black-3), var(--black-4));
-  border-top: 2px solid var(--proj-bright, var(--red-bright));
+  border-top: 2px solid var(--proj-bright, var(--accent-bright));
   transform: rotateY(180deg);
 }
 
 .project-logo {
   width: 90px; height: 90px;
   object-fit: contain;
-  filter: drop-shadow(0 0 10px var(--proj-glow, var(--red-glow)));
+  filter: drop-shadow(0 0 10px var(--proj-glow, var(--accent-glow)));
   transition: filter var(--dur), transform 0.5s var(--ease-out);
 }
 .flip-card:hover .project-logo {
-  filter: drop-shadow(0 0 18px var(--proj-glow, var(--red-glow)));
+  filter: drop-shadow(0 0 18px var(--proj-glow, var(--accent-glow)));
   transform: scale(1.06);
 }
 .project-title {
@@ -319,8 +337,8 @@
   font-family: var(--font-hud);
   font-size: 0.85rem;
   letter-spacing: 0.2em;
-  color: var(--proj-bright, var(--red-bright));
-  text-shadow: 0 0 8px var(--proj-glow, var(--red-glow));
+  color: var(--proj-bright, var(--accent-bright));
+  text-shadow: 0 0 8px var(--proj-glow, var(--accent-glow));
 }
 .project-desc { font-size: 0.9rem; line-height: 1.4; color: var(--text-muted); }
 
@@ -339,9 +357,9 @@
   justify-content: center;
   width: 180px; height: 180px;
   margin: 0 auto 1.5rem;
-  border: 2px solid var(--red-dim);
+  border: 2px solid var(--accent-dim);
   border-radius: 50%;
-  box-shadow: 0 0 30px var(--red-glow);
+  box-shadow: 0 0 30px var(--accent-glow);
   animation: spin-slow 12s linear infinite;
 }
 .avatar-ring-inner {
@@ -363,10 +381,10 @@
   padding-left: 0.6rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  border-left: 2px solid var(--red-dim);
+  border-left: 2px solid var(--accent-dim);
 }
-.stat-icon  { flex-shrink: 0; font-size: 0.95rem; color: var(--red); }
-.stat-label { min-width: 55px; color: var(--red-text); }
+.stat-icon  { flex-shrink: 0; font-size: 0.95rem; color: var(--accent); }
+.stat-label { min-width: 55px; color: var(--accent-text); }
 .stat-val   { color: var(--text-muted); }
 .blink-green { color: var(--online-green); animation: blink 1.2s step-end infinite; }
 
@@ -384,7 +402,7 @@
   font-size: 0.85rem;
   color: var(--text-muted);
   background: rgba(0, 0, 0, 0.2);
-  border-left: 2px solid var(--red);
+  border-left: 2px solid var(--accent);
 }
 .code-kw  { color: var(--code-keyword); }
 .code-str { color: var(--code-string); }
@@ -406,7 +424,7 @@
   padding: 2.5rem;
   background: linear-gradient(135deg, var(--black-2), var(--black-3));
   border: 1px solid var(--grey);
-  border-top: 2px solid var(--red);
+  border-top: 2px solid var(--accent);
 }
 
 .form-row { display: flex; flex-direction: column; gap: 0.4rem; }
@@ -417,27 +435,27 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.15em;
-  color: var(--red-text);
+  color: var(--accent-text);
 }
-.form-icon { font-size: 0.95rem; color: var(--red-bright); }
+.form-icon { font-size: 0.95rem; color: var(--accent-bright); }
 
 .form-input, .form-textarea {
   padding: 0.7rem;
   font-family: var(--font-mono);
   font-size: 0.9rem;
   color: var(--white);
-  caret-color: var(--red-bright);
+  caret-color: var(--accent-bright);
   background: var(--black-1);
   border: 1px solid var(--grey);
-  border-bottom: 1px solid var(--red-dim);
+  border-bottom: 1px solid var(--accent-dim);
   outline: none;
   resize: none;
   transition: border-color var(--dur), box-shadow var(--dur);
 }
-.form-input:focus, .form-textarea:focus { border-color: var(--red-bright); box-shadow: 0 0 8px var(--red-glow); }
+.form-input:focus, .form-textarea:focus { border-color: var(--accent-bright); box-shadow: 0 0 8px var(--accent-glow); }
 .form-input::placeholder, .form-textarea::placeholder { color: var(--text-faint); }
 .form-textarea { min-height: 130px; }
-.form-input[aria-invalid="true"], .form-textarea[aria-invalid="true"] { border-color: var(--red-bright); }
+.form-input[aria-invalid="true"], .form-textarea[aria-invalid="true"] { border-color: var(--danger); }
 
 /* Chrome pinta los campos autocompletados de amarillo: lo dejamos oscuro */
 .form-input:-webkit-autofill {
@@ -445,22 +463,22 @@
   box-shadow: 0 0 0 1000px var(--black-1) inset;
 }
 
-.form-error { min-height: 1em; font-family: var(--font-mono); font-size: 0.72rem; color: var(--red-text); }
+.form-error { min-height: 1em; font-family: var(--font-mono); font-size: 0.72rem; color: var(--danger); }
 .form-count { align-self: flex-end; font-family: var(--font-mono); font-size: 0.68rem; color: var(--text-faint); }
 
 /* Aviso mientras el formulario no tiene su clave (ver js/index.js → WEB3FORMS_KEY) */
-.form-notice a { color: var(--red-text); }
+.form-notice a { color: var(--accent-text); }
 .form-notice {
   padding: 0.8rem 1rem;
   font-family: var(--font-mono);
   font-size: 0.78rem;
   line-height: 1.5;
   color: var(--text-muted);
-  border: 1px dashed var(--red-dim);
+  border: 1px dashed var(--accent-dim);
 }
 .form-status { min-height: 1.4em; font-family: var(--font-mono); font-size: 0.8rem; color: var(--text-muted); }
 .form-status.is-ok    { color: var(--online-green); }
-.form-status.is-error { color: var(--red-text); }
+.form-status.is-error { color: var(--danger); }
 
 /* Campo señuelo anti-bots: fuera de pantalla (no display:none, que algunos bots detectan) */
 .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }

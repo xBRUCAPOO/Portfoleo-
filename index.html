@@ -32,12 +32,12 @@
   <meta property="og:image" content="https://portfolio-5cu.pages.dev/assets/img/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Logo x BRUCAP.O.O. en rojo y blanco sobre fondo negro con lluvia de código">
+  <meta property="og:image:alt" content="Logo x BRUCAP.O.O. en celeste y blanco sobre fondo negro con lluvia de código">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="x BRUCAP.O.O. | Portfolio de programador y editor">
   <meta name="twitter:description" content="Programador frontend, diseño web y edición de videos.">
   <meta name="twitter:image" content="https://portfolio-5cu.pages.dev/assets/img/og-image.png">
-  <meta name="twitter:image:alt" content="Logo x BRUCAP.O.O. en rojo y blanco sobre fondo negro con lluvia de código">
+  <meta name="twitter:image:alt" content="Logo x BRUCAP.O.O. en celeste y blanco sobre fondo negro con lluvia de código">
 
   <!-- Datos estructurados: ayudan a Google a entender que esta web es el portfolio de una persona -->
   <script type="application/ld+json">
@@ -58,7 +58,7 @@
   </script>
 
   <!-- ===================================================================
-       ICONOS DE LA PESTAÑA (favicon) — archivos en assets/icons/ (logo "xB" en blanco con reflejo rojo)
+       ICONOS DE LA PESTAÑA (favicon) — archivos en assets/icons/ (logo "xB" en blanco con reflejo celeste)
        Para cambiarlos, reemplaza esos archivos por los tuyos con los mismos nombres y tamaños.
        =================================================================== -->
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
@@ -103,6 +103,8 @@
 
   <!-- PANTALLA DE ARRANQUE: la escribe y la quita js/index.js (ver css/index.css §2) -->
   <div class="boot-screen" id="boot-screen" aria-hidden="true">
+    <!-- El icono de la pestaña (assets/icons/favicon.svg) aparece desde el primer instante: es HTML puro, no espera al JS -->
+    <img class="boot-logo" src="assets/icons/favicon.svg" alt="" width="88" height="88" fetchpriority="high" decoding="async">
     <pre class="boot-log" id="boot-log"></pre>
   </div>
 
@@ -111,7 +113,7 @@
 
   <!-- ===================================================================
        NAVBAR (igual en las 5 páginas; solo cambian los href y qué enlace tiene aria-current)
-       - El enlace de la sección donde estás se marca solo en blanco con línea roja.
+       - El enlace de la sección donde estás se marca solo en blanco con línea celeste.
        - CONTACTAR es el único botón relleno de la web; hoy lleva a Instagram.
          Para cambiar el destino, cambia su href (está en cada HTML).
        Si editas el navbar, haz el mismo cambio en los otros 4 HTML.
@@ -286,8 +288,9 @@
          PROYECTOS
          CÓMO AGREGAR UNO:
            1) Copia un <article class="flip-card ..."> completo.
-           2) Cambia la clase flip-card--pN por la siguiente (p7, p8...) y define sus
-              colores --project-N-* en css/index.css §1.
+           2) Cambia la clase flip-card--pN por la siguiente (p10, p11...) y define sus colores
+              --project-N-* y la clase .theme-pN en css/styles.css (§1 y §11b), y la línea
+              .flip-card--pN en css/index.css (§1).
            3) data-tech="..." = etiquetas para el filtro (separadas por espacio).
               Si usas una etiqueta nueva, el botón del filtro aparece solo.
            4) Pon el logo en assets/img/projects/ (WebP, ~260px de ancho).
@@ -430,6 +433,69 @@
                 </a>
               </div>
               <a href="proyecto/fortnite.html" class="btn-small" aria-label="Ver más sobre los mapas de Fortnite">[ VER MÁS ]</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Nuestro Muro -->
+        <article class="flip-card flip-card--p7 mw2-reveal" data-tech="web">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img class="project-logo" src="assets/img/projects/nuestromuro.webp" alt="Logo de Nuestro Muro, un monograma NM" width="90" height="90" loading="lazy" decoding="async">
+              <h3 class="project-title">Nuestro Muro</h3>
+              <p class="project-tag">[ Muro Compartido ]</p>
+            </div>
+            <div class="flip-back">
+              <p class="project-back-title">Nuestro Muro</p>
+              <p class="project-desc">Una aplicación web instalable de uso privado para compartir notas, listas, encuestas, fotos, links y videos, con álbum, calendario y notificaciones.</p>
+              <div class="project-techs">
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/html5.svg" alt="Logo de HTML" width="14" height="14" loading="lazy">HTML</a>
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/css3.svg" alt="Logo de CSS" width="14" height="14" loading="lazy">CSS</a>
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/javascript.svg" alt="Logo de JavaScript" width="14" height="14" loading="lazy">JavaScript</a>
+              </div>
+              <a href="proyecto/nuestromuro.html" class="btn-small" aria-label="Ver más sobre Nuestro Muro">[ VER MÁS ]</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Ajedrez Offline -->
+        <article class="flip-card flip-card--p8 mw2-reveal" data-tech="web">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img class="project-logo" src="assets/img/projects/ajedrez.webp" alt="Logo de Ajedrez Offline, un monograma AO" width="90" height="90" loading="lazy" decoding="async">
+              <h3 class="project-title">Ajedrez Offline</h3>
+              <p class="project-tag">[ Juego De Ajedrez ]</p>
+            </div>
+            <div class="flip-back">
+              <p class="project-back-title">Ajedrez Offline</p>
+              <p class="project-desc">Un juego de ajedrez para dos personas en el mismo dispositivo, con todas las reglas, reloj y deshacer, pensado para jugarse sin conexión.</p>
+              <div class="project-techs">
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/html5.svg" alt="Logo de HTML" width="14" height="14" loading="lazy">HTML</a>
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/css3.svg" alt="Logo de CSS" width="14" height="14" loading="lazy">CSS</a>
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/javascript.svg" alt="Logo de JavaScript" width="14" height="14" loading="lazy">JavaScript</a>
+              </div>
+              <a href="proyecto/ajedrez.html" class="btn-small" aria-label="Ver más sobre Ajedrez Offline">[ VER MÁS ]</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Reating -->
+        <article class="flip-card flip-card--p9 mw2-reveal" data-tech="web">
+          <div class="flip-inner">
+            <div class="flip-front">
+              <img class="project-logo" src="assets/img/projects/reating.webp" alt="Logo de Reating, un monograma RT" width="90" height="90" loading="lazy" decoding="async">
+              <h3 class="project-title">Reating</h3>
+              <p class="project-tag">[ Cartelera De Películas ]</p>
+            </div>
+            <div class="flip-back">
+              <p class="project-back-title">Reating</p>
+              <p class="project-desc">Una página web con la cartelera de películas y series, su reparto, puntuaciones y opiniones, usando la API de TMDB.</p>
+              <div class="project-techs">
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/html5.svg" alt="Logo de HTML" width="14" height="14" loading="lazy">HTML</a>
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/css3.svg" alt="Logo de CSS" width="14" height="14" loading="lazy">CSS</a>
+                <a class="tech-tag" href="#habilidades"><img class="tech-logo" src="assets/icons/tech/javascript.svg" alt="Logo de JavaScript" width="14" height="14" loading="lazy">JavaScript</a>
+              </div>
+              <a href="proyecto/reating.html" class="btn-small" aria-label="Ver más sobre Reating">[ VER MÁS ]</a>
             </div>
           </div>
         </article>

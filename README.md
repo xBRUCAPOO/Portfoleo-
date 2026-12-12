@@ -1,6 +1,6 @@
 # x BRUCAP.O.O. — Portfolio
 
-Portfolio personal con estética HUD futurista (rojo y negro). Es una página **estática**: HTML + CSS + JavaScript puro, sin frameworks ni paso de compilación. Se publica en **Cloudflare Pages**: <https://portfolio-5cu.pages.dev>
+Portfolio personal con estética HUD futurista (celeste y negro). Es una página **estática**: HTML + CSS + JavaScript puro, sin frameworks ni paso de compilación. Se publica en **Cloudflare Pages**: <https://portfolio-5cu.pages.dev>
 
 > Versión actual: **V 1.3.0** (el texto está fijo en el footer de cada HTML).
 
@@ -25,8 +25,8 @@ Portfolio personal con estética HUD futurista (rojo y negro). Es una página **
 ```
 Portfoleo-/
 ├── index.html            Página principal (inicio, habilidades, proyectos, sobre mí, contacto)
-├── Proyectos.html        Listado de los 6 proyectos (cada tarjeta lleva a su página)
-├── proyecto/             UNA página por proyecto (elix, medebe, azafran, cuantofalta, booking, fortnite)
+├── Proyectos.html        Listado de los 9 proyectos (cada tarjeta lleva a su página)
+├── proyecto/             UNA página por proyecto (elix, medebe, azafran, cuantofalta, booking, fortnite, nuestromuro, ajedrez, reating)
 ├── Redes.html            Mis redes
 ├── Habilidades.html      "EN PROCESO" (página real pendiente; la navbar enlaza a la sección del index)
 ├── 404.html              Página de error (Cloudflare la sirve sola para cualquier URL inexistente)
@@ -86,7 +86,8 @@ y abre <http://localhost:8000>. (Para detenerlo: `Ctrl + C`.) Con Python no se v
 
 | Quiero cambiar... | Dónde |
 |---|---|
-| **Colores, tipografías, tiempos de animación** | `css/styles.css`, sección **1. VARIABLES** (arriba del todo). Cambias el valor y se aplica a toda la web. |
+| **Colores, tipografías, tiempos de animación** | `css/styles.css`, sección **1. VARIABLES** (arriba del todo). Cambias el valor y se aplica a toda la web. El color de la web (celeste) son las variables `--accent*` (`--accent-rgb` lleva el mismo color en R, G, B para los `rgba(...)`); el JS (lluvia de código y partículas) lo lee de ahí. `--danger` es el único rojo: errores y nivel Junior. |
+| **Color de cada participante** | `css/proyecto.css`, sección 7: cada tarjeta usa `--person-color` (por defecto el celeste de la web; las pendientes, gris). Para darle su color a alguien: `style="--person-color: #ff8a00"` en su `<a class="tile team-card">`; el brillo y el borde se calculan solos. |
 | **Colores de cada proyecto** | `css/styles.css`, sección 1, variables `--project-N-color / -bright / -glow` (los usan la tarjeta del index y la página del proyecto, clase `.theme-pN`) |
 | **Texto, datos y fotos de una página de proyecto** | `proyecto/<nombre>.html` (ver «Agregar un proyecto» y «Cambiar las imágenes de un proyecto») |
 | **Texto del hero / frases que se escriben solas** | `index.html` (hero) y `js/index.js` → lista `ROLES` |
@@ -103,11 +104,11 @@ En `index.html`, sección `#habilidades`: copia una `<div class="tile skill-card
 2. Crea la carpeta `assets/img/projects/<nombre>/` con `banner.webp`, `captura-1..4.webp` y `detalle-1..3.webp` (ver abajo).
 3. Pon el logo cuadrado en `assets/img/projects/<nombre>.webp`.
 4. En `index.html`, sección `#proyectos`: copia un `<article class="flip-card flip-card--pN ...">`, cambia `N` por el siguiente número y apunta `[ VER MÁS ]` a `proyecto/<nombre>.html`. `data-tech="..."` define bajo qué filtro aparece.
-5. En `css/styles.css`: agrega `--project-7-color / -bright / -glow`, la clase `.theme-p7` (copia la `.theme-p6`) y en `css/index.css` la línea `.flip-card--p7 { ... }`.
+5. En `css/styles.css`: agrega `--project-10-color / -bright / -glow` y la clase `.theme-p10` (copia la `.theme-p9`), y en `css/index.css` la línea `.flip-card--p10 { ... }` (hoy hay 9 proyectos, hasta `p9`).
 6. En `Proyectos.html` agrega su tarjeta (copia otra `.proj-card`), en el pie de la página anterior/siguiente actualiza el enlace de "siguiente/anterior", y suma la URL a `sitemap.xml`.
 
 ### Cambiar las imágenes de un proyecto
-Hoy las 48 imágenes de `assets/img/projects/<nombre>/` son **de ejemplo** (llevan escrito «IMAGEN DE EJEMPLO» y el nombre del archivo). Reemplázalas **con el mismo nombre de archivo** y la web las toma sin tocar código:
+Hoy las 72 imágenes de `assets/img/projects/<nombre>/` (8 por proyecto) son **de ejemplo** (llevan escrito «IMAGEN DE EJEMPLO» y el nombre del archivo). Reemplázalas **con el mismo nombre de archivo** y la web las toma sin tocar código:
 
 | Archivo | Dónde se ve | Tamaño recomendado |
 |---|---|---|
@@ -118,7 +119,7 @@ Hoy las 48 imágenes de `assets/img/projects/<nombre>/` son **de ejemplo** (llev
 Exporta en WebP calidad ~80 para que pese poco. Para agregar más fotos al carrusel, copia un `<li class="carousel-slide">` y su miniatura (un `<li>` dentro de `<ul class="carousel-thumbs">`); el contador y las flechas se ajustan solos. Tras cambiar una imagen, recarga con `Ctrl + F5` (los assets se guardan 7 días en caché, ver `_headers`).
 
 ### Barras de lenguajes y participantes
-- Cada lenguaje aparece dos veces con los mismos valores: como tramo de la barra apilada de arriba (`<span class="lang-seg" style="--pct:57.96; --c:#f1e05a">`) y como fila (`<li class="lang-row">`, con su `--pct`, `--c` y el texto del porcentaje). `--pct` es el porcentaje (0–100) y `--c` el color. Los comentarios del HTML explican el paso a paso. Los datos de MeDebe, Azafrán, CuantoFalta? y Booking son **una foto del 11/12/2026** tomada de GitHub (bytes por lenguaje): si el repo cambia mucho, actualízalos a mano.
+- Cada lenguaje aparece dos veces con los mismos valores: como tramo de la barra apilada de arriba (`<span class="lang-seg" style="--pct:57.96; --c:#f1e05a">`) y como fila (`<li class="lang-row">`, con su `--pct`, `--c` y el texto del porcentaje). `--pct` es el porcentaje (0–100) y `--c` el color. Los comentarios del HTML explican el paso a paso. Los datos de MeDebe, Azafrán, CuantoFalta? y Booking son **una foto del 11/12/2026** y los de Nuestro Muro, Ajedrez Offline y Reating **del 12/12/2026**, tomadas de GitHub (bytes por lenguaje): si el repo cambia mucho, actualízalos a mano. La fecha de cada página se cambia en el texto «Datos al …» de su sección de lenguajes.
 - ÉLIX y Fortnite no tienen repositorio público, así que muestran «Tecnologías» (chips) en vez de barras.
 - Las tarjetas con borde punteado «NOMBRE PENDIENTE» son para tus amigos: copia la tarjeta de «Bruca» y cambia nombre, usuario, rol y enlace.
 
@@ -137,7 +138,8 @@ La carpeta `tools/` (scripts para generarlos) **se eliminó** porque no formaba 
 ### Efectos (FX), sonidos (SFX) y animaciones de inicio
 - Los visitantes tienen dos botones flotantes: **FX** (efectos) y **SFX** (sonidos).
 - **FX siempre llega ENCENDIDO** en cada visita, incluso si el sistema del visitante pide «reducir movimiento» (decisión tuya). Si lo apaga, vale **solo para esa pestaña** (`sessionStorage`); al volver otro día, vuelve a estar encendido. SFX sí se recuerda entre visitas.
-- Las animaciones de entrada duran **0,5 s** (`--dur-reveal`) y no empiezan hasta que la página terminó de cargar (`XB.ready`: evento `load` + fuentes, con tope de 10 s). Si la conexión es lenta se **alargan**: el index muestra «CARGANDO_» y luego «Esperando recursos…» en la pantalla de arranque, y las demás páginas muestran una barra roja fina arriba (`.load-bar`).
+- Las animaciones de entrada duran **0,5 s** (`--dur-reveal`) y no empiezan hasta que la página terminó de cargar (`XB.ready`: evento `load` + fuentes, con tope de 10 s). Si la conexión es lenta se **alargan**: el index muestra «CARGANDO_» y luego «Esperando recursos…» en la pantalla de arranque, y las demás páginas muestran una barra celeste fina arriba (`.load-bar`).
+- La pantalla de arranque muestra el **icono de la página** (`<img class="boot-logo">`, el mismo archivo que el favicon, `assets/icons/favicon.svg`) encima del texto de terminal. Es HTML puro, así que se ve desde el primer instante aunque el JS tarde. Estilos: `css/index.css` §2.
 - Para quitar la pantalla de arranque tipo terminal, borra el bloque `#boot-screen` de `index.html` (el resto sigue funcionando).
 
 ---
@@ -145,8 +147,10 @@ La carpeta `tools/` (scripts para generarlos) **se eliminó** porque no formaba 
 ## 4. Qué se hizo en esta versión
 
 ### Novedades de la V 1.3.0
-- **Páginas de proyecto** (`proyecto/*.html`, 6 en total): portada con imagen de fondo que se desvanece hacia abajo + icono y nombre, carrusel de capturas (flechas, miniaturas, teclado, ampliar con clic), descripción con ficha, bloques de título + foto + texto, barras de lenguajes estilo GitHub, tarjetas de participantes y navegación anterior/siguiente. Cada una usa los colores de su proyecto, tiene su propio `<title>`, Open Graph y JSON-LD. `Proyectos.html` pasó de «EN PROCESO» a un listado real.
-- **Colores**: se eliminaron los tonos rosados y salmón; todo el acento es ahora **rojo fuerte** (`#e60000`, `--red-bright #ff1a1a`, texto pequeño `--red-text #ff2a2a`). También se actualizaron los iconos y la imagen para compartir.
+- **Páginas de proyecto** (`proyecto/*.html`, 9 en total): portada con imagen de fondo que se desvanece hacia abajo + icono y nombre, carrusel de capturas (flechas, miniaturas, teclado, ampliar con clic), descripción con ficha, bloques de título + foto + texto, barras de lenguajes estilo GitHub, tarjetas de participantes y navegación anterior/siguiente. Cada una usa los colores de su proyecto, tiene su propio `<title>`, Open Graph y JSON-LD. `Proyectos.html` pasó de «EN PROCESO» a un listado real. Tres proyectos se sumaron después, elegidos uno por uno entre tus repos públicos de GitHub: **Nuestro Muro**, **Ajedrez Offline** y **Reating** (su repo se llama `Reiting`, pero la app se presenta como «Reating»).
+- **Colores**: la web pasó de rojo a **celeste** (`--accent #3fb8f5`, `--accent-bright #7dd3fc`, `--accent-dim #15597d`, texto pequeño `--accent-text #66ccff`). Las variables antes se llamaban `--red*`; ahora `--accent*`, y todo `rgba(...)` sale de `--accent-rgb`. El texto sobre fondos celestes (botón CONTACTAR, selección, «saltar al contenido») ahora es **negro**, porque el blanco no se lee. Solo queda un rojo, `--danger` (`#ff2a2a`), para errores del formulario/terminal y el nivel Junior. Se regeneraron el favicon, los iconos de celular y la imagen para compartir (`og-image.png`, recoloreada). **ÉLIX** pasó a **morado rosado** (`--project-1-*`: `#dc50e6` / `#f07bf2`) y sus imágenes de ejemplo se repintaron de ese color. Sigue en rojo el emblema de Absolute Solver (`assets/img/absolute-solver.webp`) y el que tú pongas en las capturas: son imágenes, no CSS.
+- **Tarjetas de participantes**: cada perfil usa su propio color (`--person-color`), no el del proyecto. Hoy tu tarjeta es celeste y las pendientes, grises.
+- **Pantalla de arranque**: ahora muestra el icono de la página («xB») con un resplandor que late mientras carga.
 - **Favicon** cambiado de «x» a **«xB»** (SVG, ICO, iPhone, 192 y 512).
 - **404**: se veía sin CSS porque usaba rutas relativas y Cloudflare la sirve en cualquier ruta (`/a/b/c`); ahora carga todo con rutas absolutas (y relativas si se abre como archivo).
 - **FX siempre encendido por defecto** y animaciones de inicio de **0,5 s** que se alargan si la página tarda (ver «Efectos» en la sección 3).
@@ -155,8 +159,8 @@ La carpeta `tools/` (scripts para generarlos) **se eliminó** porque no formaba 
 > Lo que sigue es el detalle de la V 1.2.0, que sigue vigente.
 
 ### Interfaz y estética
-- Navbar unificada en **todas** las páginas. La sección en la que estás se marca en **blanco con línea roja** debajo (en el index se actualiza sola mientras haces scroll).
-- Botón **CONTACTAR** destacado arriba (rojo, con pulso). Por ahora lleva a tu Instagram.
+- Navbar unificada en **todas** las páginas. La sección en la que estás se marca en **blanco con línea celeste** debajo (en el index se actualiza sola mientras haces scroll).
+- Botón **CONTACTAR** destacado arriba (celeste, con pulso). Por ahora lleva a tu Instagram.
 - Barra de progreso de scroll, brillo que sigue al mouse en las tarjetas, botón flotante "volver arriba", pantalla de arranque tipo terminal (una vez por sesión).
 - Menú hamburguesa animado en celular.
 - Página **404** propia con estética de terminal.
@@ -238,13 +242,13 @@ Como pediste, **se te preguntó antes** de cambiar colores y elegiste corregir e
 |---|---|---|
 | Gris `#666` (texto secundario) | 3,0–3,5 : 1 | `#8a8a8a` (`--text-muted`) |
 | Gris `#333` usado como **texto** | 1,3–1,6 : 1 | `#7a7a7a` (`--text-faint`). Como **borde** sigue `#333`. |
-| Rojo en texto **pequeño** | 3,3–4,1 : 1 | `#ff2a2a` (`--red-text`, ≈ 5,6 : 1 sobre negro). `--red` (`#e60000`) queda para bordes y elementos grandes. |
+| Color de acento en texto **pequeño** | (era rojo) 3,3–4,1 : 1 | Hoy es celeste: `#66ccff` (`--accent-text`, ≈ 11 : 1 sobre negro). `--accent` (`#3fb8f5`, ≈ 9 : 1) queda para bordes y elementos grandes. El rojo de errores `#ff2a2a` (`--danger`) da ≈ 5,6 : 1. |
 
 Mínimo recomendado (WCAG AA): 4,5 : 1 para texto normal.
 
 **Aún pendiente de tu decisión** (no lo toqué):
 
-1. **Código del hero** (`--red-dim` = `#8b0000` sobre negro, 9 px): **2,0 : 1**. Es decorativo (el bloque de código del hero), pero es lo único que Lighthouse reporta como fallo de contraste. Opciones: cambiar su color a `var(--red-text)` (`#ff2a2a`, ≈ 5,6 : 1; se ve bastante más fuerte) o a un rojo algo más oscuro que dé 4,5 : 1 (más sobrio); dejarlo como está; o marcarlo como decorativo. Es la línea `color: var(--red-dim);` de `css/index.css` (~línea 137, selector del bloque de código). **No cambies la variable `--red-dim`**: también se usa para bordes en toda la web.
+1. **Código del hero** (`--accent-dim` = `#15597d` sobre negro, 9 px): ≈ **2,6 : 1** (con el rojo anterior era 2,0 : 1). Es decorativo (el bloque de código del hero), pero es lo único que Lighthouse reportaba como fallo de contraste y **no lo volví a medir tras el cambio a celeste**. Opciones: cambiar su color a `var(--accent-text)` (≈ 11 : 1; se ve bastante más fuerte) o a un celeste algo más oscuro que dé 4,5 : 1 (más sobrio); dejarlo como está; o marcarlo como decorativo. Es la línea `color: var(--accent-dim);` de `css/index.css` (selector del bloque de código). **No cambies la variable `--accent-dim`**: también se usa para bordes en toda la web.
 2. **Colores de proyecto usados como texto pequeño** (por ejemplo el morado `#ae00ff`, calculado ≈ 3,5 : 1, y el azul `#0095ff`, en `.btn-small` y etiquetas). Lighthouse no los marcó, pero **no los verifiqué uno por uno**. Si quieres cumplir AA ahí, hay que aclarar esos tonos solo para el texto (el borde/brillo puede quedar igual).
 
 ---
@@ -268,9 +272,11 @@ Otras acciones "protegidas": los botones de Instagram/YouTube/etc. son enlaces n
 ## 8. Pendiente en el código
 
 - [ ] **`Habilidades.html`**: sigue «EN PROCESO» y la navbar enlaza a la sección del index. Cuando la construyas: cambiar `noindex, follow` por `index, follow`, agregarla a `sitemap.xml` y actualizar su `<title>` y `meta description`.
-- [ ] **Imágenes reales de los 6 proyectos**: hoy son de ejemplo (48 archivos en `assets/img/projects/<nombre>/`, ver «Cambiar las imágenes de un proyecto»).
+- [ ] **Imágenes reales de los 9 proyectos**: hoy son de ejemplo (72 archivos en `assets/img/projects/<nombre>/`, ver «Cambiar las imágenes de un proyecto»).
+- [ ] **Logos de Nuestro Muro, Ajedrez Offline y Reating**: son monogramas de ejemplo (NM, AO, RT) en `assets/img/projects/nuestromuro.webp`, `ajedrez.webp` y `reating.webp`. Reemplázalos con el mismo nombre (unos 260×260 px).
 - [ ] **Nombres de los participantes**: tarjetas «NOMBRE PENDIENTE» en ÉLIX (2), Booking (2) y Fortnite (1).
-- [ ] **Revisar los textos de las páginas de proyecto**: ÉLIX y Fortnite no tienen repositorio público, así que solo llevan lo que ya decía el index (hay que ampliarlos). Los de CuantoFalta?, Booking y Azafrán (gestor de clientes) se redactaron **a partir de los commits y el README de GitHub**: confirma que describen bien lo que hace cada app.
+- [ ] **Revisar los textos de las páginas de proyecto**: ÉLIX y Fortnite no tienen repositorio público, así que solo llevan lo que ya decía el index (hay que ampliarlos). Los de CuantoFalta?, Booking y Azafrán (gestor de clientes) se redactaron **a partir de los commits y el README de GitHub**, y los de Nuestro Muro, Ajedrez Offline y Reating **a partir de su código público** (lo que cuento está comprobado en el código, pero no sé el contexto: por ejemplo, si Ajedrez Offline fue un trabajo de clase o tuvo más participantes, o para qué usas Nuestro Muro). Confirma que describen bien lo que hace cada app y completa lo que falte.
+- [ ] **Repos públicos que decidiste NO añadir** (para no volver a preguntar): Mornye (fork de un proyecto ajeno), CalendarioRegalo, Stock, Mi-Picas, ParaMely, mely y Calendario_de_Amor (regalos personales), Pajisafio-Mods (mods de Minecraft de terceros), introduccion-latriada (ejercicios de clase) y las pruebas casi vacías (Test, JavaScript_Prueba_remote, Softend-Info).
 - [ ] **Tarjeta de MeDebe en el index** dice solo «gestionar deudas», mientras que la página del proyecto también cuenta Control Académico y Perfiles. Decide si unificar.
 - [ ] **`WEB3FORMS_KEY`** en `js/index.js` (línea ~327): hoy está vacía = formulario en "modo desarrollo" (avisa que aún no envía). Ver paso 9.2.
 - [ ] **`CONFIG.analyticsToken`** en `js/script.js` (línea ~38): token de Cloudflare Web Analytics. Ver paso 9.3.
@@ -355,6 +361,8 @@ Después de publicar, pega `https://portfolio-5cu.pages.dev` en:
 - Todo el contenido de esta carpeta se publica, incluido este README. Si prefieres que no se publique, avísame y se excluye con la configuración de salida.
 - ⚠️ **Repositorio público `AzafranRioPrimero`**: contiene un archivo `CLIENTES.xlsx`. No lo abrí, pero por el nombre puede tener **datos reales de clientes** (DNI/CUIL, etc.). Revísalo y, si es así, bórralo del repositorio **y de su historial** (o hazlo privado). La web no muestra ningún dato de clientes ni enlaza a ese repositorio.
 - Las páginas de proyecto citan tu usuario público de GitHub (`@xBRUCAPOO`) y su enlace; no incluyen repos de terceros ni datos de clientes.
+- ⚠️ **Repo público `Reiting` (Reating)**: su `script.js` trae escrita la **clave de la API de TMDB** (`API_KEY`). Es una clave gratuita, pero está atada a tu cuenta de TMDB y cualquiera puede copiarla del repositorio. Lo más sencillo: genera una clave nueva en tu cuenta de TMDB, bórrala del código y, si quieres que la app siga funcionando sin exponerla, pasa las consultas por una función de servidor (Cloudflare Pages Functions) que guarde la clave como variable secreta. La web del portfolio no incluye esa clave.
+- Hay repos públicos tuyos con contenido personal de otras personas (cartas, fotos, regalos). No los usé en el portfolio; considera pasarlos a privados.
 - Revisa los derechos de las imágenes de terceros (logos, arte de **Absolute Solver**, iconos de Fortnite/Steam/etc.). Si el portfolio es público, lo ideal es usar material propio o con licencia.
 
 ### 9.9 Dominio propio (opcional)

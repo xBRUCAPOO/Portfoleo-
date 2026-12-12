@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO (título y descripción para Google). Ver explicación completa en index.html. -->
+  <title>x BRUCAP.O.O. | Proyecto Nuestro Muro</title>
+  <meta name="description" content="Nuestro Muro: aplicación web instalable (PWA) de uso privado para compartir notas, listas, encuestas, fotos y videos, con álbum, calendario de fechas y notificaciones. HTML, CSS, JavaScript y Cloudflare D1.">
+  <meta name="author" content="x BRUCAP.O.O.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://portfolio-5cu.pages.dev/proyecto/nuestromuro">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <!-- Al compartir (Open Graph + Twitter/X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="x BRUCAP.O.O.">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:title" content="x BRUCAP.O.O. | Proyecto Nuestro Muro">
+  <meta property="og:description" content="Nuestro Muro: aplicación web instalable (PWA) de uso privado para compartir notas, listas, encuestas, fotos y videos, con álbum, calendario de fechas y notificaciones. HTML, CSS, JavaScript y Cloudflare D1.">
+  <meta property="og:url" content="https://portfolio-5cu.pages.dev/proyecto/nuestromuro">
+  <meta property="og:image" content="https://portfolio-5cu.pages.dev/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo x BRUCAP.O.O. en celeste y blanco sobre fondo negro con lluvia de código">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="x BRUCAP.O.O. | Proyecto Nuestro Muro">
+  <meta name="twitter:description" content="Nuestro Muro: aplicación web instalable (PWA) de uso privado para compartir notas, listas, encuestas, fotos y videos, con álbum, calendario de fechas y notificaciones. HTML, CSS, JavaScript y Cloudflare D1.">
+  <meta name="twitter:image" content="https://portfolio-5cu.pages.dev/assets/img/og-image.png">
+  <meta name="twitter:image:alt" content="Logo x BRUCAP.O.O. en celeste y blanco sobre fondo negro con lluvia de código">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "Nuestro Muro",
+    "url": "https://portfolio-5cu.pages.dev/proyecto/nuestromuro",
+    "description": "Nuestro Muro: aplicación web instalable (PWA) de uso privado para compartir notas, listas, encuestas, fotos y videos, con álbum, calendario de fechas y notificaciones. HTML, CSS, JavaScript y Cloudflare D1.",
+    "inLanguage": "es",
+    "author": {
+      "@type": "Person",
+      "name": "x BRUCAP.O.O.",
+      "url": "https://portfolio-5cu.pages.dev/"
+    },
+    "keywords": "HTML, CSS, JavaScript"
+  }
+  </script>
+
+  <!-- Iconos de la pestaña -->
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icons/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Fuentes (la lista de icon_names debe ser IDÉNTICA en todos los HTML; ver index.html) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;700&family=Share+Tech+Mono&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0&icon_names=alternate_email,arrow_back,arrow_forward,auto_awesome,badge,chat,chat_bubble,chevron_left,chevron_right,close,download,keyboard_arrow_up,keyboard_double_arrow_down,manage_accounts,memory,menu,open_in_new,person,radio_button_checked,send,sentiment_excited,volume_off,volume_up,zoom_in&display=block">
+
+  <!-- Estilos: global + de esta página -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/proyecto.css">
+
+  <!-- Scripts: global primero, después el de esta página -->
+  <script src="../js/script.js" defer></script>
+  <script src="../js/proyecto.js" defer></script>
+</head>
+<body class="theme-p7">
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- NAVBAR (igual en todas las páginas). PROYECTOS lleva aria-current="page" porque estas páginas
+       son parte de esa sección: por eso se ve en blanco con línea celeste. -->
+  <header class="navbar" id="navbar">
+    <a class="nav-logo" href="../index.html" aria-label="x BRUCAP.O.O. Portfolio, ir al inicio">
+      <span>x BRUCA<span class="poo">P.O.O.</span></span>
+      <span class="nav-logo-sep" aria-hidden="true">|</span>
+      <span class="nav-logo-small">PORTFOLIO</span>
+    </a>
+
+    <nav class="nav-menu" aria-label="Principal">
+      <ul class="nav-links" id="nav-links">
+        <li><a class="nav-link" href="../index.html#inicio">INICIO</a></li>
+        <li><a class="nav-link" href="../index.html#habilidades">HABILIDADES</a></li>
+        <li><a class="nav-link" href="../Proyectos.html" aria-current="page">PROYECTOS</a></li>
+        <li><a class="nav-link" href="../index.html#sobre-mi">SOBRE MÍ</a></li>
+        <li><a class="nav-link" href="../index.html#contacto">CONTACTO</a></li>
+        <li><a class="nav-link" href="../Redes.html">MIS REDES</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="nav-cta" href="https://www.instagram.com/xbrucapoo" target="_blank" rel="noopener noreferrer"
+         aria-label="Contactar por Instagram (se abre en una pestaña nueva)">
+        <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+        <span class="nav-cta-text">CONTACTAR</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido" class="proj">
+
+    <!-- ===================================================================
+         PORTADA — imagen de fondo con degradado (se desvanece hacia abajo) + icono y nombre.
+         La imagen de fondo es nuestromuro/banner.webp (1600x640). Para cambiarla, reemplaza ese
+         archivo por tu imagen con el mismo nombre (ver css/proyecto.css §2).
+         =================================================================== -->
+    <section class="proj-hero" aria-labelledby="proj-title">
+      <img class="proj-hero-bg" src="../assets/img/projects/nuestromuro/banner.webp" alt="" width="1600" height="640" fetchpriority="high" decoding="async">
+      <div class="proj-hero-inner">
+        <a class="proj-back mw2-reveal" href="../Proyectos.html"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>TODOS LOS PROYECTOS</a>
+        <div class="proj-id">
+          <div class="proj-logo-box mw2-reveal mw2-delay-1">
+            <img class="proj-logo" src="../assets/img/projects/nuestromuro.webp" alt="Logo de Nuestro Muro, un monograma NM" width="128" height="128">
+          </div>
+          <div>
+            <span class="section-tag mw2-reveal mw2-delay-1" data-decipher>// PROYECTO_07</span>
+            <h1 class="proj-title mw2-reveal mw2-delay-2" id="proj-title">Nuestro Muro</h1>
+          </div>
+        </div>
+        <p class="proj-tag mw2-reveal mw2-delay-3">[ Muro Compartido ]</p>
+        <div class="project-techs mw2-reveal mw2-delay-4"><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/html5.svg" alt="" width="14" height="14" loading="lazy">HTML</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/css3.svg" alt="" width="14" height="14" loading="lazy">CSS</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/javascript.svg" alt="" width="14" height="14" loading="lazy">JavaScript</span></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         GALERÍA — carrusel de capturas (js/proyecto.js). Las imágenes son las de ejemplo
+         nuestromuro/captura-1.webp … captura-4.webp: reemplázalas por tus capturas con el MISMO nombre.
+         Para agregar una más, copia un <li class="carousel-slide"> y su miniatura (y cambia "de 4").
+         =================================================================== -->
+    <section class="proj-section" id="galeria" aria-labelledby="galeria-titulo">
+      <div class="proj-wrap">
+        <div class="section-header">
+          <span class="section-tag mw2-reveal" data-decipher>// GALERÍA</span>
+          <h2 class="section-title mw2-reveal mw2-delay-1" id="galeria-titulo" data-decipher>CAPTURAS</h2>
+          <div class="section-line mw2-reveal mw2-delay-2"></div>
+        </div>
+
+        <div class="carousel mw2-reveal" role="group" aria-roledescription="carrusel" aria-label="Capturas de Nuestro Muro">
+          <div class="carousel-viewport">
+            <ul class="carousel-track" tabindex="0" aria-label="Capturas (usa las flechas ← → para cambiar)">
+            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="1 de 4">
+              <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Nuestro Muro, captura 1">
+                <img src="../assets/img/projects/nuestromuro/captura-1.webp" alt="Nuestro Muro: captura 1" width="1280" height="720" decoding="async">
+              </button>
+            </li>
+            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="2 de 4">
+              <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Nuestro Muro, captura 2">
+                <img src="../assets/img/projects/nuestromuro/captura-2.webp" alt="Nuestro Muro: captura 2" width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+            </li>
+            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="3 de 4">
+              <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Nuestro Muro, captura 3">
+                <img src="../assets/img/projects/nuestromuro/captura-3.webp" alt="Nuestro Muro: captura 3" width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+            </li>
+            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="4 de 4">
+              <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Nuestro Muro, captura 4">
+                <img src="../assets/img/projects/nuestromuro/captura-4.webp" alt="Nuestro Muro: captura 4" width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+            </li>
+            </ul>
+            <button class="carousel-btn carousel-prev" type="button" aria-label="Captura anterior"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+            <button class="carousel-btn carousel-next" type="button" aria-label="Captura siguiente"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+            <span class="carousel-count" aria-hidden="true">1 / 4</span>
+          </div>
+          <ul class="carousel-thumbs">
+            <li><button type="button" aria-label="Ir a la captura 1"><img src="../assets/img/projects/nuestromuro/captura-1.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" aria-label="Ir a la captura 2"><img src="../assets/img/projects/nuestromuro/captura-2.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" aria-label="Ir a la captura 3"><img src="../assets/img/projects/nuestromuro/captura-3.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" aria-label="Ir a la captura 4"><img src="../assets/img/projects/nuestromuro/captura-4.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         DESCRIPCIÓN + FICHA TÉCNICA
+         =================================================================== -->
+    <section class="proj-section" id="descripcion" aria-labelledby="descripcion-titulo">
+      <div class="proj-wrap proj-about-grid">
+        <div class="proj-text">
+          <span class="section-tag mw2-reveal" data-decipher>// DESCRIPCIÓN</span>
+          <h2 class="proj-h2 mw2-reveal mw2-delay-1" id="descripcion-titulo">SOBRE NUESTRO MURO</h2>
+          <p class="proj-lead mw2-reveal mw2-delay-2">Nuestro Muro es una aplicación web instalable (PWA) de uso privado donde se comparten notas, listas, encuestas, fotos, links y videos, como un muro propio al que solo se entra con contraseña.</p>
+          <p class="mw2-reveal">Empezó como un muro de publicaciones y fue creciendo por etapas: hoy también tiene un álbum de fotos, un calendario de días importantes con recordatorios, un registro de deudas, perfiles, estadísticas, logros, widgets y un centro de ayuda con preguntas frecuentes.</p>
+          <p class="mw2-reveal">Es el más grande de mis proyectos web: acumula más de 40 cambios en su historial de GitHub entre octubre y diciembre de 2026, con un backend propio sobre Cloudflare y notificaciones que llegan al celular aunque la app esté cerrada.</p>
+          <ul class="proj-features mw2-reveal">
+            <li><strong>MURO DE PUBLICACIONES</strong><span>Notas, listas, encuestas, fotos, links y videos, con categorías de colores, búsqueda y filtros por autor, categoría y tipo.</span></li>
+            <li><strong>ÁLBUM DE FOTOS</strong><span>Las fotos que se publican en el muro se reúnen también en un álbum.</span></li>
+            <li><strong>DÍAS IMPORTANTES</strong><span>Un calendario de fechas con avisos diarios («faltan N días», «mañana es…», «hoy es…») y una sección «Un día como hoy».</span></li>
+            <li><strong>NOTIFICACIONES</strong><span>Avisos al celular cuando alguien publica, comenta o cambia algo, incluso con la app cerrada.</span></li>
+            <li><strong>DEUDAS, LOGROS Y ESTADÍSTICAS</strong><span>Un registro de deudas en pesos, logros y estadísticas de uso.</span></li>
+            <li><strong>AYUDA Y NOVEDADES</strong><span>Un centro de ayuda con preguntas frecuentes y un aviso de novedades cada vez que sale una versión nueva.</span></li>
+          </ul>
+        </div>
+
+        <aside class="proj-facts mw2-reveal mw2-delay-2" aria-label="Ficha del proyecto">
+          <p class="proj-facts-title">// FICHA</p>
+          <dl>
+            <div><dt>TIPO</dt><dd>App web instalable (PWA)</dd></div>
+            <div><dt>CONTEXTO</dt><dd>Uso privado (acceso con contraseña)</dd></div>
+            <div><dt>EQUIPO</dt><dd>1 persona</dd></div>
+            <div><dt>PERÍODO</dt><dd>Oct – Dic 2026</dd></div>
+            <div><dt>ALOJAMIENTO</dt><dd>Cloudflare Pages + D1</dd></div>
+            <div><dt>TECNOLOGÍAS</dt><dd><div class="project-techs"><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/html5.svg" alt="" width="14" height="14" loading="lazy">HTML</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/css3.svg" alt="" width="14" height="14" loading="lazy">CSS</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/javascript.svg" alt="" width="14" height="14" loading="lazy">JavaScript</span></div></dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BLOQUE 1: título + foto + texto. La foto es nuestromuro/detalle-1.webp (reemplázala con el mismo nombre). -->
+    <section class="proj-block" aria-labelledby="bloque-1">
+      <div class="proj-wrap proj-block-grid">
+        <figure class="proj-block-media mw2-reveal">
+          <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Nuestro Muro: el muro">
+            <img src="../assets/img/projects/nuestromuro/detalle-1.webp" alt="Nuestro Muro: el muro" width="960" height="640" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <div class="proj-text mw2-reveal mw2-delay-1">
+          <span class="section-tag">// 01</span>
+          <h2 class="proj-h2" id="bloque-1">EL MURO</h2>
+          <p>El centro de la app es un muro de publicaciones. Cada publicación puede ser una nota con formato de texto, una lista, una encuesta, una foto, un link con vista previa o un video, y se ordena en categorías que tienen su propio color e icono.</p>
+          <p>Se puede buscar y filtrar por autor, categoría y tipo. La app se adapta al celular y tiene modo oscuro, sonidos y un nivel de animaciones que se elige en Ajustes.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 2: título + foto + texto. La foto es nuestromuro/detalle-2.webp (reemplázala con el mismo nombre). -->
+    <section class="proj-block is-reversed" aria-labelledby="bloque-2">
+      <div class="proj-wrap proj-block-grid">
+        <figure class="proj-block-media mw2-reveal">
+          <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Nuestro Muro: solo con contraseña">
+            <img src="../assets/img/projects/nuestromuro/detalle-2.webp" alt="Nuestro Muro: solo con contraseña" width="960" height="640" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <div class="proj-text mw2-reveal mw2-delay-1">
+          <span class="section-tag">// 02</span>
+          <h2 class="proj-h2" id="bloque-2">SOLO CON CONTRASEÑA</h2>
+          <p>No es una red abierta: para entrar hay que elegir quién eres y poner la contraseña. El servidor comprueba la sesión en cada petición, la guarda en una cookie firmada y rechaza las escrituras que vengan de otro sitio, de modo que sin acceso no se puede ver ni publicar nada.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 3: título + foto + texto. La foto es nuestromuro/detalle-3.webp (reemplázala con el mismo nombre). -->
+    <section class="proj-block" aria-labelledby="bloque-3">
+      <div class="proj-wrap proj-block-grid">
+        <figure class="proj-block-media mw2-reveal">
+          <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Nuestro Muro: backend en cloudflare">
+            <img src="../assets/img/projects/nuestromuro/detalle-3.webp" alt="Nuestro Muro: backend en cloudflare" width="960" height="640" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <div class="proj-text mw2-reveal mw2-delay-1">
+          <span class="section-tag">// 03</span>
+          <h2 class="proj-h2" id="bloque-3">BACKEND EN CLOUDFLARE</h2>
+          <p>Igual que MeDebe, no hay un servidor tradicional: la interfaz se sirve con Cloudflare Pages, la API son Pages Functions (rutas /api/...) y los datos viven en Cloudflare D1.</p>
+          <ul class="proj-features mw2-reveal">
+            <li><strong>RECORDATORIOS</strong><span>Cloudflare Pages no tiene tareas programadas, así que un workflow de GitHub Actions llama cada día a las 9:00 al servidor para mandar los avisos del calendario. Si falla, la primera visita del día los manda igual.</span></li>
+            <li><strong>NOTIFICACIONES PUSH</strong><span>Usan Web Push con claves VAPID que el servidor crea solo; un service worker recibe el aviso y lo muestra.</span></li>
+            <li><strong>INSTALABLE</strong><span>Tiene manifest y service worker, por eso se instala en el celular como una app y se abre a pantalla completa.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         LENGUAJES UTILIZADOS — barras estilo GitHub.
+         CÓMO ACTUALIZARLOS: en cada tramo/fila cambia --pct (el porcentaje, de 0 a 100), --c (el color)
+         y el texto del porcentaje. Los números salen del panel "Languages" del repositorio en GitHub
+         (o de la API: api.github.com/repos/USUARIO/REPO/languages, que da bytes por lenguaje).
+         =================================================================== -->
+    <section class="proj-section" id="lenguajes" aria-labelledby="lenguajes-titulo">
+      <div class="proj-wrap">
+        <div class="section-header">
+          <span class="section-tag mw2-reveal" data-decipher>// STACK</span>
+          <h2 class="section-title mw2-reveal mw2-delay-1" id="lenguajes-titulo" data-decipher>LENGUAJES</h2>
+          <div class="section-line mw2-reveal mw2-delay-2"></div>
+        </div>
+
+        <div class="lang-card mw2-reveal">
+          <div class="lang-bar" role="img" aria-label="Lenguajes utilizados: JavaScript 71,0%, CSS 24,3%, HTML 4,7%">
+            <span class="lang-seg" style="--pct:71.02; --c:#f1e05a"></span>
+            <span class="lang-seg" style="--pct:24.30; --c:#6e4fb5"></span>
+            <span class="lang-seg" style="--pct:4.68; --c:#e34c26"></span>
+          </div>
+          <ul class="lang-list">
+            <li class="lang-row">
+              <span class="lang-row-name"><span class="lang-dot" style="--c:#f1e05a"></span>JavaScript</span>
+              <span class="lang-row-bar" aria-hidden="true"><span class="lang-row-fill" style="--pct:71.02; --c:#f1e05a"></span></span>
+              <span class="lang-row-pct">71,0%</span>
+            </li>
+            <li class="lang-row">
+              <span class="lang-row-name"><span class="lang-dot" style="--c:#6e4fb5"></span>CSS</span>
+              <span class="lang-row-bar" aria-hidden="true"><span class="lang-row-fill" style="--pct:24.30; --c:#6e4fb5"></span></span>
+              <span class="lang-row-pct">24,3%</span>
+            </li>
+            <li class="lang-row">
+              <span class="lang-row-name"><span class="lang-dot" style="--c:#e34c26"></span>HTML</span>
+              <span class="lang-row-bar" aria-hidden="true"><span class="lang-row-fill" style="--pct:4.68; --c:#e34c26"></span></span>
+              <span class="lang-row-pct">4,7%</span>
+            </li>
+          </ul>
+          <p class="lang-note">// Porcentaje del código del repositorio de GitHub, medido en bytes. Datos al 12/12/2026.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PARTICIPANTES — una card por persona (ver css/proyecto.css §7 para agregar o quitar).
+         =================================================================== -->
+    <section class="proj-section" id="participantes" aria-labelledby="participantes-titulo">
+      <div class="proj-wrap">
+        <div class="section-header">
+          <span class="section-tag mw2-reveal" data-decipher>// EQUIPO</span>
+          <h2 class="section-title mw2-reveal mw2-delay-1" id="participantes-titulo" data-decipher>PARTICIPANTES</h2>
+          <div class="section-line mw2-reveal mw2-delay-2"></div>
+        </div>
+        <ul class="team-grid">
+          <li>
+            <a class="tile team-card mw2-reveal" href="https://github.com/xBRUCAPOO" target="_blank" rel="noopener noreferrer"
+               aria-label="Bruca (@xBRUCAPOO), perfil de GitHub (se abre en una pestaña nueva)">
+              <div class="team-avatar"><img src="../assets/img/absolute-solver.webp" alt="" width="74" height="74" loading="lazy" decoding="async"></div>
+              <p class="team-name">Bruca</p>
+              <p class="team-handle">@xBRUCAPOO</p>
+              <p class="team-role">Diseño y desarrollo completo</p>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ANTERIOR / SIGUIENTE proyecto (el orden es el de la lista PROJECTS al crear estas páginas) -->
+    <div class="proj-wrap">
+      <nav class="proj-pager" aria-label="Más proyectos">
+        <a class="proj-pager-link is-prev theme-p6" href="fortnite.html">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <img class="proj-pager-logo" src="../assets/img/projects/fortnite-creativo.webp" alt="" width="44" height="44" loading="lazy">
+          <span><small>ANTERIOR</small><strong>MAPAS DE FORTNITE</strong></span>
+        </a>
+        <a href="../Proyectos.html" class="btn" data-text="[ TODOS LOS PROYECTOS ]">[ TODOS LOS PROYECTOS ]</a>
+        <a class="proj-pager-link is-next theme-p8" href="ajedrez.html">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          <img class="proj-pager-logo" src="../assets/img/projects/ajedrez.webp" alt="" width="44" height="44" loading="lazy">
+          <span><small>SIGUIENTE</small><strong>Ajedrez Offline</strong></span>
+        </a>
+      </nav>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-line"></div>
+    <p class="footer-copy">
+      <span class="footer-bracket">// </span>x BRUCA<span class="poo">P.O.O.</span>
+      <span class="footer-bracket"> — </span><span data-year>2026</span>
+    </p>
+    <ul class="footer-links">
+      <li><a href="../index.html#inicio">INICIO</a></li>
+      <li><a href="../index.html#habilidades">HABILIDADES</a></li>
+      <li><a href="../Proyectos.html">PROYECTOS</a></li>
+      <li><a href="../index.html#sobre-mi">SOBRE MÍ</a></li>
+      <li><a href="../index.html#contacto">CONTACTO</a></li>
+      <li><a href="../Redes.html">MIS REDES</a></li>
+    </ul>
+    <p class="footer-bottom">
+      <span class="material-symbols-outlined footer-icon" aria-hidden="true">memory</span>
+      SYSTEM_ONLINE — V 1.3.0
+    </p>
+  </footer>
+
+</body>
+</html>
