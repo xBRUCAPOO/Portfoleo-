@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO (título y descripción para Google). Ver explicación completa en index.html. -->
+  <title>x BRUCAP.O.O. | Proyecto ÉLIX</title>
+  <meta name="description" content="ÉLIX: mini red social programada en Python con Flet y MySQL junto a 2 amigos para una feria de ciencias. Proyecto de x BRUCAP.O.O.">
+  <meta name="author" content="x BRUCAP.O.O.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://portfolio-5cu.pages.dev/proyecto/elix">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <!-- Al compartir (Open Graph + Twitter/X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="x BRUCAP.O.O.">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:title" content="x BRUCAP.O.O. | Proyecto ÉLIX">
+  <meta property="og:description" content="ÉLIX: mini red social programada en Python con Flet y MySQL junto a 2 amigos para una feria de ciencias. Proyecto de x BRUCAP.O.O.">
+  <meta property="og:url" content="https://portfolio-5cu.pages.dev/proyecto/elix">
+  <meta property="og:image" content="https://portfolio-5cu.pages.dev/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo x BRUCAP.O.O. en rojo y blanco sobre fondo negro con lluvia de código">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="x BRUCAP.O.O. | Proyecto ÉLIX">
+  <meta name="twitter:description" content="ÉLIX: mini red social programada en Python con Flet y MySQL junto a 2 amigos para una feria de ciencias. Proyecto de x BRUCAP.O.O.">
+  <meta name="twitter:image" content="https://portfolio-5cu.pages.dev/assets/img/og-image.png">
+  <meta name="twitter:image:alt" content="Logo x BRUCAP.O.O. en rojo y blanco sobre fondo negro con lluvia de código">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "ÉLIX",
+    "url": "https://portfolio-5cu.pages.dev/proyecto/elix",
+    "description": "ÉLIX: mini red social programada en Python con Flet y MySQL junto a 2 amigos para una feria de ciencias. Proyecto de x BRUCAP.O.O.",
+    "inLanguage": "es",
+    "author": {
+      "@type": "Person",
+      "name": "x BRUCAP.O.O.",
+      "url": "https://portfolio-5cu.pages.dev/"
+    },
+    "keywords": "Python, Python - Flet, MySQL"
+  }
+  </script>
+
+  <!-- Iconos de la pestaña -->
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icons/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Fuentes (la lista de icon_names debe ser IDÉNTICA en todos los HTML; ver index.html) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;700&family=Share+Tech+Mono&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0&icon_names=alternate_email,arrow_back,arrow_forward,auto_awesome,badge,chat,chat_bubble,chevron_left,chevron_right,close,download,keyboard_arrow_up,keyboard_double_arrow_down,manage_accounts,memory,menu,open_in_new,person,radio_button_checked,send,sentiment_excited,volume_off,volume_up,zoom_in&display=block">
+
+  <!-- Estilos: global + de esta página -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/proyecto.css">
+
+  <!-- Scripts: global primero, después el de esta página -->
+  <script src="../js/script.js" defer></script>
+  <script src="../js/proyecto.js" defer></script>
+</head>
+<body class="theme-p1">
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- NAVBAR (igual en todas las páginas). PROYECTOS lleva aria-current="page" porque estas páginas
+       son parte de esa sección: por eso se ve en blanco con línea roja. -->
+  <header class="navbar" id="navbar">
+    <a class="nav-logo" href="../index.html" aria-label="x BRUCAP.O.O. Portfolio, ir al inicio">
+      <span>x BRUCA<span class="poo">P.O.O.</span></span>
+      <span class="nav-logo-sep" aria-hidden="true">|</span>
+      <span class="nav-logo-small">PORTFOLIO</span>
+    </a>
+
+    <nav class="nav-menu" aria-label="Principal">
+      <ul class="nav-links" id="nav-links">
+        <li><a class="nav-link" href="../index.html#inicio">INICIO</a></li>
+        <li><a class="nav-link" href="../index.html#habilidades">HABILIDADES</a></li>
+        <li><a class="nav-link" href="../Proyectos.html" aria-current="page">PROYECTOS</a></li>
+        <li><a class="nav-link" href="../index.html#sobre-mi">SOBRE MÍ</a></li>
+        <li><a class="nav-link" href="../index.html#contacto">CONTACTO</a></li>
+        <li><a class="nav-link" href="../Redes.html">MIS REDES</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="nav-cta" href="https://www.instagram.com/xbrucapoo" target="_blank" rel="noopener noreferrer"
+         aria-label="Contactar por Instagram (se abre en una pestaña nueva)">
+        <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+        <span class="nav-cta-text">CONTACTAR</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido" class="proj">
+
+    <!-- ===================================================================
+         PORTADA — imagen de fondo con degradado (se desvanece hacia abajo) + icono y nombre.
+         La imagen de fondo es elix/banner.webp (1600x640). Para cambiarla, reemplaza ese
+         archivo por tu imagen con el mismo nombre (ver css/proyecto.css §2).
+         =================================================================== -->
+    <section class="proj-hero" aria-labelledby="proj-title">
+      <img class="proj-hero-bg" src="../assets/img/projects/elix/banner.webp" alt="" width="1600" height="640" fetchpriority="high" decoding="async">
+      <div class="proj-hero-inner">
+        <a class="proj-back mw2-reveal" href="../Proyectos.html"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>TODOS LOS PROYECTOS</a>
+        <div class="proj-id">
+          <div class="proj-logo-box mw2-reveal mw2-delay-1">
+            <img class="proj-logo" src="../assets/img/projects/elix.webp" alt="Logo de ÉLIX, una mini red social" width="128" height="128">
+          </div>
+          <div>
+            <span class="section-tag mw2-reveal mw2-delay-1" data-decipher>// PROYECTO_01</span>
+            <h1 class="proj-title mw2-reveal mw2-delay-2" id="proj-title">ÉLIX</h1>
+          </div>
+        </div>
+        <p class="proj-tag mw2-reveal mw2-delay-3">[ Red Social ]</p>
+        <div class="project-techs mw2-reveal mw2-delay-4"><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/python.webp" alt="" width="14" height="14" loading="lazy">Python</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/flet.webp" alt="" width="14" height="14" loading="lazy">Python - Flet</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/mysql.webp" alt="" width="14" height="14" loading="lazy">MySQL</span></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         GALERÍA — carrusel de capturas (js/proyecto.js). Las imágenes son las de ejemplo
+         elix/captura-1.webp … captura-4.webp: reemplázalas por tus capturas con el MISMO nombre.
+         Para agregar una más, copia un <li class="carousel-slide"> y su miniatura (y cambia "de 4").
+         =================================================================== -->
+    <section class="proj-section" id="galeria" aria-labelledby="galeria-titulo">
+      <div class="proj-wrap">
+        <div class="section-header">
+          <span class="section-tag mw2-reveal" data-decipher>// GALERÍA</span>
+          <h2 class="section-title mw2-reveal mw2-delay-1" id="galeria-titulo" data-decipher>CAPTURAS</h2>
+          <div class="section-line mw2-reveal mw2-delay-2"></div>
+        </div>
+
+        <div class="carousel mw2-reveal" role="group" aria-roledescription="carrusel" aria-label="Capturas de ÉLIX">
+          <div class="carousel-viewport">
+            <ul class="carousel-track" tabindex="0" aria-label="Capturas (usa las flechas ← → para cambiar)">
+            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="1 de 4">
+              <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: ÉLIX, captura 1">
+                <img src="../assets/img/projects/elix/captura-1.webp" alt="ÉLIX: captura 1" width="1280" height="720" decoding="async">
+              </button>
+            </li>
+            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="2 de 4">
+              <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: ÉLIX, captura 2">
+                <img src="../assets/img/projects/elix/captura-2.webp" alt="ÉLIX: captura 2" width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+            </li>
+            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="3 de 4">
+              <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: ÉLIX, captura 3">
+                <img src="../assets/img/projects/elix/captura-3.webp" alt="ÉLIX: captura 3" width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+            </li>
+            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="4 de 4">
+              <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: ÉLIX, captura 4">
+                <img src="../assets/img/projects/elix/captura-4.webp" alt="ÉLIX: captura 4" width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+            </li>
+            </ul>
+            <button class="carousel-btn carousel-prev" type="button" aria-label="Captura anterior"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+            <button class="carousel-btn carousel-next" type="button" aria-label="Captura siguiente"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+            <span class="carousel-count" aria-hidden="true">1 / 4</span>
+          </div>
+          <ul class="carousel-thumbs">
+            <li><button type="button" aria-label="Ir a la captura 1"><img src="../assets/img/projects/elix/captura-1.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" aria-label="Ir a la captura 2"><img src="../assets/img/projects/elix/captura-2.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" aria-label="Ir a la captura 3"><img src="../assets/img/projects/elix/captura-3.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" aria-label="Ir a la captura 4"><img src="../assets/img/projects/elix/captura-4.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         DESCRIPCIÓN + FICHA TÉCNICA
+         =================================================================== -->
+    <section class="proj-section" id="descripcion" aria-labelledby="descripcion-titulo">
+      <div class="proj-wrap proj-about-grid">
+        <div class="proj-text">
+          <span class="section-tag mw2-reveal" data-decipher>// DESCRIPCIÓN</span>
+          <h2 class="proj-h2 mw2-reveal mw2-delay-1" id="descripcion-titulo">SOBRE ÉLIX</h2>
+          <p class="proj-lead mw2-reveal mw2-delay-2">ÉLIX es una mini red social que programé en Python con Flet junto a 2 amigos para una feria de ciencias.</p>
+          <p class="mw2-reveal">Fue un proyecto para aprender haciendo: juntar en una sola aplicación la interfaz, la lógica en Python y una base de datos MySQL, y presentarlo en una feria de ciencias.</p>
+          <p class="mw2-reveal">Es el proyecto con el que más me metí en Python con Flet, la librería que hoy es una de mis herramientas principales.</p>
+        </div>
+
+        <aside class="proj-facts mw2-reveal mw2-delay-2" aria-label="Ficha del proyecto">
+          <p class="proj-facts-title">// FICHA</p>
+          <dl>
+            <div><dt>TIPO</dt><dd>Red social</dd></div>
+            <div><dt>CONTEXTO</dt><dd>Feria de ciencias</dd></div>
+            <div><dt>EQUIPO</dt><dd>3 personas (yo y 2 amigos)</dd></div>
+            <div><dt>TECNOLOGÍAS</dt><dd><div class="project-techs"><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/python.webp" alt="" width="14" height="14" loading="lazy">Python</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/flet.webp" alt="" width="14" height="14" loading="lazy">Python - Flet</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/mysql.webp" alt="" width="14" height="14" loading="lazy">MySQL</span></div></dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BLOQUE 1: título + foto + texto. La foto es elix/detalle-1.webp (reemplázala con el mismo nombre). -->
+    <section class="proj-block" aria-labelledby="bloque-1">
+      <div class="proj-wrap proj-block-grid">
+        <figure class="proj-block-media mw2-reveal">
+          <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: ÉLIX: qué es élix">
+            <img src="../assets/img/projects/elix/detalle-1.webp" alt="ÉLIX: qué es élix" width="960" height="640" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <div class="proj-text mw2-reveal mw2-delay-1">
+          <span class="section-tag">// 01</span>
+          <h2 class="proj-h2" id="bloque-1">¿QUÉ ES ÉLIX?</h2>
+          <p>Una mini red social pensada para una feria de ciencias. Reúne en un solo proyecto lo que hace falta para que una red social funcione: una interfaz con la que se interactúa, una lógica que la gobierna y una base de datos donde queda guardada la información.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 2: título + foto + texto. La foto es elix/detalle-2.webp (reemplázala con el mismo nombre). -->
+    <section class="proj-block is-reversed" aria-labelledby="bloque-2">
+      <div class="proj-wrap proj-block-grid">
+        <figure class="proj-block-media mw2-reveal">
+          <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: ÉLIX: python + flet">
+            <img src="../assets/img/projects/elix/detalle-2.webp" alt="ÉLIX: python + flet" width="960" height="640" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <div class="proj-text mw2-reveal mw2-delay-1">
+          <span class="section-tag">// 02</span>
+          <h2 class="proj-h2" id="bloque-2">PYTHON + FLET</h2>
+          <p>Flet es una librería de Python que permite armar la interfaz de una aplicación —pantallas, botones, formularios, listas— escribiendo únicamente Python, sin HTML ni CSS.</p>
+          <p>Así, toda ÉLIX, desde lo que se ve en pantalla hasta el código que la maneja, está escrita en el mismo lenguaje.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 3: título + foto + texto. La foto es elix/detalle-3.webp (reemplázala con el mismo nombre). -->
+    <section class="proj-block" aria-labelledby="bloque-3">
+      <div class="proj-wrap proj-block-grid">
+        <figure class="proj-block-media mw2-reveal">
+          <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: ÉLIX: base de datos mysql">
+            <img src="../assets/img/projects/elix/detalle-3.webp" alt="ÉLIX: base de datos mysql" width="960" height="640" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <div class="proj-text mw2-reveal mw2-delay-1">
+          <span class="section-tag">// 03</span>
+          <h2 class="proj-h2" id="bloque-3">BASE DE DATOS MYSQL</h2>
+          <p>La información de la aplicación se guarda en una base de datos MySQL: así los datos no se pierden al cerrar el programa y todos los usuarios consultan la misma fuente.</p>
+          <p>Diseñar bien las tablas y sus relaciones es lo que permite que el resto de la aplicación funcione de forma ordenada.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TECNOLOGÍAS — este proyecto todavía no tiene datos de lenguajes (barras estilo GitHub).
+         Cuando los tengas, copia la sección "LENGUAJES" de otro proyecto (por ejemplo proyecto/medebe.html).
+         =================================================================== -->
+    <section class="proj-section" id="lenguajes" aria-labelledby="lenguajes-titulo">
+      <div class="proj-wrap">
+        <div class="section-header">
+          <span class="section-tag mw2-reveal" data-decipher>// STACK</span>
+          <h2 class="section-title mw2-reveal mw2-delay-1" id="lenguajes-titulo" data-decipher>TECNOLOGÍAS</h2>
+          <div class="section-line mw2-reveal mw2-delay-2"></div>
+        </div>
+        <div class="tech-card mw2-reveal">
+          <div class="project-techs"><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/python.webp" alt="" width="14" height="14" loading="lazy">Python</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/flet.webp" alt="" width="14" height="14" loading="lazy">Python - Flet</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/mysql.webp" alt="" width="14" height="14" loading="lazy">MySQL</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PARTICIPANTES — una card por persona (ver css/proyecto.css §7 para agregar o quitar).
+         =================================================================== -->
+    <section class="proj-section" id="participantes" aria-labelledby="participantes-titulo">
+      <div class="proj-wrap">
+        <div class="section-header">
+          <span class="section-tag mw2-reveal" data-decipher>// EQUIPO</span>
+          <h2 class="section-title mw2-reveal mw2-delay-1" id="participantes-titulo" data-decipher>PARTICIPANTES</h2>
+          <div class="section-line mw2-reveal mw2-delay-2"></div>
+        </div>
+        <ul class="team-grid">
+          <li>
+            <a class="tile team-card mw2-reveal" href="https://github.com/xBRUCAPOO" target="_blank" rel="noopener noreferrer"
+               aria-label="Bruca (@xBRUCAPOO), perfil de GitHub (se abre en una pestaña nueva)">
+              <div class="team-avatar"><img src="../assets/img/absolute-solver.webp" alt="" width="74" height="74" loading="lazy" decoding="async"></div>
+              <p class="team-name">Bruca</p>
+              <p class="team-handle">@xBRUCAPOO</p>
+              <p class="team-role">Programación en Python con Flet</p>
+            </a>
+          </li>
+          <!-- PARTICIPANTE PENDIENTE: reemplaza el nombre, el usuario y el rol (o borra esta card) -->
+          <li>
+            <div class="tile team-card is-pending mw2-reveal">
+              <div class="team-avatar" aria-hidden="true"><span class="team-avatar-q">?</span></div>
+              <p class="team-name">NOMBRE PENDIENTE</p>
+              <p class="team-handle">// por confirmar</p>
+              <p class="team-role">Amigo/a que programó ÉLIX conmigo</p>
+            </div>
+          </li>
+          <!-- PARTICIPANTE PENDIENTE: reemplaza el nombre, el usuario y el rol (o borra esta card) -->
+          <li>
+            <div class="tile team-card is-pending mw2-reveal">
+              <div class="team-avatar" aria-hidden="true"><span class="team-avatar-q">?</span></div>
+              <p class="team-name">NOMBRE PENDIENTE</p>
+              <p class="team-handle">// por confirmar</p>
+              <p class="team-role">Amigo/a que programó ÉLIX conmigo</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ANTERIOR / SIGUIENTE proyecto (el orden es el de la lista PROJECTS al crear estas páginas) -->
+    <div class="proj-wrap">
+      <nav class="proj-pager" aria-label="Más proyectos">
+        <a class="proj-pager-link is-prev theme-p6" href="fortnite.html">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <img class="proj-pager-logo" src="../assets/img/projects/fortnite-creativo.webp" alt="" width="44" height="44" loading="lazy">
+          <span><small>ANTERIOR</small><strong>MAPAS DE FORTNITE</strong></span>
+        </a>
+        <a href="../Proyectos.html" class="btn" data-text="[ TODOS LOS PROYECTOS ]">[ TODOS LOS PROYECTOS ]</a>
+        <a class="proj-pager-link is-next theme-p2" href="medebe.html">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          <img class="proj-pager-logo" src="../assets/img/projects/medebe.webp" alt="" width="44" height="44" loading="lazy">
+          <span><small>SIGUIENTE</small><strong>MeDebe</strong></span>
+        </a>
+      </nav>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-line"></div>
+    <p class="footer-copy">
+      <span class="footer-bracket">// </span>x BRUCA<span class="poo">P.O.O.</span>
+      <span class="footer-bracket"> — </span><span data-year>2026</span>
+    </p>
+    <ul class="footer-links">
+      <li><a href="../index.html#inicio">INICIO</a></li>
+      <li><a href="../index.html#habilidades">HABILIDADES</a></li>
+      <li><a href="../Proyectos.html">PROYECTOS</a></li>
+      <li><a href="../index.html#sobre-mi">SOBRE MÍ</a></li>
+      <li><a href="../index.html#contacto">CONTACTO</a></li>
+      <li><a href="../Redes.html">MIS REDES</a></li>
+    </ul>
+    <p class="footer-bottom">
+      <span class="material-symbols-outlined footer-icon" aria-hidden="true">memory</span>
+      SYSTEM_ONLINE — V 1.3.0
+    </p>
+  </footer>
+
+</body>
+</html>

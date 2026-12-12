@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO (título y descripción para Google). Ver explicación completa en index.html. -->
+  <title>x BRUCAP.O.O. | Proyecto Booking</title>
+  <meta name="description" content="Booking: página web para gestionar el estudio (materias, fechas, horarios) que desarrollo con unos amigos para nuestro curso del colegio. HTML, CSS y JavaScript.">
+  <meta name="author" content="x BRUCAP.O.O.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://portfolio-5cu.pages.dev/proyecto/booking">
+  <meta name="theme-color" content="#0a0a0a">
+
+  <!-- Al compartir (Open Graph + Twitter/X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="x BRUCAP.O.O.">
+  <meta property="og:locale" content="es_LA">
+  <meta property="og:title" content="x BRUCAP.O.O. | Proyecto Booking">
+  <meta property="og:description" content="Booking: página web para gestionar el estudio (materias, fechas, horarios) que desarrollo con unos amigos para nuestro curso del colegio. HTML, CSS y JavaScript.">
+  <meta property="og:url" content="https://portfolio-5cu.pages.dev/proyecto/booking">
+  <meta property="og:image" content="https://portfolio-5cu.pages.dev/assets/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo x BRUCAP.O.O. en rojo y blanco sobre fondo negro con lluvia de código">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="x BRUCAP.O.O. | Proyecto Booking">
+  <meta name="twitter:description" content="Booking: página web para gestionar el estudio (materias, fechas, horarios) que desarrollo con unos amigos para nuestro curso del colegio. HTML, CSS y JavaScript.">
+  <meta name="twitter:image" content="https://portfolio-5cu.pages.dev/assets/img/og-image.png">
+  <meta name="twitter:image:alt" content="Logo x BRUCAP.O.O. en rojo y blanco sobre fondo negro con lluvia de código">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    "name": "Booking",
+    "url": "https://portfolio-5cu.pages.dev/proyecto/booking",
+    "description": "Booking: página web para gestionar el estudio (materias, fechas, horarios) que desarrollo con unos amigos para nuestro curso del colegio. HTML, CSS y JavaScript.",
+    "inLanguage": "es",
+    "author": {
+      "@type": "Person",
+      "name": "x BRUCAP.O.O.",
+      "url": "https://portfolio-5cu.pages.dev/"
+    },
+    "keywords": "HTML, CSS, JavaScript"
+  }
+  </script>
+
+  <!-- Iconos de la pestaña -->
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/icons/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../site.webmanifest">
+
+  <!-- Fuentes (la lista de icon_names debe ser IDÉNTICA en todos los HTML; ver index.html) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;700&family=Share+Tech+Mono&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0&icon_names=alternate_email,arrow_back,arrow_forward,auto_awesome,badge,chat,chat_bubble,chevron_left,chevron_right,close,download,keyboard_arrow_up,keyboard_double_arrow_down,manage_accounts,memory,menu,open_in_new,person,radio_button_checked,send,sentiment_excited,volume_off,volume_up,zoom_in&display=block">
+
+  <!-- Estilos: global + de esta página -->
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/proyecto.css">
+
+  <!-- Scripts: global primero, después el de esta página -->
+  <script src="../js/script.js" defer></script>
+  <script src="../js/proyecto.js" defer></script>
+</head>
+<body class="theme-p5">
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- NAVBAR (igual en todas las páginas). PROYECTOS lleva aria-current="page" porque estas páginas
+       son parte de esa sección: por eso se ve en blanco con línea roja. -->
+  <header class="navbar" id="navbar">
+    <a class="nav-logo" href="../index.html" aria-label="x BRUCAP.O.O. Portfolio, ir al inicio">
+      <span>x BRUCA<span class="poo">P.O.O.</span></span>
+      <span class="nav-logo-sep" aria-hidden="true">|</span>
+      <span class="nav-logo-small">PORTFOLIO</span>
+    </a>
+
+    <nav class="nav-menu" aria-label="Principal">
+      <ul class="nav-links" id="nav-links">
+        <li><a class="nav-link" href="../index.html#inicio">INICIO</a></li>
+        <li><a class="nav-link" href="../index.html#habilidades">HABILIDADES</a></li>
+        <li><a class="nav-link" href="../Proyectos.html" aria-current="page">PROYECTOS</a></li>
+        <li><a class="nav-link" href="../index.html#sobre-mi">SOBRE MÍ</a></li>
+        <li><a class="nav-link" href="../index.html#contacto">CONTACTO</a></li>
+        <li><a class="nav-link" href="../Redes.html">MIS REDES</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="nav-cta" href="https://www.instagram.com/xbrucapoo" target="_blank" rel="noopener noreferrer"
+         aria-label="Contactar por Instagram (se abre en una pestaña nueva)">
+        <span class="material-symbols-outlined" aria-hidden="true">chat</span>
+        <span class="nav-cta-text">CONTACTAR</span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-links">
+        <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="contenido" class="proj">
+
+    <!-- ===================================================================
+         PORTADA — imagen de fondo con degradado (se desvanece hacia abajo) + icono y nombre.
+         La imagen de fondo es booking/banner.webp (1600x640). Para cambiarla, reemplaza ese
+         archivo por tu imagen con el mismo nombre (ver css/proyecto.css §2).
+         =================================================================== -->
+    <section class="proj-hero" aria-labelledby="proj-title">
+      <img class="proj-hero-bg" src="../assets/img/projects/booking/banner.webp" alt="" width="1600" height="640" fetchpriority="high" decoding="async">
+      <div class="proj-hero-inner">
+        <a class="proj-back mw2-reveal" href="../Proyectos.html"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>TODOS LOS PROYECTOS</a>
+        <div class="proj-id">
+          <div class="proj-logo-box mw2-reveal mw2-delay-1">
+            <img class="proj-logo" src="../assets/img/projects/booking.webp" alt="Logo de Booking, un libro abierto" width="128" height="128">
+          </div>
+          <div>
+            <span class="section-tag mw2-reveal mw2-delay-1" data-decipher>// PROYECTO_05</span>
+            <h1 class="proj-title mw2-reveal mw2-delay-2" id="proj-title">Booking</h1>
+          </div>
+        </div>
+        <p class="proj-tag mw2-reveal mw2-delay-3">[ Gestor De Estudio ]</p>
+        <div class="project-techs mw2-reveal mw2-delay-4"><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/html5.svg" alt="" width="14" height="14" loading="lazy">HTML</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/css3.svg" alt="" width="14" height="14" loading="lazy">CSS</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/javascript.svg" alt="" width="14" height="14" loading="lazy">JavaScript</span></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         GALERÍA — carrusel de capturas (js/proyecto.js). Las imágenes son las de ejemplo
+         booking/captura-1.webp … captura-4.webp: reemplázalas por tus capturas con el MISMO nombre.
+         Para agregar una más, copia un <li class="carousel-slide"> y su miniatura (y cambia "de 4").
+         =================================================================== -->
+    <section class="proj-section" id="galeria" aria-labelledby="galeria-titulo">
+      <div class="proj-wrap">
+        <div class="section-header">
+          <span class="section-tag mw2-reveal" data-decipher>// GALERÍA</span>
+          <h2 class="section-title mw2-reveal mw2-delay-1" id="galeria-titulo" data-decipher>CAPTURAS</h2>
+          <div class="section-line mw2-reveal mw2-delay-2"></div>
+        </div>
+
+        <div class="carousel mw2-reveal" role="group" aria-roledescription="carrusel" aria-label="Capturas de Booking">
+          <div class="carousel-viewport">
+            <ul class="carousel-track" tabindex="0" aria-label="Capturas (usa las flechas ← → para cambiar)">
+            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="1 de 4">
+              <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Booking, captura 1">
+                <img src="../assets/img/projects/booking/captura-1.webp" alt="Booking: captura 1" width="1280" height="720" decoding="async">
+              </button>
+            </li>
+            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="2 de 4">
+              <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Booking, captura 2">
+                <img src="../assets/img/projects/booking/captura-2.webp" alt="Booking: captura 2" width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+            </li>
+            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="3 de 4">
+              <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Booking, captura 3">
+                <img src="../assets/img/projects/booking/captura-3.webp" alt="Booking: captura 3" width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+            </li>
+            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="4 de 4">
+              <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Booking, captura 4">
+                <img src="../assets/img/projects/booking/captura-4.webp" alt="Booking: captura 4" width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+            </li>
+            </ul>
+            <button class="carousel-btn carousel-prev" type="button" aria-label="Captura anterior"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+            <button class="carousel-btn carousel-next" type="button" aria-label="Captura siguiente"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
+            <span class="carousel-count" aria-hidden="true">1 / 4</span>
+          </div>
+          <ul class="carousel-thumbs">
+            <li><button type="button" aria-label="Ir a la captura 1"><img src="../assets/img/projects/booking/captura-1.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" aria-label="Ir a la captura 2"><img src="../assets/img/projects/booking/captura-2.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" aria-label="Ir a la captura 3"><img src="../assets/img/projects/booking/captura-3.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" aria-label="Ir a la captura 4"><img src="../assets/img/projects/booking/captura-4.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         DESCRIPCIÓN + FICHA TÉCNICA
+         =================================================================== -->
+    <section class="proj-section" id="descripcion" aria-labelledby="descripcion-titulo">
+      <div class="proj-wrap proj-about-grid">
+        <div class="proj-text">
+          <span class="section-tag mw2-reveal" data-decipher>// DESCRIPCIÓN</span>
+          <h2 class="proj-h2 mw2-reveal mw2-delay-1" id="descripcion-titulo">SOBRE BOOKING</h2>
+          <p class="proj-lead mw2-reveal mw2-delay-2">Booking es una página web de uso personal que estoy desarrollando con unos amigos para nuestro curso del colegio: gestiona todo lo que tiene que ver con los estudios.</p>
+          <p class="mw2-reveal">La idea es reunir en un solo lugar las materias, las fechas y los horarios, para que el curso tenga todo organizado y a mano.</p>
+          <p class="mw2-reveal">Sigue en desarrollo, así que algunas partes todavía cambian seguido.</p>
+        </div>
+
+        <aside class="proj-facts mw2-reveal mw2-delay-2" aria-label="Ficha del proyecto">
+          <p class="proj-facts-title">// FICHA</p>
+          <dl>
+            <div><dt>TIPO</dt><dd>App web</dd></div>
+            <div><dt>CONTEXTO</dt><dd>Colegio (uso personal)</dd></div>
+            <div><dt>EQUIPO</dt><dd>Yo y unos amigos</dd></div>
+            <div><dt>ESTADO</dt><dd>En desarrollo</dd></div>
+            <div><dt>PERÍODO</dt><dd>Desde Jun 2026</dd></div>
+            <div><dt>TECNOLOGÍAS</dt><dd><div class="project-techs"><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/html5.svg" alt="" width="14" height="14" loading="lazy">HTML</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/css3.svg" alt="" width="14" height="14" loading="lazy">CSS</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/javascript.svg" alt="" width="14" height="14" loading="lazy">JavaScript</span></div></dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <!-- BLOQUE 1: título + foto + texto. La foto es booking/detalle-1.webp (reemplázala con el mismo nombre). -->
+    <section class="proj-block" aria-labelledby="bloque-1">
+      <div class="proj-wrap proj-block-grid">
+        <figure class="proj-block-media mw2-reveal">
+          <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Booking: para qué sirve">
+            <img src="../assets/img/projects/booking/detalle-1.webp" alt="Booking: para qué sirve" width="960" height="640" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <div class="proj-text mw2-reveal mw2-delay-1">
+          <span class="section-tag">// 01</span>
+          <h2 class="proj-h2" id="bloque-1">¿PARA QUÉ SIRVE?</h2>
+          <p>Booking nació para organizar el estudio del curso: qué materias hay, cuándo son las fechas importantes y en qué horario se cursa cada cosa.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 2: título + foto + texto. La foto es booking/detalle-2.webp (reemplázala con el mismo nombre). -->
+    <section class="proj-block is-reversed" aria-labelledby="bloque-2">
+      <div class="proj-wrap proj-block-grid">
+        <figure class="proj-block-media mw2-reveal">
+          <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Booking: trabajo en equipo">
+            <img src="../assets/img/projects/booking/detalle-2.webp" alt="Booking: trabajo en equipo" width="960" height="640" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <div class="proj-text mw2-reveal mw2-delay-1">
+          <span class="section-tag">// 02</span>
+          <h2 class="proj-h2" id="bloque-2">TRABAJO EN EQUIPO</h2>
+          <p>Lo desarrollo junto a unos amigos del curso, que además son quienes lo van a usar. Por eso las decisiones se toman pensando en lo que de verdad nos hace falta a todos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOQUE 3: título + foto + texto. La foto es booking/detalle-3.webp (reemplázala con el mismo nombre). -->
+    <section class="proj-block" aria-labelledby="bloque-3">
+      <div class="proj-wrap proj-block-grid">
+        <figure class="proj-block-media mw2-reveal">
+          <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Booking: en desarrollo">
+            <img src="../assets/img/projects/booking/detalle-3.webp" alt="Booking: en desarrollo" width="960" height="640" loading="lazy" decoding="async">
+          </button>
+        </figure>
+        <div class="proj-text mw2-reveal mw2-delay-1">
+          <span class="section-tag">// 03</span>
+          <h2 class="proj-h2" id="bloque-3">EN DESARROLLO</h2>
+          <p>El proyecto está activo: su historial empieza en junio de 2026 con una primera versión y, desde entonces, se fueron ajustando colores y detalles de la interfaz, como el icono del navegador y el aviso en rojo cuando ya no quedan más recreos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         LENGUAJES UTILIZADOS — barras estilo GitHub.
+         CÓMO ACTUALIZARLOS: en cada tramo/fila cambia --pct (el porcentaje, de 0 a 100), --c (el color)
+         y el texto del porcentaje. Los números salen del panel "Languages" del repositorio en GitHub
+         (o de la API: api.github.com/repos/USUARIO/REPO/languages, que da bytes por lenguaje).
+         =================================================================== -->
+    <section class="proj-section" id="lenguajes" aria-labelledby="lenguajes-titulo">
+      <div class="proj-wrap">
+        <div class="section-header">
+          <span class="section-tag mw2-reveal" data-decipher>// STACK</span>
+          <h2 class="section-title mw2-reveal mw2-delay-1" id="lenguajes-titulo" data-decipher>LENGUAJES</h2>
+          <div class="section-line mw2-reveal mw2-delay-2"></div>
+        </div>
+
+        <div class="lang-card mw2-reveal">
+          <div class="lang-bar" role="img" aria-label="Lenguajes utilizados: JavaScript 48,8%, CSS 37,1%, HTML 14,1%">
+            <span class="lang-seg" style="--pct:48.84; --c:#f1e05a"></span>
+            <span class="lang-seg" style="--pct:37.08; --c:#6e4fb5"></span>
+            <span class="lang-seg" style="--pct:14.08; --c:#e34c26"></span>
+          </div>
+          <ul class="lang-list">
+            <li class="lang-row">
+              <span class="lang-row-name"><span class="lang-dot" style="--c:#f1e05a"></span>JavaScript</span>
+              <span class="lang-row-bar" aria-hidden="true"><span class="lang-row-fill" style="--pct:48.84; --c:#f1e05a"></span></span>
+              <span class="lang-row-pct">48,8%</span>
+            </li>
+            <li class="lang-row">
+              <span class="lang-row-name"><span class="lang-dot" style="--c:#6e4fb5"></span>CSS</span>
+              <span class="lang-row-bar" aria-hidden="true"><span class="lang-row-fill" style="--pct:37.08; --c:#6e4fb5"></span></span>
+              <span class="lang-row-pct">37,1%</span>
+            </li>
+            <li class="lang-row">
+              <span class="lang-row-name"><span class="lang-dot" style="--c:#e34c26"></span>HTML</span>
+              <span class="lang-row-bar" aria-hidden="true"><span class="lang-row-fill" style="--pct:14.08; --c:#e34c26"></span></span>
+              <span class="lang-row-pct">14,1%</span>
+            </li>
+          </ul>
+          <p class="lang-note">// Porcentaje del código del repositorio de GitHub, medido en bytes. Datos al 11/12/2026.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PARTICIPANTES — una card por persona (ver css/proyecto.css §7 para agregar o quitar).
+         =================================================================== -->
+    <section class="proj-section" id="participantes" aria-labelledby="participantes-titulo">
+      <div class="proj-wrap">
+        <div class="section-header">
+          <span class="section-tag mw2-reveal" data-decipher>// EQUIPO</span>
+          <h2 class="section-title mw2-reveal mw2-delay-1" id="participantes-titulo" data-decipher>PARTICIPANTES</h2>
+          <div class="section-line mw2-reveal mw2-delay-2"></div>
+        </div>
+        <ul class="team-grid">
+          <li>
+            <a class="tile team-card mw2-reveal" href="https://github.com/xBRUCAPOO" target="_blank" rel="noopener noreferrer"
+               aria-label="Bruca (@xBRUCAPOO), perfil de GitHub (se abre en una pestaña nueva)">
+              <div class="team-avatar"><img src="../assets/img/absolute-solver.webp" alt="" width="74" height="74" loading="lazy" decoding="async"></div>
+              <p class="team-name">Bruca</p>
+              <p class="team-handle">@xBRUCAPOO</p>
+              <p class="team-role">Desarrollo</p>
+            </a>
+          </li>
+          <!-- PARTICIPANTE PENDIENTE: reemplaza el nombre, el usuario y el rol (o borra esta card) -->
+          <li>
+            <div class="tile team-card is-pending mw2-reveal">
+              <div class="team-avatar" aria-hidden="true"><span class="team-avatar-q">?</span></div>
+              <p class="team-name">NOMBRE PENDIENTE</p>
+              <p class="team-handle">// por confirmar</p>
+              <p class="team-role">Amigo/a del curso que desarrolla Booking</p>
+            </div>
+          </li>
+          <!-- PARTICIPANTE PENDIENTE: reemplaza el nombre, el usuario y el rol (o borra esta card) -->
+          <li>
+            <div class="tile team-card is-pending mw2-reveal">
+              <div class="team-avatar" aria-hidden="true"><span class="team-avatar-q">?</span></div>
+              <p class="team-name">NOMBRE PENDIENTE</p>
+              <p class="team-handle">// por confirmar</p>
+              <p class="team-role">Amigo/a del curso que desarrolla Booking</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ANTERIOR / SIGUIENTE proyecto (el orden es el de la lista PROJECTS al crear estas páginas) -->
+    <div class="proj-wrap">
+      <nav class="proj-pager" aria-label="Más proyectos">
+        <a class="proj-pager-link is-prev theme-p4" href="cuantofalta.html">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <img class="proj-pager-logo" src="../assets/img/projects/cuantofalta.webp" alt="" width="44" height="44" loading="lazy">
+          <span><small>ANTERIOR</small><strong>CuantoFalta?</strong></span>
+        </a>
+        <a href="../Proyectos.html" class="btn" data-text="[ TODOS LOS PROYECTOS ]">[ TODOS LOS PROYECTOS ]</a>
+        <a class="proj-pager-link is-next theme-p6" href="fortnite.html">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          <img class="proj-pager-logo" src="../assets/img/projects/fortnite-creativo.webp" alt="" width="44" height="44" loading="lazy">
+          <span><small>SIGUIENTE</small><strong>MAPAS DE FORTNITE</strong></span>
+        </a>
+      </nav>
+    </div>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-line"></div>
+    <p class="footer-copy">
+      <span class="footer-bracket">// </span>x BRUCA<span class="poo">P.O.O.</span>
+      <span class="footer-bracket"> — </span><span data-year>2026</span>
+    </p>
+    <ul class="footer-links">
+      <li><a href="../index.html#inicio">INICIO</a></li>
+      <li><a href="../index.html#habilidades">HABILIDADES</a></li>
+      <li><a href="../Proyectos.html">PROYECTOS</a></li>
+      <li><a href="../index.html#sobre-mi">SOBRE MÍ</a></li>
+      <li><a href="../index.html#contacto">CONTACTO</a></li>
+      <li><a href="../Redes.html">MIS REDES</a></li>
+    </ul>
+    <p class="footer-bottom">
+      <span class="material-symbols-outlined footer-icon" aria-hidden="true">memory</span>
+      SYSTEM_ONLINE — V 1.3.0
+    </p>
+  </footer>
+
+</body>
+</html>

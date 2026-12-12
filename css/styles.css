@@ -18,9 +18,11 @@
     8. Navbar (enlace activo, botón CONTACTAR, barra de progreso, menú móvil)
     9. Secciones y títulos
    10. Botones
+   10b. Etiquetas de tecnología y botón pequeño
    11. Tarjetas base (.tile) con brillo que sigue al mouse
+   11b. Tema por proyecto (.theme-pN)
    12. Texto glitch y marca
-   13. Páginas de estado (EN PROCESO y 404) + terminal
+   13. Páginas de estado (EN PROCESO y 404) + terminal, barra de carga
    14. Footer
    15. Controles flotantes (SFX/FX y volver arriba)
    16. Keyframes
@@ -38,11 +40,11 @@
    ===================================================================== */
 :root {
   /* — Rojos — */
-  --red:        #e60012;               /* principal: bordes, líneas, fondos, textos GRANDES */
-  --red-bright: #ff1a2e;               /* acentos y brillos */
+  --red:        #e60000;               /* principal: bordes, líneas, fondos, textos GRANDES */
+  --red-bright: #ff1a1a;               /* acentos y brillos */
   --red-dim:    #8b0000;               /* rojo apagado: bordes en reposo */
-  --red-glow:   rgba(230, 0, 18, 0.35);/* resplandor (sombras) */
-  --red-text:   #ff3347;               /* rojo SOLO para texto pequeño (contraste 4.8:1 o más) */
+  --red-glow:   rgba(230, 0, 0, 0.35);/* resplandor (sombras) */
+  --red-text:   #ff2a2a;               /* rojo SOLO para texto pequeño (contraste 4.8:1 o más) */
 
   /* — Negros y grises de fondo — */
   --black:   #000000;
@@ -57,8 +59,17 @@
   --text-muted: #8a8a8a;               /* texto secundario (contraste 5.0:1 o más) */
   --text-faint: #7a7a7a;               /* texto tenue: footer, placeholders (4.6:1) */
 
+  /* — Colores de cada proyecto (tarjeta del index, Proyectos.html y páginas de proyecto) —
+       P1 ÉLIX · P2 MeDebe · P3 Azafrán · P4 CuantoFalta? · P5 Booking · P6 Mapas de Fortnite */
+  --project-1-color: #e60000;  --project-1-bright: #ff1a1a;  --project-1-glow: rgba(255, 26, 26, 0.35);
+  --project-2-color: #6abf50;  --project-2-bright: #82d468;  --project-2-glow: rgba(130, 212, 104, 0.35);
+  --project-3-color: #ae00ff;  --project-3-bright: #ae00ff;  --project-3-glow: rgba(174, 0, 255, 0.35);
+  --project-4-color: #0095ff;  --project-4-bright: #0095ff;  --project-4-glow: rgba(0, 149, 255, 0.35);
+  --project-5-color: #1d4a3e;  --project-5-bright: #ff7a00;  --project-5-glow: rgba(255, 146, 46, 0.35);
+  --project-6-color: #ffa600;  --project-6-bright: #ffa600;  --project-6-glow: rgba(255, 170, 0, 0.35);
+
   /* — Colores de apoyo — */
-  --code-keyword:  #ff79c6;
+  --code-keyword:  #ff2a2a;
   --code-string:   #f1fa8c;
   --orange:        #b77400;            /* nivel Intermedio */
   --green:         #009c22;            /* nivel Experto */
@@ -76,7 +87,8 @@
   --ease-flip:   cubic-bezier(0.5, 0.1, 0.2, 1);
   --dur-fast:    0.2s;
   --dur:         0.35s;
-  --dur-reveal:  0.7s;
+  --dur-reveal:  0.5s;                 /* animación de entrada de los elementos (0,5 s) */
+  --dur-boot-out: 0.15s;               /* desvanecido de la pantalla de arranque (el resto de su 0,5 s lo gasta escribiendo) */
 
   /* — Medidas — */
   --nav-h: 3.75rem;
@@ -178,7 +190,7 @@ body::after {
   width: 100%; height: 2px;
   z-index: 5;
   pointer-events: none;
-  background: linear-gradient(to right, transparent, rgba(230, 0, 18, 0.4), transparent);
+  background: linear-gradient(to right, transparent, rgba(230, 0, 0, 0.4), transparent);
   animation: scan-line 6s linear infinite;   /* sube la duración para hacerla más lenta */
 }
 
@@ -196,7 +208,7 @@ body::after {
   z-index: 1;
   border-radius: 50%;
   pointer-events: none;
-  box-shadow: 0 0 4px rgba(230, 0, 18, 0.5);
+  box-shadow: 0 0 4px rgba(230, 0, 0, 0.5);
   animation: float-particle 8s ease-in-out infinite;
   will-change: transform, opacity;
 }
@@ -241,6 +253,8 @@ body::after {
                   Retraso manual: mw2-delay-1 … mw2-delay-5.
                   Efecto de texto descifrado: añade también el atributo data-decipher.
                   Los grupos de tarjetas se escalonan solos (ver js/script.js).
+                  La entrada dura 0,5 s (--dur-reveal) y NO arranca hasta que la página
+                  terminó de cargar (ver js/script.js, XB.ready): si la carga tarda, se espera.
    CÓMO MODIFICAR: --dur-reveal (velocidad) y el translateY de reveal-up (distancia).
    ===================================================================== */
 @media (scripting: enabled) {
@@ -250,11 +264,11 @@ body::after {
   animation: reveal-up var(--dur-reveal) var(--ease-out) var(--reveal-delay, 0s) backwards;
 }
 
-.mw2-delay-1 { --reveal-delay: 0.08s; }
-.mw2-delay-2 { --reveal-delay: 0.18s; }
-.mw2-delay-3 { --reveal-delay: 0.30s; }
-.mw2-delay-4 { --reveal-delay: 0.44s; }
-.mw2-delay-5 { --reveal-delay: 0.58s; }
+.mw2-delay-1 { --reveal-delay: 0.05s; }
+.mw2-delay-2 { --reveal-delay: 0.10s; }
+.mw2-delay-3 { --reveal-delay: 0.15s; }
+.mw2-delay-4 { --reveal-delay: 0.20s; }
+.mw2-delay-5 { --reveal-delay: 0.25s; }
 
 .decipher-char { color: var(--red-bright); }   /* letra "en descifrado" */
 
@@ -288,7 +302,7 @@ body::after {
   padding-block: 0.55rem;
   background: rgba(0, 0, 0, 0.94);
   border-bottom-color: var(--red);
-  box-shadow: 0 2px 20px rgba(230, 0, 18, 0.2);
+  box-shadow: 0 2px 20px rgba(230, 0, 0, 0.2);
 }
 
 /* Logo (es un enlace al inicio) */
@@ -487,7 +501,7 @@ body::after {
   bottom: 0; left: 0;
   z-index: -1;
   width: 100%; height: 0;
-  background: var(--red-bright);     /* el texto negro sobre #ff1a2e da contraste 5.4:1 */
+  background: var(--red-bright);     /* el texto negro sobre #ff1a1a da contraste 5.4:1 */
   transition: height var(--dur) var(--ease-out);
 }
 .btn:hover::before { height: 100%; }
@@ -509,6 +523,50 @@ body::after {
 .btn[data-text]:hover::after { animation: glitch-clip 0.4s steps(1) infinite; }
 
 .btn-icon { font-size: 1rem; }
+
+
+/* =====================================================================
+   10b. ETIQUETAS DE TECNOLOGÍA Y BOTÓN PEQUEÑO
+   QUÉ ES:        - .tech-tag: etiqueta con logo ("Python", "HTML"...), también usada en
+                    "Sobre mí" y en las páginas de proyecto. Agrupar en .project-techs.
+                  - .btn-small: botón chico del color del proyecto ([ VER MÁS ]).
+   CÓMO USARLO:   <a class="tech-tag" href="..."><img class="tech-logo" src="..." alt="" width="14" height="14">Python</a>
+                  Toman el color de --proj-color / --proj-bright si están definidos (ver .theme-pN).
+   ===================================================================== */
+/* Etiquetas de tecnologías (también se usan en "Sobre mí") */
+.project-techs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem; }
+.tech-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-decoration: none;
+  border: 1px solid var(--grey);
+  transition: border-color var(--dur), color var(--dur);
+}
+.tech-tag:hover { color: var(--white); border-color: var(--proj-color, var(--red)); }
+.tech-logo { width: 14px; height: 14px; flex-shrink: 0; object-fit: contain; vertical-align: middle; }
+.text-icon { font-size: 0.8rem; flex-shrink: 0; }
+
+.btn-small {
+  margin-top: 0.3rem;
+  padding: 0.4rem 0.9rem;
+  font-family: var(--font-hud);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--proj-bright, var(--red-bright));
+  text-decoration: none;
+  border: 1px solid var(--proj-bright, var(--red-bright));
+  transition: background var(--dur), color var(--dur), transform var(--dur-fast) var(--ease-out);
+}
+.btn-small:hover { background: var(--proj-bright, var(--red-bright)); color: var(--black); }
+.btn-small:active { transform: scale(0.96); }
+
+
 
 
 /* =====================================================================
@@ -552,7 +610,7 @@ body::after {
   inset: 0;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(230, 0, 18, 0.16), transparent 65%);
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(230, 0, 0, 0.16), transparent 65%);
   transition: opacity var(--dur);
 }
 @media (hover: hover) {
@@ -593,6 +651,21 @@ body::after {
   text-align: center;
   color: var(--text-muted);
 }
+
+
+/* =====================================================================
+   11b. TEMA POR PROYECTO (.theme-p1 … .theme-p6)
+   QUÉ ES:        Pone a un elemento (y a todo lo que contiene) los colores de un proyecto.
+   CÓMO USARLO:   <body class="theme-p2"> o <a class="tile proj-card theme-p2">.
+                  Dentro se usan var(--proj-color), var(--proj-bright) y var(--proj-glow).
+   CÓMO MODIFICAR: los colores están en §1 (--project-N-*).
+   ===================================================================== */
+.theme-p1 { --proj-color: var(--project-1-color); --proj-bright: var(--project-1-bright); --proj-glow: var(--project-1-glow); }
+.theme-p2 { --proj-color: var(--project-2-color); --proj-bright: var(--project-2-bright); --proj-glow: var(--project-2-glow); }
+.theme-p3 { --proj-color: var(--project-3-color); --proj-bright: var(--project-3-bright); --proj-glow: var(--project-3-glow); }
+.theme-p4 { --proj-color: var(--project-4-color); --proj-bright: var(--project-4-bright); --proj-glow: var(--project-4-glow); }
+.theme-p5 { --proj-color: var(--project-5-color); --proj-bright: var(--project-5-bright); --proj-glow: var(--project-5-glow); }
+.theme-p6 { --proj-color: var(--project-6-color); --proj-bright: var(--project-6-bright); --proj-glow: var(--project-6-glow); }
 
 
 /* =====================================================================
@@ -672,7 +745,7 @@ body::after {
   font-size: clamp(2.5rem, 9vw, 7.5rem);
   line-height: 1;
   color: transparent;
-  -webkit-text-stroke: 1px rgba(230, 0, 18, 0.18);
+  -webkit-text-stroke: 1px rgba(230, 0, 0, 0.18);
   pointer-events: none;
   user-select: none;
 }
@@ -702,6 +775,31 @@ body::after {
 .terminal-log:empty { display: none; }    /* sin JavaScript no se escribe: no deja una caja vacía */
 .terminal-log .ok  { color: var(--online-green); }
 .terminal-log .err { color: var(--red-text); }
+
+
+/* Barra de carga: una línea roja que barre la parte superior mientras la página
+   todavía no terminó de cargar (la crea y la quita js/script.js). Evita que parezca colgada. */
+.load-bar {
+  position: fixed;
+  top: 0; left: 0;
+  z-index: 3000;
+  width: 100%; height: 3px;
+  overflow: hidden;
+  pointer-events: none;
+  background: rgba(230, 0, 0, 0.15);
+  transition: opacity var(--dur) var(--ease-out);
+}
+.load-bar::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0; left: -40%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, var(--red-bright), transparent);
+  box-shadow: 0 0 10px var(--red-bright);
+  animation: load-sweep 1s ease-in-out infinite;
+}
+.load-bar.is-done { opacity: 0; }
+@keyframes load-sweep { from { left: -40%; } to { left: 100%; } }
 
 
 /* =====================================================================
@@ -862,9 +960,9 @@ body::after {
   100% { transform: translate(0, 0);       opacity: 0.3; }
 }
 @keyframes cta-pulse {                 /* aro rojo que se expande en el botón CONTACTAR */
-  0%   { box-shadow: 0 0 0 0 rgba(230, 0, 18, 0.55); }
-  70%  { box-shadow: 0 0 0 12px rgba(230, 0, 18, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(230, 0, 18, 0); }
+  0%   { box-shadow: 0 0 0 0 rgba(230, 0, 0, 0.55); }
+  70%  { box-shadow: 0 0 0 12px rgba(230, 0, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(230, 0, 0, 0); }
 }
 @keyframes cta-shine {
   from { left: -60%; }
@@ -897,9 +995,10 @@ body::after {
 /* =====================================================================
    17. MODO "REDUCIR EFECTOS"
    QUÉ ES:        Apaga lluvia de código, partículas, scanlines y animaciones decorativas.
-   CÓMO FUNCIONA: js/script.js pone la clase .reduce-effects en <html> cuando:
-                  - el dispositivo pide "menos movimiento" (accesibilidad), o
-                  - la persona pulsa el interruptor [FX] (se recuerda su elección).
+   CÓMO FUNCIONA: js/script.js pone la clase .reduce-effects en <html> SOLO cuando
+                  la persona apaga el interruptor [FX]. Por defecto los efectos SIEMPRE
+                  vienen encendidos en cada visita (se ignora "reducir movimiento" del
+                  sistema); si los apagan, vale solo mientras dure esa pestaña.
    CÓMO MODIFICAR: agrega aquí cualquier animación que quieras que se apague.
    ===================================================================== */
 .reduce-effects body::before,
@@ -915,6 +1014,7 @@ body::after {
   scroll-behavior: auto !important;
 }
 .reduce-effects .mw2-reveal { opacity: 1 !important; }   /* todo visible sin animar */
+.reduce-effects .load-bar::before { left: 0; width: 100%; opacity: 0.6; }   /* barra de carga fija en vez de barrer */
 
 
 /* =====================================================================

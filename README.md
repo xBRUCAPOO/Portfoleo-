@@ -2,7 +2,7 @@
 
 Portfolio personal con estética HUD futurista (rojo y negro). Es una página **estática**: HTML + CSS + JavaScript puro, sin frameworks ni paso de compilación. Se publica en **Cloudflare Pages**: <https://portfolio-5cu.pages.dev>
 
-> Versión actual: **V 1.2.0** (el texto está fijo en el footer de cada HTML).
+> Versión actual: **V 1.3.0** (el texto está fijo en el footer de cada HTML).
 
 ---
 
@@ -25,39 +25,41 @@ Portfolio personal con estética HUD futurista (rojo y negro). Es una página **
 ```
 Portfoleo-/
 ├── index.html            Página principal (inicio, habilidades, proyectos, sobre mí, contacto)
+├── Proyectos.html        Listado de los 6 proyectos (cada tarjeta lleva a su página)
+├── proyecto/             UNA página por proyecto (elix, medebe, azafran, cuantofalta, booking, fortnite)
 ├── Redes.html            Mis redes
-├── Proyectos.html        "EN PROCESO" (página real pendiente)
-├── Habilidades.html      "EN PROCESO" (página real pendiente)
+├── Habilidades.html      "EN PROCESO" (página real pendiente; la navbar enlaza a la sección del index)
 ├── 404.html              Página de error (Cloudflare la sirve sola para cualquier URL inexistente)
 │
 ├── css/
-│   ├── styles.css        GLOBAL: variables, navbar, botones, tarjetas, fondo, footer, responsive
+│   ├── styles.css        GLOBAL: variables, navbar, botones, tarjetas, fondo, footer, temas de proyecto, responsive
 │   ├── index.css         Solo del index (arranque, hero, habilidades, proyectos, formulario)
+│   ├── proyectos.css     Solo del listado Proyectos.html
+│   ├── proyecto.css      Solo de las páginas de proyecto (portada, carrusel, barras de lenguajes, equipo)
 │   ├── redes.css         Solo de Redes
-│   ├── proyectos.css     Solo de Proyectos
 │   ├── habilidades.css   Solo de Habilidades
 │   └── 404.css           Solo del 404
 │
 ├── js/
-│   ├── script.js         GLOBAL: lluvia, partículas, navbar, animaciones, sonidos, botones flotantes
+│   ├── script.js         GLOBAL: lluvia, partículas, navbar, animaciones, sonidos, FX/SFX, barra de carga
 │   ├── index.js          Solo del index (arranque, escritura de roles, filtro, formulario anti-spam)
+│   ├── proyecto.js       Solo de las páginas de proyecto (carrusel, ampliar foto, barras de lenguajes)
 │   ├── redes.js          Arma el enlace mailto: del Gmail
-│   ├── proyectos.js      Log de terminal de la página en proceso
 │   ├── habilidades.js    Log de terminal de la página en proceso
-│   └── 404.js            Muestra la ruta que no existe
+│   └── 404.js            Muestra la ruta que no existe y arregla los enlaces si se abre como archivo
 │
 ├── assets/
-│   ├── icons/            favicon, iconos de celular
+│   ├── icons/            favicon "xB", iconos de celular
 │   │   ├── tech/         logos de tecnologías (Python, HTML, CSS...)
 │   │   └── social/       logos de redes (YouTube, GitHub...)
 │   ├── img/              imagen para compartir (og-image.png), logos de proyectos
+│   │   └── projects/<slug>/   banner + capturas + detalles de cada proyecto (hoy: imágenes de ejemplo)
 │   ├── sounds/           hover / click / success / error (.wav)
 │   └── docs/             aquí va tu CV: cv.pdf (ver paso 9.5)
 │
-├── tools/                Scripts para REGENERAR iconos, sonidos, imágenes (no son parte de la web)
 ├── _headers              Cabeceras de seguridad y caché para Cloudflare Pages
 ├── robots.txt            Indicaciones para buscadores
-├── sitemap.xml           Lista de páginas para Google
+├── sitemap.xml           Lista de páginas para Google (incluye Proyectos y las 6 de proyecto/)
 ├── site.webmanifest      Nombre/icono si alguien agrega la web a su pantalla de inicio
 └── README.md             Este archivo
 ```
@@ -70,7 +72,7 @@ Todos los archivos tienen comentarios al inicio y en cada bloque con cuatro dato
 
 ## 2. Probarlo en tu computadora
 
-Abrir `index.html` con doble clic funciona, pero **la página 404 y las rutas sin `.html` solo se prueban con un servidor**. Desde la carpeta del proyecto:
+Abrir `index.html` con doble clic funciona (la 404 también se ve con estilos al abrirla como archivo), pero **las rutas sin `.html` (`/Redes`, `/proyecto/medebe`) solo se prueban con un servidor**. Desde la carpeta del proyecto:
 
 ```bash
 python -m http.server 8000
@@ -85,50 +87,72 @@ y abre <http://localhost:8000>. (Para detenerlo: `Ctrl + C`.) Con Python no se v
 | Quiero cambiar... | Dónde |
 |---|---|
 | **Colores, tipografías, tiempos de animación** | `css/styles.css`, sección **1. VARIABLES** (arriba del todo). Cambias el valor y se aplica a toda la web. |
-| **Colores de cada proyecto** | `css/index.css`, variables `--project-N-color / -bright / -glow` |
+| **Colores de cada proyecto** | `css/styles.css`, sección 1, variables `--project-N-color / -bright / -glow` (los usan la tarjeta del index y la página del proyecto, clase `.theme-pN`) |
+| **Texto, datos y fotos de una página de proyecto** | `proyecto/<nombre>.html` (ver «Agregar un proyecto» y «Cambiar las imágenes de un proyecto») |
 | **Texto del hero / frases que se escriben solas** | `index.html` (hero) y `js/index.js` → lista `ROLES` |
 | **Código que rota en el hero** | `js/index.js` → lista `CODE_BLOCKS` |
 | **Cantidad de partículas / velocidad de la lluvia** | `js/script.js` → objeto `CONFIG` (arriba) |
-| **Enlace del botón CONTACTAR (hoy va a Instagram)** | Busca `class="nav-cta"` y cambia su `href`. **Está repetido en los 5 HTML** (la navbar se copia en cada uno): cámbialo en todos. |
+| **Enlace del botón CONTACTAR (hoy va a Instagram)** | Busca `class="nav-cta"` y cambia su `href`. **Está repetido en todos los HTML (11)** (la navbar se copia en cada uno): cámbialo en todos. |
 | **Datos para Google (título, descripción)** | En el `<head>` de cada HTML: `<title>`, `meta description`, `og:*`, `twitter:*` |
 
 ### Agregar una habilidad
 En `index.html`, sección `#habilidades`: copia una `<div class="tile skill-card ...">` completa y cambia icono, nombre, descripción y el **porcentaje** (el texto `60%` es el único lugar donde se define el nivel). Nivel de color: `skill-level--junior`, `--intermediate` o `--expert`. El icono va en `assets/icons/tech/`.
 
 ### Agregar un proyecto
-1. Pon el logo en `assets/img/projects/` (usa `tools/optimize_images.py`, ver abajo).
-2. En `index.html`, sección `#proyectos`: copia un `<article class="flip-card flip-card--pN ...">` y cambia `N` por el siguiente número (7, 8...). El atributo `data-tech="..."` define bajo qué filtro aparece (`python`, `mysql`, `web`...). Los botones del filtro se crean solos a partir de ese atributo.
-3. En `css/index.css`: agrega `--project-7-color / -bright / -glow` y la línea `.flip-card--p7 { ... }` (copia la del 6 y cambia el número).
+1. Copia `proyecto/medebe.html` como `proyecto/<nombre>.html` y cambia: `<title>`, descripción, `canonical`, `og:*`, JSON-LD, la clase del `<body>` (`theme-pN`), los textos, las barras de lenguajes y las tarjetas de participantes.
+2. Crea la carpeta `assets/img/projects/<nombre>/` con `banner.webp`, `captura-1..4.webp` y `detalle-1..3.webp` (ver abajo).
+3. Pon el logo cuadrado en `assets/img/projects/<nombre>.webp`.
+4. En `index.html`, sección `#proyectos`: copia un `<article class="flip-card flip-card--pN ...">`, cambia `N` por el siguiente número y apunta `[ VER MÁS ]` a `proyecto/<nombre>.html`. `data-tech="..."` define bajo qué filtro aparece.
+5. En `css/styles.css`: agrega `--project-7-color / -bright / -glow`, la clase `.theme-p7` (copia la `.theme-p6`) y en `css/index.css` la línea `.flip-card--p7 { ... }`.
+6. En `Proyectos.html` agrega su tarjeta (copia otra `.proj-card`), en el pie de la página anterior/siguiente actualiza el enlace de "siguiente/anterior", y suma la URL a `sitemap.xml`.
+
+### Cambiar las imágenes de un proyecto
+Hoy las 48 imágenes de `assets/img/projects/<nombre>/` son **de ejemplo** (llevan escrito «IMAGEN DE EJEMPLO» y el nombre del archivo). Reemplázalas **con el mismo nombre de archivo** y la web las toma sin tocar código:
+
+| Archivo | Dónde se ve | Tamaño recomendado |
+|---|---|---|
+| `banner.webp` | Fondo de la portada (se desvanece hacia abajo) | 1600×640 |
+| `captura-1.webp` … `captura-4.webp` | Carrusel (el clic en una foto la amplía) | 1280×720 |
+| `detalle-1.webp` … `detalle-3.webp` | Los tres bloques de título + foto + texto | 960×640 |
+
+Exporta en WebP calidad ~80 para que pese poco. Para agregar más fotos al carrusel, copia un `<li class="carousel-slide">` y su miniatura (un `<li>` dentro de `<ul class="carousel-thumbs">`); el contador y las flechas se ajustan solos. Tras cambiar una imagen, recarga con `Ctrl + F5` (los assets se guardan 7 días en caché, ver `_headers`).
+
+### Barras de lenguajes y participantes
+- Cada lenguaje aparece dos veces con los mismos valores: como tramo de la barra apilada de arriba (`<span class="lang-seg" style="--pct:57.96; --c:#f1e05a">`) y como fila (`<li class="lang-row">`, con su `--pct`, `--c` y el texto del porcentaje). `--pct` es el porcentaje (0–100) y `--c` el color. Los comentarios del HTML explican el paso a paso. Los datos de MeDebe, Azafrán, CuantoFalta? y Booking son **una foto del 11/12/2026** tomada de GitHub (bytes por lenguaje): si el repo cambia mucho, actualízalos a mano.
+- ÉLIX y Fortnite no tienen repositorio público, así que muestran «Tecnologías» (chips) en vez de barras.
+- Las tarjetas con borde punteado «NOMBRE PENDIENTE» son para tus amigos: copia la tarjeta de «Bruca» y cambia nombre, usuario, rol y enlace.
 
 ### Agregar una red social
 En `Redes.html`: copia una `<a class="tile redes-card ...">`, cambia `href`, el icono (`assets/icons/social/`) y los textos.
 
 ### Agregar un icono de Material Symbols (los iconos de línea: menú, flecha, etc.)
-La lista `icon_names=` del enlace de Google Fonts **debe ser idéntica en todos los HTML** y estar en orden alfabético. Agrega el nombre en los 5 archivos. Así solo se descargan los iconos que se usan (3,7 KB en vez de 353 KB).
+La lista `icon_names=` del enlace de Google Fonts **debe ser idéntica en todos los HTML** y estar en orden alfabético. Agrega el nombre **en todos los HTML (11, incluidos los de `proyecto/`)**. Así solo se descargan los iconos que se usan (unos 4 KB en vez de 353 KB). La lista actual tiene 24 nombres.
 
 ### Cambiar sonidos
-Los 4 `.wav` están en `assets/sounds/`. Puedes reemplazarlos por los tuyos con el mismo nombre, o regenerar los actuales: `python tools/generate_sounds.py` (el script explica cómo ajustar volumen, duración y tono).
+Los 4 `.wav` están en `assets/sounds/`. Reemplázalos por los tuyos con el mismo nombre.
 
-### Regenerar imágenes e iconos (`tools/`)
-Requiere `pip install pillow`.
+### Iconos, favicon e imagen para compartir
+La carpeta `tools/` (scripts para generarlos) **se eliminó** porque no formaba parte de la web. Los resultados ya están hechos: `assets/icons/` (favicon **«xB»**, iconos de celular) y `assets/img/og-image.png`. Si algún día quieres regenerarlos, los scripts siguen en el historial de Git: `git checkout ffd460d -- tools` (requiere `pip install pillow`). Después de cambiar un favicon o una imagen: recarga con `Ctrl + F5`.
 
-| Qué | Comando |
-|---|---|
-| Optimizar una imagen a WebP liviano | `python tools/optimize_images.py original.png assets/img/projects/nombre.webp 256` |
-| Favicon + iconos de celular | `python tools/generate_favicons.py` |
-| Sonidos | `python tools/generate_sounds.py` |
-| Imagen para compartir (`og-image.png`) | Comando de Edge en el comentario de cabecera de `tools/og-image.html` |
-
-Después de cambiar un favicon o una imagen: recarga con `Ctrl + F5` (el navegador y Cloudflare los guardan en caché).
-
-### Reducir o quitar efectos
-- Los visitantes tienen dos botones flotantes: **FX** (efectos) y **SFX** (sonidos). La preferencia se guarda en su navegador.
-- Si el sistema del visitante pide "reducir movimiento", los efectos se apagan solos y no se muestra la pantalla de arranque.
-- Para que **tú** desactives la pantalla de arranque tipo terminal, borra el bloque `#boot-screen` de `index.html` (el resto sigue funcionando).
+### Efectos (FX), sonidos (SFX) y animaciones de inicio
+- Los visitantes tienen dos botones flotantes: **FX** (efectos) y **SFX** (sonidos).
+- **FX siempre llega ENCENDIDO** en cada visita, incluso si el sistema del visitante pide «reducir movimiento» (decisión tuya). Si lo apaga, vale **solo para esa pestaña** (`sessionStorage`); al volver otro día, vuelve a estar encendido. SFX sí se recuerda entre visitas.
+- Las animaciones de entrada duran **0,5 s** (`--dur-reveal`) y no empiezan hasta que la página terminó de cargar (`XB.ready`: evento `load` + fuentes, con tope de 10 s). Si la conexión es lenta se **alargan**: el index muestra «CARGANDO_» y luego «Esperando recursos…» en la pantalla de arranque, y las demás páginas muestran una barra roja fina arriba (`.load-bar`).
+- Para quitar la pantalla de arranque tipo terminal, borra el bloque `#boot-screen` de `index.html` (el resto sigue funcionando).
 
 ---
 
 ## 4. Qué se hizo en esta versión
+
+### Novedades de la V 1.3.0
+- **Páginas de proyecto** (`proyecto/*.html`, 6 en total): portada con imagen de fondo que se desvanece hacia abajo + icono y nombre, carrusel de capturas (flechas, miniaturas, teclado, ampliar con clic), descripción con ficha, bloques de título + foto + texto, barras de lenguajes estilo GitHub, tarjetas de participantes y navegación anterior/siguiente. Cada una usa los colores de su proyecto, tiene su propio `<title>`, Open Graph y JSON-LD. `Proyectos.html` pasó de «EN PROCESO» a un listado real.
+- **Colores**: se eliminaron los tonos rosados y salmón; todo el acento es ahora **rojo fuerte** (`#e60000`, `--red-bright #ff1a1a`, texto pequeño `--red-text #ff2a2a`). También se actualizaron los iconos y la imagen para compartir.
+- **Favicon** cambiado de «x» a **«xB»** (SVG, ICO, iPhone, 192 y 512).
+- **404**: se veía sin CSS porque usaba rutas relativas y Cloudflare la sirve en cualquier ruta (`/a/b/c`); ahora carga todo con rutas absolutas (y relativas si se abre como archivo).
+- **FX siempre encendido por defecto** y animaciones de inicio de **0,5 s** que se alargan si la página tarda (ver «Efectos» en la sección 3).
+- **Limpieza**: se eliminó `tools/`, `js/proyectos.js` (el listado no necesita JS) y las referencias a ellos (`robots.txt`, comentarios). `sitemap.xml` ahora incluye Proyectos y las 6 páginas de proyecto.
+
+> Lo que sigue es el detalle de la V 1.2.0, que sigue vigente.
 
 ### Interfaz y estética
 - Navbar unificada en **todas** las páginas. La sección en la que estás se marca en **blanco con línea roja** debajo (en el index se actualiza sola mientras haces scroll).
@@ -214,13 +238,13 @@ Como pediste, **se te preguntó antes** de cambiar colores y elegiste corregir e
 |---|---|---|
 | Gris `#666` (texto secundario) | 3,0–3,5 : 1 | `#8a8a8a` (`--text-muted`) |
 | Gris `#333` usado como **texto** | 1,3–1,6 : 1 | `#7a7a7a` (`--text-faint`). Como **borde** sigue `#333`. |
-| Rojo `#e60012` en texto **pequeño** | 3,3–4,1 : 1 | `#ff3347` (`--red-text`). `--red` queda para bordes y elementos grandes. |
+| Rojo en texto **pequeño** | 3,3–4,1 : 1 | `#ff2a2a` (`--red-text`, ≈ 5,6 : 1 sobre negro). `--red` (`#e60000`) queda para bordes y elementos grandes. |
 
 Mínimo recomendado (WCAG AA): 4,5 : 1 para texto normal.
 
 **Aún pendiente de tu decisión** (no lo toqué):
 
-1. **Código del hero** (`--red-dim` = `#8b0000` sobre negro, 9 px): **2,0 : 1**. Es decorativo (el bloque de código del hero), pero es lo único que Lighthouse reporta como fallo de contraste. Opciones: cambiar su color a `var(--red-text)` (`#ff3347`, 5,6 : 1; se ve bastante más fuerte) o a `#e0304a` (4,5 : 1, más sobrio); dejarlo como está; o marcarlo como decorativo. Es la línea `color: var(--red-dim);` de `css/index.css` (~línea 137, selector del bloque de código). **No cambies la variable `--red-dim`**: también se usa para bordes en toda la web.
+1. **Código del hero** (`--red-dim` = `#8b0000` sobre negro, 9 px): **2,0 : 1**. Es decorativo (el bloque de código del hero), pero es lo único que Lighthouse reporta como fallo de contraste. Opciones: cambiar su color a `var(--red-text)` (`#ff2a2a`, ≈ 5,6 : 1; se ve bastante más fuerte) o a un rojo algo más oscuro que dé 4,5 : 1 (más sobrio); dejarlo como está; o marcarlo como decorativo. Es la línea `color: var(--red-dim);` de `css/index.css` (~línea 137, selector del bloque de código). **No cambies la variable `--red-dim`**: también se usa para bordes en toda la web.
 2. **Colores de proyecto usados como texto pequeño** (por ejemplo el morado `#ae00ff`, calculado ≈ 3,5 : 1, y el azul `#0095ff`, en `.btn-small` y etiquetas). Lighthouse no los marcó, pero **no los verifiqué uno por uno**. Si quieres cumplir AA ahí, hay que aclarar esos tonos solo para el texto (el borde/brillo puede quedar igual).
 
 ---
@@ -243,15 +267,15 @@ Otras acciones "protegidas": los botones de Instagram/YouTube/etc. son enlaces n
 
 ## 8. Pendiente en el código
 
-- [ ] **`Proyectos.html` y `Habilidades.html`**: hoy son páginas "EN PROCESO". Hay que construir las páginas reales. Cuando estén:
-  - cambiar `noindex, follow` por `index, follow` en su `<meta name="robots">`,
-  - agregarlas a `sitemap.xml`,
-  - actualizar su `<title>` y `meta description`.
-- [ ] **Botones `[ VER MÁS ]`** de cada proyecto: hoy todos llevan a `Proyectos.html`. Ponerles el enlace real del proyecto (o a su sección en la página de Proyectos).
+- [ ] **`Habilidades.html`**: sigue «EN PROCESO» y la navbar enlaza a la sección del index. Cuando la construyas: cambiar `noindex, follow` por `index, follow`, agregarla a `sitemap.xml` y actualizar su `<title>` y `meta description`.
+- [ ] **Imágenes reales de los 6 proyectos**: hoy son de ejemplo (48 archivos en `assets/img/projects/<nombre>/`, ver «Cambiar las imágenes de un proyecto»).
+- [ ] **Nombres de los participantes**: tarjetas «NOMBRE PENDIENTE» en ÉLIX (2), Booking (2) y Fortnite (1).
+- [ ] **Revisar los textos de las páginas de proyecto**: ÉLIX y Fortnite no tienen repositorio público, así que solo llevan lo que ya decía el index (hay que ampliarlos). Los de CuantoFalta?, Booking y Azafrán (gestor de clientes) se redactaron **a partir de los commits y el README de GitHub**: confirma que describen bien lo que hace cada app.
+- [ ] **Tarjeta de MeDebe en el index** dice solo «gestionar deudas», mientras que la página del proyecto también cuenta Control Académico y Perfiles. Decide si unificar.
 - [ ] **`WEB3FORMS_KEY`** en `js/index.js` (línea ~327): hoy está vacía = formulario en "modo desarrollo" (avisa que aún no envía). Ver paso 9.2.
 - [ ] **`CONFIG.analyticsToken`** en `js/script.js` (línea ~38): token de Cloudflare Web Analytics. Ver paso 9.3.
 - [ ] **Botón de descargar CV**: en `index.html` el botón tiene el atributo `hidden`. Quitarlo cuando subas el PDF (paso 9.5).
-- [ ] **Logo del proyecto Fortnite Creativo**: la imagen original no se pudo descargar (el servidor la bloqueaba, así que no la forcé). Puse temporalmente un icono blanco de la "F". Reemplázala por tu propia imagen en `assets/img/projects/fortnite-creativo.webp`.
+- [ ] **Logo del proyecto Fortnite Creativo**: la imagen original no se pudo descargar (el servidor la bloqueaba, así que no la forcé). Puse temporalmente un icono blanco de la "F". Reemplázala por tu propia imagen en `assets/img/projects/fortnite-creativo.webp` (también la usa la página de Fortnite).
 - [ ] **Etiqueta de CuantoFalta**: en el original decía "[ Control De Deudas ]" (parecía copia de MeDebe). La cambié a **"[ Horarios Del Colegio ]"**. Verifica que sea lo correcto y edítala en `index.html`.
 - [ ] Revisar el resto de textos del index (corregí faltas como "Bulvos" → "Bulbos", pero conviene que los leas con calma).
 - [ ] **Cabecera `Content-Security-Policy`** en `_headers`: no se agregó porque hay que listar cada dominio permitido (Google Fonts, Web3Forms, Cloudflare) y un error la rompe. Es una mejora de seguridad extra, opcional.
@@ -328,13 +352,15 @@ Después de publicar, pega `https://portfolio-5cu.pages.dev` en:
 ### 9.8 Privacidad
 
 - **Tu email `brunovalarolo@gmail.com` ahora es público** en la tarjeta de Redes (lo pediste así). Se ofusca contra bots básicos, pero un bot que ejecute JavaScript igual lo puede leer. Considera un alias o un correo dedicado al portfolio.
-- Todo el contenido de esta carpeta se publica, incluida `tools/` y este README. `robots.txt` le pide a los buscadores que ignoren `/tools/`, pero **no lo oculta**. Si prefieres que no se publique, avísame y lo movemos fuera o se excluye con la configuración de salida.
+- Todo el contenido de esta carpeta se publica, incluido este README. Si prefieres que no se publique, avísame y se excluye con la configuración de salida.
+- ⚠️ **Repositorio público `AzafranRioPrimero`**: contiene un archivo `CLIENTES.xlsx`. No lo abrí, pero por el nombre puede tener **datos reales de clientes** (DNI/CUIL, etc.). Revísalo y, si es así, bórralo del repositorio **y de su historial** (o hazlo privado). La web no muestra ningún dato de clientes ni enlaza a ese repositorio.
+- Las páginas de proyecto citan tu usuario público de GitHub (`@xBRUCAPOO`) y su enlace; no incluyen repos de terceros ni datos de clientes.
 - Revisa los derechos de las imágenes de terceros (logos, arte de **Absolute Solver**, iconos de Fortnite/Steam/etc.). Si el portfolio es público, lo ideal es usar material propio o con licencia.
 
 ### 9.9 Dominio propio (opcional)
 
 1. Compra un dominio y conéctalo en Cloudflare Pages → tu proyecto → **Custom domains**.
-2. **Busca y reemplaza** `portfolio-5cu.pages.dev` por tu dominio en: los 5 `.html` (canonical, `og:url`, `og:image`, JSON-LD), `robots.txt`, `sitemap.xml` y este README. (`site.webmanifest` no lleva dominio.)
+2. **Busca y reemplaza** `portfolio-5cu.pages.dev` por tu dominio en: todos los `.html` (11, incluidos los de `proyecto/`: canonical, `og:url`, `og:image`, JSON-LD), `robots.txt`, `sitemap.xml` y este README. (`site.webmanifest` no lleva dominio.)
 3. Vuelve a enviar el sitemap en Search Console.
 
 ### 9.10 Pruebas finales que solo tú puedes hacer
@@ -343,7 +369,9 @@ Después de publicar, pega `https://portfolio-5cu.pages.dev` en:
 - [ ] Probar con **otros navegadores** (Chrome, Firefox, Safari): el código se verificó con Edge.
 - [ ] Escribir una URL inexistente (`/cualquier-cosa`) en la web publicada y ver la 404.
 - [ ] Medir en <https://pagespeed.web.dev/> con la URL publicada (sección 5).
-- [ ] Activar el modo "reducir movimiento" del sistema y comprobar que se apaga el arranque y los efectos.
+- [ ] Con el modo "reducir movimiento" del sistema activado, comprobar que **los efectos siguen encendidos** (es lo que pediste) y que el botón FX los apaga solo en esa pestaña.
+- [ ] Abrir una página de proyecto en el celular: carrusel con el dedo (deslizar), ampliar una foto, barras de lenguajes.
+- [ ] Con red lenta (F12 → Network → Slow 3G), recargar el index y una página interna: la animación de inicio debe esperar a que cargue.
 
 ---
 

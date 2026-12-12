@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- SEO (título y descripción para Google). Ver explicación completa en index.html.
-       OJO: esta página la sirve Cloudflare en CUALQUIER ruta que no existe (ej. /a/b/c), por eso TODAS sus rutas empiezan con '/' (absolutas). Si usaras rutas relativas, el CSS no cargaría. -->
+       RUTAS: Cloudflare sirve esta página en CUALQUIER ruta que no existe (ej. /a/b/c), por eso sus
+       recursos se piden desde la raíz ("/css/...") y no con rutas relativas (que fallarían en /a/b/c).
+       PROBLEMA QUE ESO CREABA: si abres el archivo con doble clic (file://), "/" es el disco C: y la
+       página se veía SIN CSS. Solución: el <script> de más abajo usa "/" en un servidor y "./" cuando
+       se abre como archivo. Si agregas un recurso nuevo a esta página, usa la variable ROOT igual. -->
   <title>Error 404: página no encontrada | x BRUCAP.O.O.</title>
   <meta name="description" content="La página que buscas no existe o fue movida. Vuelve al inicio del portfolio de x BRUCAP.O.O.">
   <meta name="author" content="x BRUCAP.O.O.">
@@ -28,25 +32,29 @@
   <meta name="twitter:image" content="https://portfolio-5cu.pages.dev/assets/img/og-image.png">
   <meta name="twitter:image:alt" content="Logo x BRUCAP.O.O. en rojo y blanco sobre fondo negro con lluvia de código">
 
-  <!-- Iconos de la pestaña -->
-  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/assets/icons/favicon.ico" sizes="48x48">
-  <link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
-
   <!-- Fuentes (la lista de icon_names debe ser IDÉNTICA en todos los HTML; ver index.html) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;700&family=Share+Tech+Mono&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0&icon_names=alternate_email,auto_awesome,badge,chat,chat_bubble,close,download,keyboard_arrow_up,keyboard_double_arrow_down,manage_accounts,memory,menu,open_in_new,person,radio_button_checked,send,sentiment_excited,volume_off,volume_up&display=block">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0&icon_names=alternate_email,arrow_back,arrow_forward,auto_awesome,badge,chat,chat_bubble,chevron_left,chevron_right,close,download,keyboard_arrow_up,keyboard_double_arrow_down,manage_accounts,memory,menu,open_in_new,person,radio_button_checked,send,sentiment_excited,volume_off,volume_up,zoom_in&display=block">
 
-  <!-- Estilos: global + de esta página -->
-  <link rel="stylesheet" href="/css/styles.css">
-  <link rel="stylesheet" href="/css/404.css">
-
-  <!-- Scripts: global primero, después el de esta página -->
-  <script src="/js/script.js" defer></script>
-  <script src="/js/404.js" defer></script>
+  <!-- Iconos de la pestaña + estilos (global y de esta página).
+       Se escriben con document.write para poder elegir la raíz: "/" en un servidor, "./" como archivo. -->
+  <script>
+    var ROOT = location.protocol === 'file:' ? './' : '/';
+    document.write(
+      '<link rel="icon" href="' + ROOT + 'assets/icons/favicon.svg" type="image/svg+xml">' +
+      '<link rel="icon" href="' + ROOT + 'assets/icons/favicon.ico" sizes="48x48">' +
+      '<link rel="apple-touch-icon" href="' + ROOT + 'assets/icons/apple-touch-icon.png">' +
+      '<link rel="manifest" href="' + ROOT + 'site.webmanifest">' +
+      '<link rel="stylesheet" href="' + ROOT + 'css/styles.css">' +
+      '<link rel="stylesheet" href="' + ROOT + 'css/404.css">'
+    );
+  </script>
+  <noscript>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/404.css">
+  </noscript>
 </head>
 <body>
 
@@ -122,9 +130,15 @@
     </ul>
     <p class="footer-bottom">
       <span class="material-symbols-outlined footer-icon" aria-hidden="true">memory</span>
-      SYSTEM_ONLINE — V 1.2.0
+      SYSTEM_ONLINE — V 1.3.0
     </p>
   </footer>
+
+  <!-- Scripts: global primero, después el de esta página. Van al final del <body> y se escriben con
+       document.write por la misma razón de la raíz (ROOT, definida arriba). -->
+  <script>
+    document.write('<script src="' + ROOT + 'js/script.js"><\/script><script src="' + ROOT + 'js/404.js"><\/script>');
+  </script>
 
 </body>
 </html>

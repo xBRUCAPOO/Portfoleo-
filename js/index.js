@@ -3,7 +3,7 @@
    Requiere js/script.js cargado antes (usa el objeto global XB).
 
    ÍNDICE
-    1. Pantalla de arranque
+    1. Pantalla de arranque (0,5 s; se alarga si la página tarda en cargar)
     2. Hero: roles que se escriben, rotador de código, glitch de P.O.O.
     3. Habilidades: barras y porcentajes animados
     4. Proyectos: giro al tocar y filtro por tecnología
@@ -20,12 +20,15 @@ const { $, $$ } = XB;
 
 /* =====================================================================
    1. PANTALLA DE ARRANQUE
-   QUÉ ES:        ~1 segundo de terminal "arrancando" al entrar por primera vez.
-   CÓMO FUNCIONA: Escribe BOOT_LINES con typeLines() y después la desvanece (CSS en
-                  index.css §2). Se muestra UNA vez por sesión (sessionStorage).
-                  No se muestra si los efectos están reducidos. Se puede saltar con
-                  clic o cualquier tecla.
-   CÓMO MODIFICAR: textos → BOOT_LINES; velocidad → los números de typeLines().
+   QUÉ ES:        0,5 segundos de terminal "arrancando" al entrar por primera vez.
+   CÓMO FUNCIONA: - Escribe BOOT_LINES con typeLines() en BOOT_TYPE_MS (350 ms) y después se
+                    desvanece en 150 ms (CSS --dur-boot-out, index.css §2): 0,5 s en total.
+                  - NO se va hasta que la página terminó de cargar (XB.ready, ver script.js):
+                    si la conexión es lenta, la pantalla se ALARGA y muestra
+                    "Esperando recursos" hasta que todo esté listo (máx. 10 s).
+                  - Se muestra UNA vez por sesión (sessionStorage) y no si FX está apagado.
+                  - Se puede saltar con clic o cualquier tecla.
+   CÓMO MODIFICAR: textos → BOOT_LINES; duración → BOOT_TYPE_MS y --dur-boot-out.
                   Para quitarla del todo: borra el <div id="boot-screen"> de index.html.
    ===================================================================== */
 const BOOT_LINES = [
@@ -35,6 +38,8 @@ const BOOT_LINES = [
   '> Conectando ............... [OK]',
   ['> ACCESO CONCEDIDO', 'ok'],
 ];
+const BOOT_TYPE_MS = 350;      // tiempo que tarda en escribirse todo el texto
+const BOOT_FADE_MS = 150;      // debe coincidir con --dur-boot-out de styles.css
 
 /* Devuelve una Promise que se cumple cuando la intro empieza a irse (o enseguida si no hay intro).
    También avisa con el evento 'intro:done' a js/script.js, que así arranca las animaciones de entrada. */
@@ -56,15 +61,20 @@ function initBoot() {
       if (left) return;
       left = true;
       screen.classList.add('is-leaving');
-      setTimeout(() => screen.remove(), 500);
+      setTimeout(() => screen.remove(), BOOT_FADE_MS + 50);
       announceDone();
       resolve();
     };
     screen.addEventListener('click', leave);
     document.addEventListener('keydown', leave, { once: true });
 
-    XB.typeLines($('#boot-log'), BOOT_LINES, { charDelay: 6, lineDelay: 90 })
-      .then(() => setTimeout(leave, 250));
+    const log = $('#boot-log');
+    XB.typeLines(log, BOOT_LINES, { duration: BOOT_TYPE_MS }).then(() => {
+      /* ¿Ya cargó todo? Entonces se va enseguida. Si no, avisa que está esperando y se va
+         apenas termine de cargar. */
+      if (!XB.isReady) log.insertBefore(document.createTextNode('> Esperando recursos ......\n'), log.lastChild);
+      return XB.ready;
+    }).then(leave);
   });
 }
 

@@ -10,7 +10,7 @@
      con los demás queda en el objeto global  XB  (ver el final del archivo).
 
    ÍNDICE
-    0. Configuración y utilidades
+    0. Configuración y utilidades (incluye XB.ready y la barra de carga)
     1. Preferencias: efectos (FX) y sonidos (SFX)
     2. Sonidos
     3. Fondo: lluvia de código y partículas
@@ -69,23 +69,56 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 
+/* — Página lista —
+   XB.ready es una Promise que se cumple cuando la página TERMINÓ de cargar de verdad:
+   el evento "load" (HTML, CSS, scripts e imágenes) + las tipografías (Orbitron, Rajdhani,
+   Share Tech Mono y los iconos). Las animaciones de inicio esperan a esta Promise: si la
+   conexión es lenta, se alargan hasta que todo esté cargado en vez de mostrarse a medias.
+   Seguro: si algo nunca terminara, se da por lista a los READY_TIMEOUT_MS (10 s). */
+const READY_TIMEOUT_MS = 10_000;
+const ready = new Promise((resolve) => {
+  const fontsReady = () => (document.fonts ? document.fonts.ready : Promise.resolve()).then(resolve, resolve);
+  if (document.readyState === 'complete') fontsReady();
+  else window.addEventListener('load', fontsReady, { once: true });
+  setTimeout(resolve, READY_TIMEOUT_MS);
+});
+let isReady = false;
+ready.then(() => { isReady = true; });
+
+/* Barra de carga: línea roja que barre el borde superior mientras la página no está lista
+   (estilos en styles.css §13). En index la tapa la pantalla de arranque; en el resto de
+   páginas es lo único que indica que sigue cargando. */
+function initLoadBar() {
+  if (document.readyState === 'complete') return;
+  const bar = document.createElement('div');
+  bar.className = 'load-bar';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.append(bar);
+  ready.then(() => { bar.classList.add('is-done'); setTimeout(() => bar.remove(), 400); });
+}
+
+
 /* =====================================================================
    1. PREFERENCIAS: EFECTOS (FX) Y SONIDOS (SFX)
-   QUÉ ES:        Dos interruptores recordados entre visitas.
+   QUÉ ES:        Dos interruptores.
    CÓMO FUNCIONA: - fxOn  → si es false, <html> recibe .reduce-effects (ver styles.css §17).
                   - sfxOn → si es false, playSound() no suena.
-                  Si la persona nunca eligió, FX se decide según si su sistema pide
-                  "reducir movimiento" (accesibilidad).
+                  FX viene SIEMPRE ENCENDIDO en cada visita, aunque el sistema pida
+                  "reducir movimiento" (decisión del dueño de la web). Si la persona lo
+                  apaga con el botón, vale solo mientras dure esa pestaña (sessionStorage):
+                  al volver otro día, vuelve a estar encendido.
+                  SFX sí se recuerda entre visitas.
+   CÓMO MODIFICAR: para que FX también se recuerde, cambia sessionStore por store en las
+                  dos líneas que usan 'xb-fx' (y en el <script> del <head> de index.html).
    ===================================================================== */
-const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let fxOn  = store.get('xb-fx')  ? store.get('xb-fx')  === 'on' : !prefersReducedMotion;
+let fxOn  = sessionStore.get('xb-fx') !== 'off';
 let sfxOn = store.get('xb-sfx') !== 'off';
 
 function applyFx() {
   document.documentElement.classList.toggle('reduce-effects', !fxOn);
   rain.refresh();
 }
-function setFx(on)  { fxOn = on;  store.set('xb-fx',  on ? 'on' : 'off'); applyFx(); }
+function setFx(on)  { fxOn = on;  sessionStore.set('xb-fx', on ? 'on' : 'off'); applyFx(); }
 function setSfx(on) { sfxOn = on; store.set('xb-sfx', on ? 'on' : 'off'); }
 
 
@@ -97,7 +130,7 @@ function setSfx(on) { sfxOn = on; store.set('xb-sfx', on ? 'on' : 'off'); }
                   - Clic: suena al pulsar botones de acción.
                   - Los navegadores bloquean el audio hasta que la persona interactúa
                     una vez con la página; antes de eso play() falla en silencio.
-   CÓMO MODIFICAR: - Cambiar un sonido: reemplaza el .wav (o edita tools/generate_sounds.py).
+   CÓMO MODIFICAR: - Cambiar un sonido: reemplaza el .wav por el tuyo con el mismo nombre.
                   - Qué elementos suenan: HOVER_SELECTOR / CLICK_SELECTOR.
                   - Volumen: segundo parámetro de playSound (0 a 1).
    ===================================================================== */
@@ -157,7 +190,7 @@ function initSounds() {
                     si la pestaña está oculta o si los efectos están apagados (ahorra batería).
                   - Partículas: puntos rojos que flotan (su animación está en styles.css).
    CÓMO MODIFICAR: tokens del código → CODE_TOKENS; cantidad/velocidad → CONFIG arriba;
-                  colores → buscar '#e60012' en drawRain().
+                  colores → buscar '#e60000' en drawRain().
    ===================================================================== */
 const CODE_TOKENS = [
   'const', 'let', 'var', 'function', 'return', 'async', 'await',
@@ -196,7 +229,7 @@ const rain = (() => {
     ctx.font = `${fontSize}px "Share Tech Mono"`;
     drops.forEach((y, i) => {
       const token = CODE_TOKENS[Math.floor(Math.random() * CODE_TOKENS.length)];
-      ctx.fillStyle = Math.random() > 0.97 ? '#ffffff' : '#e60012';
+      ctx.fillStyle = Math.random() > 0.97 ? '#ffffff' : '#e60000';
       ctx.fillText(token, i * columnWidth, y * fontSize);
       if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
       drops[i]++;
@@ -247,7 +280,7 @@ function initParticles() {
       height: `${size}px`,
       left: `${Math.random() * 100}vw`,
       top: `${Math.random() * 100}vh`,
-      background: `rgba(230, 0, 18, ${Math.random() * 0.4 + 0.1})`,
+      background: `rgba(230, 0, 0, ${Math.random() * 0.4 + 0.1})`,
       animationDuration: `${6 + Math.random() * 10}s`,
       animationDelay: `-${Math.random() * 10}s`,
     });
@@ -332,7 +365,7 @@ function initNavbar() {
    CÓMO FUNCIONA: - IntersectionObserver detecta cuando el elemento entra en pantalla.
                   - Agrega .mw2-active (CSS hace la animación, ver styles.css §7).
                   - Los elementos que entran juntos (ej. una fila de tarjetas) reciben
-                    un retraso escalonado de 70 ms cada uno, salvo que tengan mw2-delay-N.
+                    un retraso escalonado de 40 ms cada uno, salvo que tengan mw2-delay-N.
                   - Avisa con el evento 'reveal' (lo usan las barras de habilidades).
                   - decipherText(): cada letra pasa por símbolos al azar y se fija en
                     su valor final. El texto real queda en un <span class="sr-only">
@@ -344,7 +377,7 @@ const SCRAMBLE_CHARS = '!<>-_\\/[]{}—=+*^?#@|01%$&~';
 const CHAR_DELAY  = 38;
 const SCRAMBLE_MS = 380;
 const TICK_MS     = 45;     // cada cuánto cambia el símbolo mientras "tiembla"
-const STAGGER_MS  = 70;
+const STAGGER_MS  = 40;     // escalonado entre tarjetas que entran juntas (la entrada dura 0,5 s)
 
 function decipherText(el) {
   const text = el.textContent.trim();
@@ -397,7 +430,7 @@ function initReveal() {
     entries.filter((entry) => entry.isIntersecting).forEach((entry, i) => {
       const el = entry.target;
       const hasManualDelay = /\bmw2-delay-\d\b/.test(el.className);
-      if (!hasManualDelay) el.style.setProperty('--reveal-delay', `${Math.min(i, 8) * STAGGER_MS}ms`);
+      if (!hasManualDelay) el.style.setProperty('--reveal-delay', `${Math.min(i, 6) * STAGGER_MS}ms`);
 
       el.classList.add('mw2-active');
       const delayMs = parseFloat(getComputedStyle(el).animationDelay) * 1000 || 0;
@@ -410,15 +443,18 @@ function initReveal() {
 
   const observeAll = () => $$('.mw2-reveal').forEach((el) => observer.observe(el));
 
-  /* Si la página tiene pantalla de arranque (#boot-screen, solo index), las animaciones
-     esperan a que termine para que se vean. js/index.js avisa con el evento 'intro:done'.
-     El setTimeout es un seguro por si el aviso nunca llegara. */
+  /* CUÁNDO EMPIEZAN LAS ANIMACIONES DE ENTRADA:
+     - Index con pantalla de arranque (#boot-screen): cuando esta se va. js/index.js avisa
+       con el evento 'intro:done' (y ya espera a que la página esté cargada).
+       El setTimeout es un seguro por si el aviso nunca llegara.
+     - Cualquier otra página: cuando la página terminó de cargar (XB.ready). Si la conexión
+       es lenta, los elementos esperan (la barra de carga roja indica que sigue cargando). */
   const hasIntro = $('#boot-screen') && !document.documentElement.classList.contains('no-boot');
   if (hasIntro) {
     document.addEventListener('intro:done', observeAll, { once: true });
-    setTimeout(observeAll, 5000);
+    setTimeout(observeAll, READY_TIMEOUT_MS + 2000);
   } else {
-    observeAll();
+    ready.then(observeAll);
   }
 }
 
@@ -509,10 +545,12 @@ function initFloatingControls() {
    CÓMO USARLA:   typeLines(elemento, [ 'línea 1', ['línea 2', 'ok'], ... ], opciones)
                   - Una línea puede ser texto, o [texto, clase] (clase 'ok' = verde, 'err' = rojo).
                   - opciones: { charDelay: ms por letra (18), lineDelay: ms entre líneas (280) }
+                    o bien { duration: ms }: escribe TODO el texto en exactamente esos ms,
+                    sin importar cuánto texto haya (lo usa la pantalla de arranque: 350 ms).
                   - Devuelve una Promise que se cumple al terminar.
    CÓMO MODIFICAR: velocidad → opciones; colores → .terminal-log en styles.css.
    ===================================================================== */
-function typeLines(container, lines, { charDelay = 18, lineDelay = 280 } = {}) {
+function typeLines(container, lines, { charDelay = 18, lineDelay = 280, duration = 0 } = {}) {
   return new Promise((resolve) => {
     container.textContent = '';
     const cursor = document.createElement('span');
@@ -522,6 +560,30 @@ function typeLines(container, lines, { charDelay = 18, lineDelay = 280 } = {}) {
     container.append(cursor);
 
     const entries = lines.map((line) => (Array.isArray(line) ? line : [line, '']));
+
+    /* Modo por duración: todas las líneas existen desde el inicio y las letras aparecen
+       según el tiempo transcurrido (no depende de setTimeout, que el navegador frena). */
+    if (duration > 0 && fxOn) {
+      const spans = entries.map(([, className]) => {
+        const span = document.createElement('span');
+        span.className = className;
+        cursor.before(span, document.createTextNode('\n'));
+        return span;
+      });
+      const total = entries.reduce((sum, [text]) => sum + text.length, 0);
+      const start = performance.now();
+      (function frame(now) {
+        const shown = Math.min(total, Math.floor(((now - start) / duration) * total));
+        let left = shown;
+        entries.forEach(([text], i) => {
+          spans[i].textContent = text.slice(0, Math.max(0, Math.min(text.length, left)));
+          left -= text.length;
+        });
+        if (shown < total) requestAnimationFrame(frame); else resolve();
+      })(start);
+      return;
+    }
+
     let lineIndex = 0;
     let charIndex = 0;
     let span = null;
@@ -577,14 +639,15 @@ function initDetails() {
    Cada módulo se inicia por separado: si uno falla, el resto sigue funcionando.
    XB es lo que este archivo "presta" a js/<pagina>.js.
    ===================================================================== */
-[applyFx, rain.init, initParticles, initNavbar, initReveal, initSpotlight, initFloatingControls, initSounds, initDetails]
+[applyFx, rain.init, initParticles, initLoadBar, initNavbar, initReveal, initSpotlight, initFloatingControls, initSounds, initDetails]
   .forEach((init) => {
     try { init(); } catch (error) { console.error(`[script.js] falló ${init.name || 'un módulo'}:`, error); }
   });
 
 window.XB = {
   $, $$, store, sessionStore,
-  playSound, typeLines, decipherText,
+  playSound, typeLines, decipherText, ready,
   get fxOn() { return fxOn; },
+  get isReady() { return isReady; },
 };
 })();

@@ -3,8 +3,9 @@
   sitemap.xml — lista de páginas que quieres que Google indexe.
   COMO MODIFICAR: agrega un <url> por cada página nueva; actualiza <lastmod> (AAAA-MM-DD) cuando cambie.
   Las URLs van SIN ".html" porque Cloudflare Pages las sirve así (/Redes en vez de /Redes.html).
-  Proyectos y Habilidades NO están a propósito: están EN PROCESO. Agrégalas cuando tengan contenido
+  Habilidades NO está a propósito: está EN PROCESO. Agrégala cuando tenga contenido
   (y cambia su <meta name="robots"> de "noindex" a "index, follow").
+  Proyectos y cada página de proyecto (carpeta proyecto/) ya están. Si agregas un proyecto, agrégalo aquí.
   Si cambias de dominio, reemplaza portfolio-5cu.pages.dev (ver README).
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -17,5 +18,40 @@
     <loc>https://portfolio-5cu.pages.dev/Redes</loc>
     <lastmod>2026-12-11</lastmod>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-5cu.pages.dev/Proyectos</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-5cu.pages.dev/proyecto/elix</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-5cu.pages.dev/proyecto/medebe</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-5cu.pages.dev/proyecto/azafran</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-5cu.pages.dev/proyecto/cuantofalta</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-5cu.pages.dev/proyecto/booking</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://portfolio-5cu.pages.dev/proyecto/fortnite</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.7</priority>
   </url>
 </urlset>

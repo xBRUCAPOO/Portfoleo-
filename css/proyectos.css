@@ -1,12 +1,88 @@
 /* =====================================================================
-   css/proyectos.css — SOLO para Proyectos.html (página EN PROCESO)
-   El diseño de la pantalla de estado está en styles.css (.status-page).
-   Aquí solo va lo propio de esta página.
+   css/proyectos.css — SOLO para Proyectos.html (la lista con TODOS los proyectos)
+   Cada proyecto tiene además su propia página (carpeta proyecto/) con css/proyecto.css.
+   Lo global (navbar, botones, tarjetas .tile, etiquetas .tech-tag, footer...) está en styles.css.
 
-   CÓMO MODIFICAR:
-   - Palabra gigante de fondo: cambia el texto de --watermark.
-   - Cuando la página tenga contenido real, agrega sus estilos aquí abajo.
+   QUÉ ES:        Una cuadrícula de tarjetas; cada una lleva a la página de su proyecto.
+   CÓMO FUNCIONA: - La tarjeta es un enlace <a class="tile proj-card theme-pN"> (N = número del
+                    proyecto: así toma su color).
+                  - Arriba muestra la portada del proyecto (banner.webp) que se desvanece
+                    hacia la tarjeta; debajo, el logo, el nombre, una frase y sus tecnologías.
+   CÓMO AGREGAR UNA:  copia una tarjeta de Proyectos.html, cambia el enlace, el tema (theme-pN),
+                  las imágenes y los textos.
    ===================================================================== */
-:root {
-  --watermark: "PROYECTOS";
+
+.projects-intro {
+  max-width: 680px;
+  margin: -1.2rem auto 3rem;
+  font-size: 1.12rem;
+  line-height: 1.7;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+  list-style: none;
+}
+
+.proj-card {
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  text-align: left;
+  border-top: 2px solid var(--proj-color);
+}
+@media (hover: hover) {
+  .proj-card:hover { border-color: var(--proj-color); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 30px var(--proj-glow); }
+}
+
+.proj-card-media { position: relative; aspect-ratio: 16 / 7; overflow: hidden; }
+.proj-card-media img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
+  transition: transform 0.7s var(--ease-out);
+}
+@media (hover: hover) { .proj-card:hover .proj-card-media img { transform: scale(1.05); } }
+
+.proj-card-body { display: flex; flex: 1; flex-direction: column; gap: 0.9rem; padding: 0 1.4rem 1.5rem; }
+.proj-card-id { display: flex; align-items: center; gap: 1rem; margin-top: -1.6rem; position: relative; z-index: 1; }
+.proj-card-logo {
+  flex-shrink: 0;
+  width: 64px; height: 64px;
+  padding: 0.5rem;
+  object-fit: contain;
+  background: var(--black-1);
+  border: 1px solid var(--proj-color);
+  box-shadow: 0 0 18px var(--proj-glow);
+}
+.proj-card-name { font-family: var(--font-hud); font-size: 1rem; line-height: 1.25; letter-spacing: 0.12em; color: var(--white); overflow-wrap: anywhere; }
+.proj-card-tag { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; color: var(--text-muted); }
+.proj-card-desc { font-size: 1rem; line-height: 1.55; color: var(--text-muted); }
+.proj-card .project-techs { justify-content: flex-start; }
+.proj-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.4rem;
+  font-family: var(--font-hud);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: var(--white);
+}
+.proj-card-cta .material-symbols-outlined { font-size: 1.1rem; color: var(--proj-bright); transition: transform var(--dur) var(--ease-out); }
+@media (hover: hover) { .proj-card:hover .proj-card-cta .material-symbols-outlined { transform: translateX(5px); } }
+
+@media (max-width: 768px) {
+  .proj-grid { grid-template-columns: 1fr; }
+  .projects-intro { margin-top: -1.8rem; }
+}
+@media (min-width: 1440px) {
+  .proj-grid { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 2.5rem; }
 }
