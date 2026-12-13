@@ -25,6 +25,8 @@ const scrollBehavior = () => (XB.fxOn ? 'smooth' : 'auto');
                     ver css/proyecto.css §3). Este código solo lo conecta con las flechas,
                     el contador "1 / 4" y las miniaturas.
                   - El índice actual se calcula con la posición del scroll.
+   VIDEOS:        Una diapositiva puede ser un <video controls> en vez de una foto (se pausa
+                  al cambiar de diapositiva). No se amplía con el visor.
    CÓMO MODIFICAR: para quitar una captura, borra su <li> y su miniatura en el HTML.
    ===================================================================== */
 function initCarousel(root) {
@@ -49,6 +51,8 @@ function initCarousel(root) {
     index = i;
     if (count) count.textContent = `${i + 1} / ${slides.length}`;
     thumbs.forEach((thumb, n) => thumb.setAttribute('aria-current', String(n === i)));
+    /* si te vas de una diapositiva con video, el video se pausa */
+    slides.forEach((slide, n) => { if (n !== i) $$('video', slide).forEach((video) => video.pause()); });
     /* centra la miniatura activa dentro de su fila (sin mover toda la página) */
     const thumb = thumbs[i];
     const box = thumb?.closest('.carousel-thumbs');

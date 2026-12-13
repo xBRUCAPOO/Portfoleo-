@@ -118,6 +118,24 @@ Hoy las 72 imágenes de `assets/img/projects/<nombre>/` (8 por proyecto) son **d
 
 Exporta en WebP calidad ~80 para que pese poco. Para agregar más fotos al carrusel, copia un `<li class="carousel-slide">` y su miniatura (un `<li>` dentro de `<ul class="carousel-thumbs">`); el contador y las flechas se ajustan solos. Tras cambiar una imagen, recarga con `Ctrl + F5` (los assets se guardan 7 días en caché, ver `_headers`).
 
+### Videos
+Además de fotos, el carrusel y los bloques aceptan **videos** (usa MP4 con H.264, idealmente < 10 MB; guárdalos en `assets/img/projects/<nombre>/`). No hace falta tocar CSS ni JS.
+
+**En el carrusel**: copia un `<li class="carousel-slide">` y cambia la foto por un video. Su miniatura lleva el triángulo ▶ encima. Se pausa solo al pasar a otra diapositiva y no se amplía con el visor (ya tiene pantalla completa en sus controles).
+```html
+<li class="carousel-slide" aria-roledescription="diapositiva" aria-label="5 de 5">
+  <video src="../assets/img/projects/<nombre>/demo.mp4" poster="../assets/img/projects/<nombre>/demo.webp"
+         controls preload="metadata" playsinline></video>
+</li>
+<!-- y en <ul class="carousel-thumbs">: -->
+<li><button type="button" aria-label="Ir al video"><img src="../assets/img/projects/<nombre>/demo.webp" alt="" width="1280" height="720" loading="lazy"><span class="thumb-play material-symbols-outlined" aria-hidden="true">play_arrow</span></button></li>
+```
+`poster` es la imagen que se ve antes de darle play (si no pones una, se usa el primer fotograma). Acuérdate de actualizar el «de N» y el contador `1 / N`.
+
+**En un bloque de título + foto + texto**: dentro de `<figure class="proj-block-media">` reemplaza el `<button class="zoom">…</button>` por `<video src="…" controls preload="metadata" playsinline></video>`.
+
+Para un video que se repita sin sonido (como un GIF) usa `autoplay muted loop playsinline` en lugar de `controls`.
+
 ### Barras de lenguajes y participantes
 - Cada lenguaje aparece dos veces con los mismos valores: como tramo de la barra apilada de arriba (`<span class="lang-seg" style="--pct:57.96; --c:#f1e05a">`) y como fila (`<li class="lang-row">`, con su `--pct`, `--c` y el texto del porcentaje). `--pct` es el porcentaje (0–100) y `--c` el color. Los comentarios del HTML explican el paso a paso. Los datos de MeDebe, Azafrán, CuantoFalta? y Booking son **una foto del 11/12/2026** y los de Nuestro Muro, Ajedrez Offline y Reating **del 12/12/2026**, tomadas de GitHub (bytes por lenguaje): si el repo cambia mucho, actualízalos a mano. La fecha de cada página se cambia en el texto «Datos al …» de su sección de lenguajes.
 - ÉLIX y Fortnite no tienen repositorio público, así que muestran «Tecnologías» (chips) en vez de barras.

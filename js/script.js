@@ -385,8 +385,12 @@ const TICK_MS     = 45;     // cada cuánto cambia el símbolo mientras "tiembla
 const STAGGER_MS  = 40;     // escalonado entre tarjetas que entran juntas (la entrada dura 0,5 s)
 
 function decipherText(el) {
+  /* Seguro anti-duplicado: si el texto ya se descifró (o está en proceso), no se vuelve a tocar.
+     Si no, el 2.º intento leería el texto oculto + el visible y lo mostraría dos veces. */
+  if (el.dataset.deciphered) return;
   const text = el.textContent.trim();
   if (!text || !fxOn) return;
+  el.dataset.deciphered = '1';
 
   const srText = document.createElement('span');
   srText.className = 'sr-only';
@@ -446,7 +450,8 @@ function initReveal() {
     });
   }, { threshold: 0.12 });
 
-  const observeAll = () => $$('.mw2-reveal').forEach((el) => observer.observe(el));
+  /* Puede llamarse dos veces (aviso de la intro + temporizador de seguridad): los que ya entraron se saltan */
+  const observeAll = () => $$('.mw2-reveal:not(.mw2-active)').forEach((el) => observer.observe(el));
 
   /* CUÁNDO EMPIEZAN LAS ANIMACIONES DE ENTRADA:
      - Index con pantalla de arranque (#boot-screen): cuando esta se va. js/index.js avisa

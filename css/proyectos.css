@@ -40,7 +40,8 @@
 }
 
 .proj-card-media { position: relative; aspect-ratio: 16 / 7; overflow: hidden; }
-.proj-card-media img {
+.proj-card-media img,
+.proj-card-media video {
   display: block;
   width: 100%; height: 100%;
   object-fit: cover;
@@ -48,7 +49,7 @@
   mask-image: linear-gradient(to bottom, #000 35%, transparent 100%);
   transition: transform 0.7s var(--ease-out);
 }
-@media (hover: hover) { .proj-card:hover .proj-card-media img { transform: scale(1.05); } }
+@media (hover: hover) { .proj-card:hover .proj-card-media img, .proj-card:hover .proj-card-media video { transform: scale(1.05); } }
 
 .proj-card-body { display: flex; flex: 1; flex-direction: column; gap: 0.9rem; padding: 0 1.4rem 1.5rem; }
 .proj-card-id { display: flex; align-items: center; gap: 1rem; margin-top: -1.6rem; position: relative; z-index: 1; }
