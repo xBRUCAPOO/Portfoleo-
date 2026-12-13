@@ -649,7 +649,19 @@ function initDetails() {
    Cada módulo se inicia por separado: si uno falla, el resto sigue funcionando.
    XB es lo que este archivo "presta" a js/<pagina>.js.
    ===================================================================== */
-[applyFx, rain.init, initParticles, initLoadBar, initNavbar, initReveal, initSpotlight, initFloatingControls, initSounds, initDetails]
+/* Videos de fondo: si el navegador no respeta "autoplay" se quedan en la imagen de respaldo
+   (poster). Se pide play() a mano y, si lo rechaza, se reintenta al primer clic o tecla. */
+function initAutoplayVideos() {
+  const videos = $$('video[autoplay]');
+  const play = () => videos.forEach((video) => {
+    video.muted = true;
+    if (video.paused) video.play().catch((error) => console.warn('[script.js] video sin reproducir:', error.name, error.message));
+  });
+  play();
+  ['pointerdown', 'keydown'].forEach((type) => document.addEventListener(type, play, { once: true }));
+}
+
+[applyFx, rain.init, initParticles, initLoadBar, initNavbar, initReveal, initSpotlight, initFloatingControls, initSounds, initDetails, initAutoplayVideos]
   .forEach((init) => {
     try { init(); } catch (error) { console.error(`[script.js] falló ${init.name || 'un módulo'}:`, error); }
   });
