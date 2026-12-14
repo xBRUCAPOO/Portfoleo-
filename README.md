@@ -25,8 +25,8 @@ Portfolio personal con estética HUD futurista (rojo y negro). Es una página **
 ```
 Portfoleo-/
 ├── index.html            Página principal (inicio, habilidades, proyectos, sobre mí, contacto)
-├── Proyectos.html        Listado de los 9 proyectos (cada tarjeta lleva a su página)
-├── proyecto/             UNA página por proyecto (elix, medebe, azafran, cuantofalta, booking, fortnite, nuestromuro, ajedrez, reating)
+├── Proyectos.html        Listado de los 10 proyectos (cada tarjeta lleva a su página)
+├── proyecto/             UNA página por proyecto (elix, elix-beta, medebe, azafran, cuantofalta, booking, fortnite, nuestromuro, ajedrez, reating)
 ├── Redes.html            Mis redes
 ├── Habilidades.html      "EN PROCESO" (página real pendiente; la navbar enlaza a la sección del index)
 ├── 404.html              Página de error (Cloudflare la sirve sola para cualquier URL inexistente)
@@ -139,11 +139,11 @@ Para un video que se repita sin sonido (como un GIF) usa `autoplay muted loop pl
 Los controles que se ven no son los del navegador: `js/proyecto.js` (§5) pone unos propios con el color y el nombre del proyecto (estilos en `css/proyecto.css` §12). Si un video con `controls` no tiene sonido, agrégale `data-sin-audio` para quitar el botón de silenciar.
 
 ### Mapas de Fortnite
-Cada mapa tiene su tarjeta en `proyecto/fortnite.html` y su propia página `proyecto/mapa-<nombre>.html`, que se abre con el botón **VER** (`data-pagina` de la tarjeta). El nombre, el modo y el código de isla se cambian en los dos sitios. Mientras son mapas de prueba llevan `noindex` y no están en `sitemap.xml`.
+Cada mapa tiene su tarjeta en `proyecto/fortnite.html` y su propia página `proyecto/mapa-<nombre>.html`, que se abre con el botón **VER** (`data-pagina` de la tarjeta). El nombre y el modo se cambian en los dos sitios. La grilla se divide sola en páginas laterales (2 filas por página). En cada página de mapa, las horas de «Tiempo invertido» y los participantes son de ejemplo.
 
 ### Barras de lenguajes y participantes
 - Cada lenguaje aparece dos veces con los mismos valores: como tramo de la barra apilada de arriba (`<span class="lang-seg" style="--pct:57.96; --c:#f1e05a">`) y como fila (`<li class="lang-row">`, con su `--pct`, `--c` y el texto del porcentaje). `--pct` es el porcentaje (0–100) y `--c` el color. Los comentarios del HTML explican el paso a paso. Los datos de MeDebe, Azafrán, CuantoFalta? y Booking son **una foto del 11/12/2026** y los de Nuestro Muro, Ajedrez Offline y Reating **del 12/12/2026**, tomadas de GitHub (bytes por lenguaje): si el repo cambia mucho, actualízalos a mano. La fecha de cada página se cambia en el texto «Datos al …» de su sección de lenguajes.
-- ÉLIX y Fortnite no tienen repositorio público, así que muestran «Tecnologías» (chips) en vez de barras.
+- ÉLIX, ÉLIX - BETA y Fortnite no tienen repositorio público, así que muestran «Tecnologías» (chips) en vez de barras.
 - Las tarjetas con borde punteado «NOMBRE PENDIENTE» son para tus amigos: copia la tarjeta de «Bruca» y cambia nombre, usuario, rol y enlace.
 
 ### Agregar una red social
@@ -297,7 +297,7 @@ Otras acciones "protegidas": los botones de Instagram/YouTube/etc. son enlaces n
 - [ ] **`Habilidades.html`**: sigue «EN PROCESO» y la navbar enlaza a la sección del index. Cuando la construyas: cambiar `noindex, follow` por `index, follow`, agregarla a `sitemap.xml` y actualizar su `<title>` y `meta description`.
 - [ ] **Imágenes reales de los 9 proyectos**: hoy son de ejemplo (72 archivos en `assets/img/projects/<nombre>/`, ver «Cambiar las imágenes de un proyecto»).
 - [ ] **Logos de Nuestro Muro, Ajedrez Offline y Reating**: son monogramas de ejemplo (NM, AO, RT) en `assets/img/projects/nuestromuro.webp`, `ajedrez.webp` y `reating.webp`. Reemplázalos con el mismo nombre (unos 260×260 px).
-- [ ] **Nombres de los participantes**: tarjetas «NOMBRE PENDIENTE» en ÉLIX (2), Booking (2) y Fortnite (1).
+- [ ] **Nombres de los participantes**: tarjetas «NOMBRE PENDIENTE» en ÉLIX (2), ÉLIX - BETA (2), Booking (2) y Fortnite (1).
 - [ ] **Revisar los textos de las páginas de proyecto**: ÉLIX y Fortnite no tienen repositorio público, así que solo llevan lo que ya decía el index (hay que ampliarlos). Los de CuantoFalta?, Booking y Azafrán (gestor de clientes) se redactaron **a partir de los commits y el README de GitHub**, y los de Nuestro Muro, Ajedrez Offline y Reating **a partir de su código público** (lo que cuento está comprobado en el código, pero no sé el contexto: por ejemplo, si Ajedrez Offline fue un trabajo de clase o tuvo más participantes, o para qué usas Nuestro Muro). Confirma que describen bien lo que hace cada app y completa lo que falte.
 - [ ] **Repos públicos que decidiste NO añadir** (para no volver a preguntar): un fork de un proyecto ajeno, los repos con regalos o cartas personales para otras personas, unos mods de Minecraft de terceros, ejercicios de clase y varias pruebas casi vacías. Los nombres no se listan aquí porque este README es público; si hace falta la lista, se vuelve a sacar de tu perfil de GitHub.
 - [ ] **Tarjeta de MeDebe en el index** dice solo «gestionar deudas», mientras que la página del proyecto también cuenta Control Académico y Perfiles. Decide si unificar.

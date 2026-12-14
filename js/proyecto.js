@@ -8,8 +8,7 @@
     3. Selector de mapas
     4. Barras de lenguajes
     5. Reproductores de video
-    6. Copiar código
-    7. Arranque
+    6. Arranque
    ===================================================================== */
 'use strict';
 /* Todo el archivo va dentro de una función que se ejecuta sola, para que sus variables
@@ -173,6 +172,8 @@ function initLightbox() {
                   - Aquí se copian sus datos a la barra, se filtra por data-modo y el botón VER
                     apunta a la página del mapa (data-pagina). Sin JavaScript las pestañas se
                     ocultan y VER lleva al primer mapa.
+                  - PÁGINAS: cada página tiene 2 filas (4 columnas; 2 en el teléfono). Si hay más
+                    mapas, las siguientes quedan al costado: flechas, deslizar o Shift + rueda.
    CÓMO MODIFICAR: los mapas se editan solo en el HTML.
    ===================================================================== */
 function initMapMenu(root) {
@@ -180,7 +181,47 @@ function initMapMenu(root) {
   const tabs    = $$('.map-tabs button', root);
   const view    = $('.map-go', root);
   const preview = $('.map-preview img', root);
-  const code    = $('.map-bar-code span', root);
+  const grid    = $('.map-grid', root);
+  const pager   = $('.map-pages', root);
+  const prev    = $('.map-pages-prev', root);
+  const next    = $('.map-pages-next', root);
+  const count   = $('.map-pages-num', root);
+  const phone   = window.matchMedia('(max-width: 768px)');
+  let pages = 1;
+
+  /* ancho de una página = lo que se ve (sin el padding) + el hueco hasta la siguiente */
+  const pageWidth = () => {
+    const style = getComputedStyle(grid);
+    return grid.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) + parseFloat(style.columnGap);
+  };
+  const currentPage = () => Math.round(grid.scrollLeft / pageWidth());
+  const paintPager = () => {
+    const page = Math.min(currentPage(), pages - 1);
+    count.textContent = `${page + 1} / ${pages}`;
+    prev.disabled = page <= 0;
+    next.disabled = page >= pages - 1;
+  };
+  const goPage = (page, behavior = scrollBehavior()) => grid.scrollTo({ left: page * pageWidth(), behavior });
+
+  /* reparte los mapas visibles en páginas, conservando el orden de lectura (izquierda a derecha) */
+  const layout = () => {
+    const cols = phone.matches ? 2 : 4;
+    const perPage = cols * 2;
+    const shown = items.filter((item) => !item.hidden);
+    shown.forEach((item, i) => {
+      const page = Math.floor(i / perPage);
+      item.style.gridRow = Math.floor((i % perPage) / cols) + 1;
+      item.style.gridColumn = page * cols + (i % cols) + 1;
+      item.classList.toggle('is-page-start', i % perPage === 0);
+    });
+    pages = Math.max(1, Math.ceil(shown.length / perPage));
+    grid.style.setProperty('--cols', cols);
+    grid.style.setProperty('--cols-total', pages * cols);
+    grid.classList.add('is-paged');
+    pager.hidden = pages < 2;
+    paintPager();
+  };
+  const pageOf = (item) => Math.floor((parseInt(item.style.gridColumn, 10) - 1) / (phone.matches ? 2 : 4));
 
   const select = (item) => {
     const radio = $('input', item);
@@ -190,7 +231,6 @@ function initMapMenu(root) {
     preview.alt = `Mapa ${name}`;
     $('.map-bar-name', root).textContent = name;
     $('.map-bar-mode', root).textContent = $('.map-mode', item).textContent;
-    code.textContent = radio.dataset.codigo;
     view.href = radio.dataset.pagina;
     view.setAttribute('aria-label', `Ver el mapa ${name}`);
   };
@@ -204,11 +244,25 @@ function initMapMenu(root) {
     /* si el mapa elegido quedó oculto, se elige el primero que se ve */
     const visible = items.filter((item) => !item.hidden);
     if (visible.length && !visible.some((item) => $('input', item).checked)) select(visible[0]);
+    layout();
+    goPage(0, 'auto');
   }));
 
   $('.map-tabs', root).hidden = false;
   const checked = items.find((item) => $('input', item).checked);   // el navegador puede recordar la elección
   if (checked) select(checked);
+
+  prev.addEventListener('click', () => goPage(currentPage() - 1));
+  next.addEventListener('click', () => goPage(currentPage() + 1));
+  grid.addEventListener('scroll', () => requestAnimationFrame(paintPager), { passive: true });
+  const relayout = () => { layout(); const item = items.find((li) => $('input', li).checked); if (item) goPage(pageOf(item), 'auto'); };
+  phone.addEventListener('change', relayout);
+  window.addEventListener('resize', paintPager);
+  relayout();
+
+  /* mientras la barra (VER) está en pantalla se esconden los botones flotantes, que la tapaban */
+  new IntersectionObserver(([entry]) => document.body.classList.toggle('map-bar-visible', entry.isIntersecting))
+    .observe($('.map-bar', root));
 }
 
 
@@ -326,27 +380,7 @@ function initPlayer(video) {
 
 
 /* =====================================================================
-   6. COPIAR CÓDIGO (páginas de cada mapa)
-   El botón .copy-code copia su data-codigo. Está oculto sin JavaScript.
-   ===================================================================== */
-function initCopyCode(button) {
-  const label = button.textContent;
-  button.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(button.dataset.codigo);
-      button.textContent = '¡COPIADO!';
-    } catch (error) {
-      console.warn('[proyecto.js] no se pudo copiar el código:', error.name);
-      button.textContent = 'NO SE PUDO COPIAR';
-    }
-    setTimeout(() => { button.textContent = label; }, 2000);
-  });
-  button.hidden = false;
-}
-
-
-/* =====================================================================
-   7. ARRANQUE
+   6. ARRANQUE
    Cada módulo se inicia por separado: si uno falla, el resto sigue funcionando.
    ===================================================================== */
 const run = (init, ...args) => {
@@ -356,7 +390,6 @@ const run = (init, ...args) => {
 $$('.carousel').forEach((carousel) => run(initCarousel, carousel));
 $$('.map-menu').forEach((menu) => run(initMapMenu, menu));
 $$('.proj-section video, .proj-block-media video').forEach((video) => run(initPlayer, video));
-$$('.copy-code').forEach((button) => run(initCopyCode, button));
 run(initLightbox);
 run(initLangBars);
 })();

@@ -59,11 +59,11 @@
 
   <!-- Estilos: global + de esta página -->
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/proyecto.css?v=2">
+  <link rel="stylesheet" href="../css/proyecto.css?v=3">
 
   <!-- Scripts: global primero, después el de esta página -->
   <script src="../js/script.js" defer></script>
-  <script src="../js/proyecto.js?v=2" defer></script>
+  <script src="../js/proyecto.js?v=3" defer></script>
 </head>
 <body class="theme-p1">
 
@@ -106,7 +106,7 @@
     <!-- ===================================================================
          PORTADA — imagen de fondo con degradado (se desvanece hacia abajo) + icono y nombre.
          La imagen de fondo es elix/banner.webp (1600x640). Para cambiarla, reemplaza ese
-         archivo por tu imagen con el mismo nombre (ver css/proyecto.css §2).
+         archivo por tu imagen con el mismo nombre (ver css/proyecto.css?v=3 §2).
          =================================================================== -->
     <section class="proj-hero" aria-labelledby="proj-title">
       <video class="proj-hero-bg" poster="../assets/img/projects/elix/banner.webp" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
@@ -130,7 +130,7 @@
     </section>
 
     <!-- ===================================================================
-         GALERÍA — carrusel de capturas (js/proyecto.js). Primero va el video completo y después
+         GALERÍA — carrusel de capturas (js/proyecto.js?v=3). Primero va el video completo y después
          elix/captura-1.webp … captura-4.webp (fotogramas del video; se reemplazan con el MISMO nombre).
          Para agregar una más, copia un <li class="carousel-slide"> y su miniatura (y cambia "de 5").
          =================================================================== -->
@@ -349,8 +349,7 @@
     </section>
 
     <!-- ===================================================================
-         TECNOLOGÍAS — este proyecto todavía no tiene datos de lenguajes (barras estilo GitHub).
-         Cuando los tengas, copia la sección "LENGUAJES" de otro proyecto (por ejemplo proyecto/medebe.html).
+         TECNOLOGÍAS — chips + qué hace cada una. Sin barras: no hay datos de lenguajes.
          =================================================================== -->
     <section class="proj-section" id="lenguajes" aria-labelledby="lenguajes-titulo">
       <div class="proj-wrap">
@@ -362,11 +361,20 @@
         <div class="tech-card mw2-reveal">
           <div class="project-techs"><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/html5.svg" alt="" width="14" height="14" loading="lazy">HTML</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/css3.svg" alt="" width="14" height="14" loading="lazy">CSS</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/javascript.svg" alt="" width="14" height="14" loading="lazy">JavaScript</span><span class="tech-tag">Node.js</span><span class="tech-tag">Express</span><span class="tech-tag">Socket.IO</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/mysql.webp" alt="" width="14" height="14" loading="lazy">MySQL</span></div>
         </div>
+        <ul class="proj-features mw2-reveal">
+          <li><strong>HTML · CSS · JAVASCRIPT</strong><span>Lo que se ve y se toca: las pantallas, el chat y los menús, directo en el navegador y sin instalar nada.</span></li>
+          <li><strong>NODE.JS · EXPRESS</strong><span>El servidor: recibe las peticiones, maneja los grupos y los roles, y sirve la web.</span></li>
+          <li><strong>SOCKET.IO</strong><span>El tiempo real: los mensajes y los avisos llegan al instante, sin recargar la página.</span></li>
+          <li><strong>MYSQL</strong><span>La base de datos donde se guarda la información mientras el grupo sigue activo.</span></li>
+        </ul>
+        <div class="proj-text stack-note mw2-reveal">
+          <p>La primera versión de ÉLIX se programó en Python con Flet. La puedes ver en <a href="elix-beta.html">ÉLIX - BETA</a>.</p>
+        </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         PARTICIPANTES — una card por persona (ver css/proyecto.css §7 para agregar o quitar).
+         PARTICIPANTES — una card por persona (ver css/proyecto.css?v=3 §7 para agregar o quitar).
          =================================================================== -->
     <section class="proj-section" id="participantes" aria-labelledby="participantes-titulo">
       <div class="proj-wrap">
@@ -416,10 +424,10 @@
           <span><small>ANTERIOR</small><strong>Reating</strong></span>
         </a>
         <a href="../Proyectos.html" class="btn" data-text="[ TODOS LOS PROYECTOS ]">[ TODOS LOS PROYECTOS ]</a>
-        <a class="proj-pager-link is-next theme-p2" href="medebe.html">
+        <a class="proj-pager-link is-next theme-p1" href="elix-beta.html">
           <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
-          <img class="proj-pager-logo" src="../assets/img/projects/medebe.webp" alt="" width="44" height="44" loading="lazy">
-          <span><small>SIGUIENTE</small><strong>MeDebe</strong></span>
+          <img class="proj-pager-logo" src="../assets/img/projects/elix.webp" alt="" width="44" height="44" loading="lazy">
+          <span><small>SIGUIENTE</small><strong>ÉLIX - BETA</strong></span>
         </a>
       </nav>
     </div>

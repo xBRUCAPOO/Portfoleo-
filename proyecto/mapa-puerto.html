@@ -59,11 +59,11 @@
 
   <!-- Estilos: global + de esta página -->
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/proyecto.css?v=2">
+  <link rel="stylesheet" href="../css/proyecto.css?v=3">
 
   <!-- Scripts: global primero, después el de esta página -->
   <script src="../js/script.js" defer></script>
-  <script src="../js/proyecto.js?v=2" defer></script>
+  <script src="../js/proyecto.js?v=3" defer></script>
 </head>
 <body class="theme-p6">
 
@@ -105,7 +105,7 @@
 
     <!-- ===================================================================
          MAPA PUERTO — se llega desde el botón VER de fortnite.html.
-         La imagen es fortnite/mapa-6.webp (16:9). Si cambias el nombre, el modo o el código de isla,
+         La imagen es fortnite/mapa-6.webp (16:9). Si cambias el nombre o el modo,
          cámbialos aquí y en su tarjeta de fortnite.html.
          Mientras sea un mapa de prueba lleva "noindex": al poner los datos reales cambia el
          <meta name="robots"> a "index, follow" y agrega la página a sitemap.xml.
@@ -147,12 +147,85 @@
           <p class="proj-facts-title">// FICHA</p>
           <dl>
             <div><dt>MODO</dt><dd>Batalla</dd></div>
-            <div><dt>CÓDIGO DE ISLA</dt><dd>0000-0000-0000</dd></div>
             <div><dt>PLATAFORMA</dt><dd>Fortnite — Modo Creativo</dd></div>
             <div><dt>EQUIPO</dt><dd>2 personas (yo y un amigo)</dd></div>
           </dl>
-          <button class="btn copy-code" type="button" data-codigo="0000-0000-0000" hidden>[ COPIAR CÓDIGO ]</button>
         </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         TIEMPO INVERTIDO — horas de este mapa por etapa. SON DE EJEMPLO: cambia las horas y los
+         porcentajes (--pct en el tramo y en la fila, más el texto) y el total de la nota.
+         =================================================================== -->
+    <section class="proj-section" id="tiempo" aria-labelledby="tiempo-titulo">
+      <div class="proj-wrap">
+        <div class="section-header">
+          <span class="section-tag mw2-reveal" data-decipher>// HORAS</span>
+          <h2 class="section-title mw2-reveal mw2-delay-1" id="tiempo-titulo" data-decipher>TIEMPO INVERTIDO</h2>
+          <div class="section-line mw2-reveal mw2-delay-2"></div>
+        </div>
+        <div class="lang-card time-card mw2-reveal">
+          <div class="lang-bar" aria-hidden="true">
+            <span class="lang-seg" style="--pct:16; --c:#4fc3f7"></span>
+            <span class="lang-seg" style="--pct:48; --c:#ffa600"></span>
+            <span class="lang-seg" style="--pct:24; --c:#b388ff"></span>
+            <span class="lang-seg" style="--pct:12; --c:#4cd964"></span>
+          </div>
+          <ul class="lang-list">
+            <li class="lang-row">
+              <span class="lang-row-name"><span class="lang-dot" style="--c:#4fc3f7"></span>Planificación</span>
+              <span class="lang-row-bar" aria-hidden="true"><span class="lang-row-fill" style="--pct:16; --c:#4fc3f7"></span></span>
+              <span class="lang-row-pct">4 h · 16%</span>
+            </li>
+            <li class="lang-row">
+              <span class="lang-row-name"><span class="lang-dot" style="--c:#ffa600"></span>Construcción</span>
+              <span class="lang-row-bar" aria-hidden="true"><span class="lang-row-fill" style="--pct:48; --c:#ffa600"></span></span>
+              <span class="lang-row-pct">12 h · 48%</span>
+            </li>
+            <li class="lang-row">
+              <span class="lang-row-name"><span class="lang-dot" style="--c:#b388ff"></span>Programación</span>
+              <span class="lang-row-bar" aria-hidden="true"><span class="lang-row-fill" style="--pct:24; --c:#b388ff"></span></span>
+              <span class="lang-row-pct">6 h · 24%</span>
+            </li>
+            <li class="lang-row">
+              <span class="lang-row-name"><span class="lang-dot" style="--c:#4cd964"></span>Configuración</span>
+              <span class="lang-row-bar" aria-hidden="true"><span class="lang-row-fill" style="--pct:12; --c:#4cd964"></span></span>
+              <span class="lang-row-pct">3 h · 12%</span>
+            </li>
+          </ul>
+          <p class="lang-note">// Total: 25 h. Datos de ejemplo.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="proj-section" id="participantes" aria-labelledby="participantes-titulo">
+      <div class="proj-wrap">
+        <div class="section-header">
+          <span class="section-tag mw2-reveal" data-decipher>// EQUIPO</span>
+          <h2 class="section-title mw2-reveal mw2-delay-1" id="participantes-titulo" data-decipher>PARTICIPANTES</h2>
+          <div class="section-line mw2-reveal mw2-delay-2"></div>
+        </div>
+        <ul class="team-grid">
+          <li>
+            <a class="tile team-card mw2-reveal" href="https://github.com/xBRUCAPOO" target="_blank" rel="noopener noreferrer"
+               aria-label="Bruca (@xBRUCAPOO), perfil de GitHub (se abre en una pestaña nueva)">
+              <div class="team-avatar"><img src="../assets/icons/icon-512.png" alt="" width="74" height="74" loading="lazy" decoding="async"></div>
+              <p class="team-name">Bruca</p>
+              <p class="team-handle">@xBRUCAPOO</p>
+              <p class="team-role">Creación de mapas</p>
+            </a>
+          </li>
+          <!-- PARTICIPANTE PENDIENTE: reemplaza el nombre, el usuario y el rol (o borra esta card) -->
+          <li>
+            <div class="tile team-card is-pending mw2-reveal">
+              <div class="team-avatar" aria-hidden="true"><span class="team-avatar-q">?</span></div>
+              <p class="team-name">NOMBRE PENDIENTE</p>
+              <p class="team-handle">// por confirmar</p>
+              <p class="team-role">Amigo/a con quien hago los mapas</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
 

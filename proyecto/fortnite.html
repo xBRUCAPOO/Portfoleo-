@@ -59,11 +59,11 @@
 
   <!-- Estilos: global + de esta página -->
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/proyecto.css?v=2">
+  <link rel="stylesheet" href="../css/proyecto.css?v=3">
 
   <!-- Scripts: global primero, después el de esta página -->
   <script src="../js/script.js" defer></script>
-  <script src="../js/proyecto.js?v=2" defer></script>
+  <script src="../js/proyecto.js?v=3" defer></script>
 </head>
 <body class="theme-p6">
 
@@ -106,7 +106,7 @@
     <!-- ===================================================================
          PORTADA — imagen de fondo con degradado (se desvanece hacia abajo) + icono y nombre.
          La imagen de fondo es fortnite/banner.webp (1600x640). Para cambiarla, reemplaza ese
-         archivo por tu imagen con el mismo nombre (ver css/proyecto.css §2).
+         archivo por tu imagen con el mismo nombre (ver css/proyecto.css?v=3 §2).
          =================================================================== -->
     <section class="proj-hero" aria-labelledby="proj-title">
       <img class="proj-hero-bg" src="../assets/img/projects/fortnite/banner.webp" alt="" width="1600" height="640" fetchpriority="high" decoding="async">
@@ -127,12 +127,13 @@
     </section>
 
     <!-- ===================================================================
-         MAPAS — selector al estilo del menú de mapas de un shooter (css/proyecto.css §11, js/proyecto.js §3).
+         MAPAS — selector al estilo del menú de mapas de un shooter (css/proyecto.css?v=3 §11, js/proyecto.js?v=3 §3).
          Los 8 son de PRUEBA. Para poner uno real: reemplaza fortnite/mapa-N.webp (16:9) con el mismo
-         nombre y cambia su nombre, su modo (data-modo y el texto) y su código de isla (data-codigo).
+         nombre y cambia su nombre y su modo (data-modo y el texto).
          El botón VER abre la página del mapa (data-pagina = proyecto/mapa-<nombre>.html): cambia
-         también ahí el nombre, el modo y el código.
-         Para agregar otro, copia un <li> entero y una de esas páginas.
+         también ahí el nombre y el modo.
+         Para agregar otro, copia un <li> entero y una de esas páginas: cuando no entran en la
+         pantalla, se crea otra página que se recorre hacia el costado (flechas o deslizando).
          =================================================================== -->
     <section class="proj-section" id="mapas" aria-labelledby="mapas-titulo">
       <div class="proj-wrap">
@@ -153,7 +154,7 @@
           <ul class="map-grid" aria-label="Mapas">
             <li data-modo="batalla">
               <label class="map-option">
-                <input type="radio" name="mapa" value="1" data-codigo="0000-0000-0000" data-pagina="mapa-desierto.html" checked>
+                <input type="radio" name="mapa" value="1" data-pagina="mapa-desierto.html" checked>
                 <span class="map-card">
                   <img src="../assets/img/projects/fortnite/mapa-1.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
                   <span class="map-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span>
@@ -164,7 +165,7 @@
             </li>
             <li data-modo="batalla">
               <label class="map-option">
-                <input type="radio" name="mapa" value="2" data-codigo="0000-0000-0000" data-pagina="mapa-ciudad-neon.html">
+                <input type="radio" name="mapa" value="2" data-pagina="mapa-ciudad-neon.html">
                 <span class="map-card">
                   <img src="../assets/img/projects/fortnite/mapa-2.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
                   <span class="map-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21V9h6v12M9 21V3h7v18M16 21v-9h5v9M2 21h20M12 7h1M12 11h1M12 15h1"/></svg></span>
@@ -175,7 +176,7 @@
             </li>
             <li data-modo="parkour">
               <label class="map-option">
-                <input type="radio" name="mapa" value="3" data-codigo="0000-0000-0000" data-pagina="mapa-volcan.html">
+                <input type="radio" name="mapa" value="3" data-pagina="mapa-volcan.html">
                 <span class="map-card">
                   <img src="../assets/img/projects/fortnite/mapa-3.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
                   <span class="map-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 21l7-12h6l7 12zM10 9l1 3 2-2 1 3M10 5V3M14 5l1-2"/></svg></span>
@@ -186,7 +187,7 @@
             </li>
             <li data-modo="parkour">
               <label class="map-option">
-                <input type="radio" name="mapa" value="4" data-codigo="0000-0000-0000" data-pagina="mapa-glaciar.html">
+                <input type="radio" name="mapa" value="4" data-pagina="mapa-glaciar.html">
                 <span class="map-card">
                   <img src="../assets/img/projects/fortnite/mapa-4.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
                   <span class="map-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M21 7L3 17M9 4l3 2 3-2M9 20l3-2 3 2"/></svg></span>
@@ -197,7 +198,7 @@
             </li>
             <li data-modo="supervivencia">
               <label class="map-option">
-                <input type="radio" name="mapa" value="5" data-codigo="0000-0000-0000" data-pagina="mapa-selva.html">
+                <input type="radio" name="mapa" value="5" data-pagina="mapa-selva.html">
                 <span class="map-card">
                   <img src="../assets/img/projects/fortnite/mapa-5.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
                   <span class="map-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2L6 10h3l-5 7h16l-5-7h3zM12 17v5"/></svg></span>
@@ -208,7 +209,7 @@
             </li>
             <li data-modo="batalla">
               <label class="map-option">
-                <input type="radio" name="mapa" value="6" data-codigo="0000-0000-0000" data-pagina="mapa-puerto.html">
+                <input type="radio" name="mapa" value="6" data-pagina="mapa-puerto.html">
                 <span class="map-card">
                   <img src="../assets/img/projects/fortnite/mapa-6.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
                   <span class="map-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M12 7v14M8 11h8M4 14c0 4 3.5 7 8 7s8-3 8-7"/></svg></span>
@@ -219,7 +220,7 @@
             </li>
             <li data-modo="supervivencia">
               <label class="map-option">
-                <input type="radio" name="mapa" value="7" data-codigo="0000-0000-0000" data-pagina="mapa-castillo.html">
+                <input type="radio" name="mapa" value="7" data-pagina="mapa-castillo.html">
                 <span class="map-card">
                   <img src="../assets/img/projects/fortnite/mapa-7.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
                   <span class="map-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V5h3v3h3V5h4v3h3V5h3v16zM10 21v-5a2 2 0 0 1 4 0v5"/></svg></span>
@@ -230,7 +231,7 @@
             </li>
             <li data-modo="parkour">
               <label class="map-option">
-                <input type="radio" name="mapa" value="8" data-codigo="0000-0000-0000" data-pagina="mapa-estacion.html">
+                <input type="radio" name="mapa" value="8" data-pagina="mapa-estacion.html">
                 <span class="map-card">
                   <img src="../assets/img/projects/fortnite/mapa-8.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
                   <span class="map-badge" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M2 16c2 3 9 1 14-3s7-8 4-8"/></svg></span>
@@ -248,7 +249,11 @@
             <div class="map-bar-text" aria-live="polite">
               <p class="map-bar-mode">BATALLA</p>
               <p class="map-bar-name">DESIERTO</p>
-              <p class="map-bar-code">CÓDIGO DE ISLA: <span>0000-0000-0000</span></p>
+            </div>
+            <div class="map-pages" hidden>
+              <button type="button" class="map-pages-btn map-pages-prev" aria-label="Página anterior de mapas"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
+              <p class="map-pages-count" aria-live="polite"><span class="map-pages-word">PÁGINA </span><span class="map-pages-num">1 / 1</span></p>
+              <button type="button" class="map-pages-btn map-pages-next" aria-label="Página siguiente de mapas"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
             </div>
             <a class="map-go" href="mapa-desierto.html" aria-label="Ver el mapa DESIERTO">VER</a>
           </div>
@@ -257,7 +262,7 @@
     </section>
 
     <!-- ===================================================================
-         GALERÍA — carrusel de capturas (js/proyecto.js). Las imágenes son las de ejemplo
+         GALERÍA — carrusel de capturas (js/proyecto.js?v=3). Las imágenes son las de ejemplo
          fortnite/captura-1.webp … captura-4.webp: reemplázalas por tus capturas con el MISMO nombre.
          Para agregar una más, copia un <li class="carousel-slide"> y su miniatura (y cambia "de 4").
          =================================================================== -->
@@ -400,7 +405,7 @@
     </section>
 
     <!-- ===================================================================
-         PARTICIPANTES — una card por persona (ver css/proyecto.css §7 para agregar o quitar).
+         PARTICIPANTES — una card por persona (ver css/proyecto.css?v=3 §7 para agregar o quitar).
          =================================================================== -->
     <section class="proj-section" id="participantes" aria-labelledby="participantes-titulo">
       <div class="proj-wrap">
