@@ -1,2 +1,4 @@
 __pycache__/
 *.pyc
+# video original de 62 MB: Cloudflare Pages no admite archivos de más de 25 MB (se publica la copia "-web")
+assets/img/projects/elix/ELIX-publicidad-consonido.mp4

@@ -170,7 +170,7 @@ function initLightbox() {
    QUÉ ES:        Grilla de mapas con pestañas por modo y una barra con el mapa elegido.
    CÓMO FUNCIONA: - Cada tarjeta es un radio: elegirla (clic o flechas) funciona sin JavaScript.
                   - Aquí se copian sus datos a la barra, se filtra por data-modo y el botón VER
-                    apunta a la página del mapa (data-pagina). Sin JavaScript las pestañas se
+                    apunta a la página del mapa (data-pagina, en proyecto/mapas/). Sin JavaScript las pestañas se
                     ocultan y VER lleva al primer mapa.
                   - PÁGINAS: cada página tiene 2 filas (4 columnas; 2 en el teléfono). Si hay más
                     mapas, las siguientes quedan al costado: flechas, deslizar o Shift + rueda.
@@ -284,7 +284,7 @@ function initLangBars() {
 /* =====================================================================
    5. REPRODUCTORES DE VIDEO
    QUÉ ES:        Controles propios, con el color y el nombre del proyecto, en lugar
-                  de los del navegador.
+                  de los del navegador. Con sonido: botón de silenciar y barra de volumen.
    CÓMO FUNCIONA: - <video controls> (carrusel): barra completa con play, tiempo, avance,
                     sonido y pantalla completa, más un botón grande en el centro.
                   - Videos en bucle sin "controls" (clips de teléfono): solo pausa y avance.
@@ -306,6 +306,10 @@ function initPlayer(video) {
   const full  = video.controls;
   const sound = full && !video.hasAttribute('data-sin-audio');
   const title = $('.proj-title')?.textContent.trim() ?? '';
+  /* iPhone y iPad no dejan cambiar el volumen desde una web: allí no se muestra la barra */
+  const probe = document.createElement('video');
+  probe.volume = 0.5;
+  const slider = sound && probe.volume === 0.5;
 
   const player = document.createElement('div');
   player.className = `player ${full ? 'is-full' : 'is-mini'}`;
@@ -321,6 +325,7 @@ function initPlayer(video) {
       ${full ? '<span class="player-time">0:00 / 0:00</span>' : ''}
       <input class="player-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Avance del video">
       ${sound ? '<button class="player-btn player-mute" type="button"></button>' : ''}
+      ${slider ? '<input class="player-volume" type="range" min="0" max="100" step="1" aria-label="Volumen">' : ''}
       ${full ? `<button class="player-btn player-fs" type="button" aria-label="Pantalla completa">${icon('full')}</button>` : ''}
     </div>`);
   if (full) $('.player-brand', player).textContent = title;
@@ -329,6 +334,7 @@ function initPlayer(video) {
   const seek   = $('.player-seek', player);
   const time   = $('.player-time', player);
   const mute   = $('.player-mute', player);
+  const volume = $('.player-volume', player);
 
   const playPause = () => {
     if (!video.paused) { video.pause(); return; }
@@ -349,8 +355,13 @@ function initPlayer(video) {
   };
   const paintSound = () => {
     if (!mute) return;
-    mute.innerHTML = icon(video.muted ? 'mute' : 'sound');
-    mute.setAttribute('aria-label', video.muted ? 'Activar sonido' : 'Silenciar');
+    const level = video.muted ? 0 : Math.round(video.volume * 100);
+    mute.innerHTML = icon(level ? 'sound' : 'mute');
+    mute.setAttribute('aria-label', level ? 'Silenciar' : 'Activar sonido');
+    if (!volume) return;
+    volume.value = level;
+    volume.style.setProperty('--played', `${level}%`);
+    volume.setAttribute('aria-valuetext', `${level} %`);
   };
 
   toggle.addEventListener('click', playPause);
@@ -363,7 +374,15 @@ function initPlayer(video) {
     video.currentTime = (seek.value / 1000) * video.duration;
     paintTime();
   });
-  mute?.addEventListener('click', () => { video.muted = !video.muted; });
+  mute?.addEventListener('click', () => {
+    const silent = video.muted || video.volume === 0;
+    if (silent && video.volume === 0) video.volume = 0.5;
+    video.muted = !silent;
+  });
+  volume?.addEventListener('input', () => {
+    video.volume = volume.value / 100;
+    video.muted = video.volume === 0;
+  });
   video.addEventListener('volumechange', paintSound);
   $('.player-fs', player)?.addEventListener('click', () => {
     if (document.fullscreenElement) document.exitFullscreen();

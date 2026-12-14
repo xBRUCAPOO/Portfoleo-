@@ -39,6 +39,11 @@
   .proj-card:hover { border-color: var(--proj-color); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55), 0 0 30px var(--proj-glow); }
 }
 
+/* La línea superior y el brillo que siguen al mouse (vienen de .tile, en rojo) toman el color del proyecto */
+.proj-card::before { background: var(--proj-color); box-shadow: 0 0 10px var(--proj-glow); }
+.proj-card::after  { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--proj-bright) 18%, transparent), transparent 65%); }
+.proj-card.theme-p7::after { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--proj-color) 24%, transparent), transparent 65%); }
+
 .proj-card-media { position: relative; aspect-ratio: 16 / 7; overflow: hidden; }
 .proj-card-media img,
 .proj-card-media video {

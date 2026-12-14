@@ -811,9 +811,8 @@
 .player svg { width: 1.2rem; height: 1.2rem; fill: currentColor; }
 .player-time { flex-shrink: 0; font-family: var(--font-mono); font-size: 0.75rem; color: var(--white); }
 
-/* barra de avance: lo ya visto (--played) va en el color del proyecto */
-.player-seek {
-  flex: 1;
+/* barras de avance y de volumen: la parte llena (--played) va en el color del proyecto */
+:is(.player-seek, .player-volume) {
   min-width: 0;
   height: 1.4rem;
   margin: 0;
@@ -823,12 +822,12 @@
   -webkit-appearance: none;
   appearance: none;
 }
-.player-seek::-webkit-slider-runnable-track {
+:is(.player-seek, .player-volume)::-webkit-slider-runnable-track {
   height: 5px;
   background: linear-gradient(90deg, var(--proj-bright) var(--played, 0%), rgba(255, 255, 255, 0.22) var(--played, 0%));
   border-radius: 3px;
 }
-.player-seek::-webkit-slider-thumb {
+:is(.player-seek, .player-volume)::-webkit-slider-thumb {
   -webkit-appearance: none;
   width: 13px; height: 13px;
   margin-top: -4px;
@@ -837,9 +836,12 @@
   border-radius: 50%;
   box-shadow: 0 0 10px var(--proj-glow);
 }
-.player-seek::-moz-range-track { height: 5px; background: rgba(255, 255, 255, 0.22); border-radius: 3px; }
-.player-seek::-moz-range-progress { height: 5px; background: var(--proj-bright); border-radius: 3px; }
-.player-seek::-moz-range-thumb { width: 8px; height: 8px; background: #fff; border: 3px solid var(--proj-bright); border-radius: 50%; }
+:is(.player-seek, .player-volume)::-moz-range-track { height: 5px; background: rgba(255, 255, 255, 0.22); border-radius: 3px; }
+:is(.player-seek, .player-volume)::-moz-range-progress { height: 5px; background: var(--proj-bright); border-radius: 3px; }
+:is(.player-seek, .player-volume)::-moz-range-thumb { width: 8px; height: 8px; background: #fff; border: 3px solid var(--proj-bright); border-radius: 50%; }
+
+.player-seek { flex: 1; }
+.player-volume { flex: 0 1 5.5rem; width: 5.5rem; }
 
 /* nombre del proyecto (arriba a la derecha) y botón grande del centro */
 .player-brand {
@@ -890,6 +892,10 @@
 .player:fullscreen video { object-fit: contain; }
 @media (max-width: 768px) {
   .player-big { width: 3.2rem; height: 3.2rem; }
+  .player-time { display: none; }           /* deja sitio a la barra de volumen */
+  .player.is-full .player-bar { gap: 0.45rem; }
+  .player.is-full .player-btn { width: 2rem; height: 2rem; }
+  .player-volume { flex-basis: 3.5rem; width: 3.5rem; }
   .player .player-big svg { width: 1.7rem; height: 1.7rem; }
 }
 
@@ -902,3 +908,17 @@
 .map-view { margin: 0; aspect-ratio: 16 / 9; border: 1px solid var(--grey); border-top: 2px solid var(--proj-color); box-shadow: 0 0 34px var(--proj-glow); }
 .map-view .zoom { height: 100%; }
 .map-view + .proj-text { margin-top: 1.8rem; }
+
+
+/* =====================================================================
+   14. NUESTRO MURO (theme-p7): AZUL Y ROJO
+   El tema ya es azul (--proj-color y --proj-glow) con detalles en rojo (--proj-bright).
+   Aquí se invierten algunos elementos para que se repartan los dos colores, sin animación.
+   ===================================================================== */
+.theme-p7 :is(.proj-block.is-reversed, .proj-facts, .carousel-next, #lenguajes) {
+  --proj-color: #ff2d42;
+  --proj-bright: #4da3ff;
+  --proj-glow: rgba(255, 45, 66, 0.35);
+}
+.theme-p7 .proj-facts { border-top-color: var(--proj-color); }
+.theme-p7 .team-card:not(.is-pending) { --person-color: #0a6cff; }

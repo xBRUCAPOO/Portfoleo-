@@ -69,7 +69,7 @@
   --project-4-color: #0095ff;  --project-4-bright: #0095ff;  --project-4-glow: rgba(0, 149, 255, 0.35);
   --project-5-color: #1d4a3e;  --project-5-bright: #ff7a00;  --project-5-glow: rgba(255, 146, 46, 0.35);
   --project-6-color: #ffa600;  --project-6-bright: #ffa600;  --project-6-glow: rgba(255, 170, 0, 0.35);
-  --project-7-color: var(--muro-color);  --project-7-bright: var(--muro-bright);  --project-7-glow: var(--muro-glow);   /* azul ↔ rojo, ver abajo */
+  --project-7-color: #0a6cff;  --project-7-bright: #ff2d42;  --project-7-glow: rgba(10, 108, 255, 0.4);   /* Nuestro Muro: azul y rojo */
   --project-8-color: #b8c0cc;  --project-8-bright: #e6ebf2;  --project-8-glow: rgba(230, 235, 242, 0.30);
   --project-9-color: #ffd400;  --project-9-bright: #ffe033;  --project-9-glow: rgba(255, 212, 0, 0.35);
 
@@ -120,17 +120,6 @@ body {
   font-family: var(--font-body);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
-}
-
-/* NUESTRO MURO (proyecto 7): sus colores van y vienen entre azul y rojo.
-   @property permite que el navegador haga la transición entre un color y otro. */
-@property --muro-color  { syntax: '<color>'; inherits: true; initial-value: #0a6cff; }
-@property --muro-bright { syntax: '<color>'; inherits: true; initial-value: #4da3ff; }
-@property --muro-glow   { syntax: '<color>'; inherits: true; initial-value: rgba(77, 163, 255, 0.35); }
-:root:has(.theme-p7, .flip-card--p7) { animation: muro-colores 5s ease-in-out infinite alternate; }
-@keyframes muro-colores {
-  0%, 15%   { --muro-color: #0a6cff; --muro-bright: #4da3ff; --muro-glow: rgba(77, 163, 255, 0.35); }
-  85%, 100% { --muro-color: #e6001f; --muro-bright: #ff4d5e; --muro-glow: rgba(255, 77, 94, 0.35); }
 }
 
 img { max-width: 100%; height: auto; }
