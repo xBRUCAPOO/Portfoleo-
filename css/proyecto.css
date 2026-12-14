@@ -18,6 +18,7 @@
     8. Anterior / siguiente proyecto
     9. Visor de imágenes (lightbox)
    10. Responsive
+   11. Selector de mapas (Fortnite)
    ===================================================================== */
 
 
@@ -359,6 +360,8 @@
   pointer-events: none;
 }
 .proj-block-media .zoom { height: 100%; }
+/* Clip vertical (pantalla de teléfono): respeta su proporción y queda centrado en su columna */
+.proj-block-media.is-phone { justify-self: center; width: min(100%, 300px); aspect-ratio: 320 / 682; }
 .proj-block-text .proj-features { margin-top: 1.4rem; grid-template-columns: 1fr; }
 
 
@@ -584,3 +587,130 @@
   .proj-wrap, .proj-hero-inner { max-width: 1700px; padding-inline: 6rem; }
   .carousel { max-width: 1400px; }
 }
+
+/* =====================================================================
+   11. SELECTOR DE MAPAS (Fortnite)
+   QUÉ ES:        Menú de mapas al estilo de un shooter: pestañas de modo, tarjetas verticales
+                  con emblema y nombre, la elegida resaltada con ✔, y abajo una barra con su
+                  vista previa, el código de isla y el botón para copiarlo.
+   CÓMO MODIFICAR: columnas → .map-grid; alto de las tarjetas → aspect-ratio de .map-card.
+   ===================================================================== */
+.map-menu {
+  max-width: 1000px;
+  margin-inline: auto;
+  padding: 1rem;
+  background: linear-gradient(180deg, rgba(30, 34, 40, 0.92), rgba(10, 10, 10, 0.95));
+  border: 1px solid var(--grey);
+  border-top: 2px solid var(--proj-color);
+  box-shadow: 0 0 46px var(--proj-glow);
+}
+.map-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem; margin-bottom: 1rem; border-bottom: 1px solid var(--grey); }
+.map-tabs[hidden] { display: none; }
+.map-tabs button {
+  padding: 0.7rem 1.1rem;
+  font-family: var(--font-hud);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: color var(--dur), border-color var(--dur), background var(--dur);
+}
+.map-tabs button:hover { color: var(--white); background: rgba(255, 255, 255, 0.05); }
+.map-tabs button[aria-pressed="true"] { color: var(--white); border-bottom-color: var(--proj-bright); }
+
+.map-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.6rem; list-style: none; }
+.map-grid li[hidden] { display: none; }
+.map-option { position: relative; display: block; cursor: pointer; }
+.map-option input { position: absolute; opacity: 0; pointer-events: none; }   /* invisible, pero sigue funcionando con teclado */
+.map-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.2rem;
+  aspect-ratio: 3 / 4;
+  padding: 0.8rem 0.4rem;
+  overflow: hidden;
+  text-align: center;
+  background: var(--black-2);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  transition: border-color var(--dur), box-shadow var(--dur), transform var(--dur) var(--ease-out);
+}
+.map-card > img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  filter: saturate(0.6) brightness(0.7);
+  transition: filter var(--dur), transform 0.6s var(--ease-out);
+}
+.map-card::after {                    /* sombra para que se lea el nombre */
+  content: '';
+  position: absolute;
+  inset: 40% 0 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.92));
+}
+.map-badge, .map-name, .map-mode { position: relative; z-index: 1; }
+.map-badge {
+  display: grid;
+  place-items: center;
+  width: 3rem; height: 3rem;
+  margin-bottom: 0.3rem;
+  background: rgba(0, 0, 0, 0.7);
+  border: 2px solid var(--proj-color);
+  border-radius: 50%;
+}
+.map-badge svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: var(--white); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.map-name { font-family: var(--font-hud); font-size: 0.85rem; letter-spacing: 0.1em; color: var(--white); }
+.map-mode { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.15em; color: var(--text-muted); }
+@media (hover: hover) {
+  .map-option:hover .map-card { border-color: rgba(255, 255, 255, 0.55); transform: translateY(-3px); }
+  .map-option:hover .map-card > img { filter: none; transform: scale(1.05); }
+}
+.map-option input:checked + .map-card { border-color: var(--proj-bright); box-shadow: 0 0 20px var(--proj-glow); }
+.map-option input:checked + .map-card > img { filter: none; }
+.map-option input:checked + .map-card::before {      /* ✔ de la esquina */
+  content: '✓';
+  position: absolute;
+  top: 0; right: 0;
+  z-index: 1;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.8rem;
+  color: var(--black);
+  background: var(--proj-bright);
+}
+.map-option input:focus-visible + .map-card { outline: 3px solid var(--white); outline-offset: 2px; }
+
+.map-bar { display: flex; align-items: center; gap: 1.2rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--grey); }
+.map-preview { flex: 0 0 190px; aspect-ratio: 16 / 9; border: 1px solid var(--proj-color); }
+.map-bar-text { flex: 1; min-width: 0; }
+.map-bar-mode { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.15em; color: var(--proj-bright); }
+.map-bar-name { font-family: var(--font-hud); font-size: 1.4rem; letter-spacing: 0.1em; color: var(--white); }
+.map-bar-code { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em; color: var(--text-muted); }
+.map-go {
+  flex-shrink: 0;
+  padding: 1rem 1.8rem;
+  font-family: var(--font-hud);
+  font-size: 0.85rem;
+  letter-spacing: 0.15em;
+  color: var(--black);
+  background: var(--proj-bright);
+  border: 0;
+  cursor: pointer;
+  transition: filter var(--dur), transform var(--dur-fast) var(--ease-out);
+}
+.map-go:hover { filter: brightness(1.15); }
+.map-go:active { transform: scale(0.96); }
+.map-go[hidden] { display: none; }
+
+@media (max-width: 768px) {
+  .map-menu { padding: 0.6rem; }
+  .map-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .map-bar { flex-direction: column; align-items: stretch; text-align: center; }
+  .map-preview { flex: none; }
+}
+@media (min-width: 1440px) { .map-menu { max-width: 1160px; } }

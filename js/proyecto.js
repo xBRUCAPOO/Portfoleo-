@@ -5,8 +5,9 @@
    ÍNDICE
     1. Carrusel de capturas
     2. Visor de imágenes (lightbox)
-    3. Barras de lenguajes
-    4. Arranque
+    3. Selector de mapas
+    4. Barras de lenguajes
+    5. Arranque
    ===================================================================== */
 'use strict';
 /* Todo el archivo va dentro de una función que se ejecuta sola, para que sus variables
@@ -164,7 +165,62 @@ function initLightbox() {
 
 
 /* =====================================================================
-   3. BARRAS DE LENGUAJES
+   3. SELECTOR DE MAPAS (proyecto/fortnite.html)
+   QUÉ ES:        Grilla de mapas con pestañas por modo y una barra con el mapa elegido.
+   CÓMO FUNCIONA: - Cada tarjeta es un radio: elegirla (clic o flechas) funciona sin JavaScript.
+                  - Aquí se copian sus datos a la barra, se filtra por data-modo y se copia
+                    el código de isla. Las pestañas y el botón están ocultos sin JavaScript.
+   CÓMO MODIFICAR: los mapas se editan solo en el HTML.
+   ===================================================================== */
+function initMapMenu(root) {
+  const items   = $$('.map-grid > li', root);
+  const tabs    = $$('.map-tabs button', root);
+  const copy    = $('.map-go', root);
+  const preview = $('.map-preview img', root);
+  const code    = $('.map-bar-code span', root);
+
+  const select = (item) => {
+    const radio = $('input', item);
+    const name  = $('.map-name', item).textContent;
+    radio.checked = true;
+    preview.src = $('img', item).getAttribute('src');
+    preview.alt = `Mapa ${name}`;
+    $('.map-bar-name', root).textContent = name;
+    $('.map-bar-mode', root).textContent = $('.map-mode', item).textContent;
+    code.textContent = radio.dataset.codigo;
+    copy.textContent = 'COPIAR CÓDIGO';
+  };
+
+  items.forEach((item) => $('input', item).addEventListener('change', () => select(item)));
+
+  tabs.forEach((tab) => tab.addEventListener('click', () => {
+    const mode = tab.dataset.filtro;
+    tabs.forEach((other) => other.setAttribute('aria-pressed', String(other === tab)));
+    items.forEach((item) => { item.hidden = mode !== 'todos' && item.dataset.modo !== mode; });
+    /* si el mapa elegido quedó oculto, se elige el primero que se ve */
+    const visible = items.filter((item) => !item.hidden);
+    if (visible.length && !visible.some((item) => $('input', item).checked)) select(visible[0]);
+  }));
+
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      copy.textContent = '¡COPIADO!';
+    } catch (error) {
+      console.warn('[proyecto.js] no se pudo copiar el código:', error.name);
+      copy.textContent = 'NO SE PUDO COPIAR';
+    }
+  });
+
+  $('.map-tabs', root).hidden = false;
+  copy.hidden = false;
+  const checked = items.find((item) => $('input', item).checked);   // el navegador puede recordar la elección
+  if (checked) select(checked);
+}
+
+
+/* =====================================================================
+   4. BARRAS DE LENGUAJES
    QUÉ ES:        Las barras de "Lenguajes utilizados" crecen de 0 a su valor cuando la
                   sección aparece en pantalla.
    CÓMO FUNCIONA: script.js avisa con el evento 'reveal' (igual que las habilidades del
@@ -179,7 +235,7 @@ function initLangBars() {
 
 
 /* =====================================================================
-   4. ARRANQUE
+   5. ARRANQUE
    Cada módulo se inicia por separado: si uno falla, el resto sigue funcionando.
    ===================================================================== */
 const run = (init, ...args) => {
@@ -187,6 +243,7 @@ const run = (init, ...args) => {
 };
 
 $$('.carousel').forEach((carousel) => run(initCarousel, carousel));
+$$('.map-menu').forEach((menu) => run(initMapMenu, menu));
 run(initLightbox);
 run(initLangBars);
 })();
