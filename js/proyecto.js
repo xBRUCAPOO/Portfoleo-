@@ -7,7 +7,9 @@
     2. Visor de imágenes (lightbox)
     3. Selector de mapas
     4. Barras de lenguajes
-    5. Arranque
+    5. Reproductores de video
+    6. Copiar código
+    7. Arranque
    ===================================================================== */
 'use strict';
 /* Todo el archivo va dentro de una función que se ejecuta sola, para que sus variables
@@ -168,14 +170,15 @@ function initLightbox() {
    3. SELECTOR DE MAPAS (proyecto/fortnite.html)
    QUÉ ES:        Grilla de mapas con pestañas por modo y una barra con el mapa elegido.
    CÓMO FUNCIONA: - Cada tarjeta es un radio: elegirla (clic o flechas) funciona sin JavaScript.
-                  - Aquí se copian sus datos a la barra, se filtra por data-modo y se copia
-                    el código de isla. Las pestañas y el botón están ocultos sin JavaScript.
+                  - Aquí se copian sus datos a la barra, se filtra por data-modo y el botón VER
+                    apunta a la página del mapa (data-pagina). Sin JavaScript las pestañas se
+                    ocultan y VER lleva al primer mapa.
    CÓMO MODIFICAR: los mapas se editan solo en el HTML.
    ===================================================================== */
 function initMapMenu(root) {
   const items   = $$('.map-grid > li', root);
   const tabs    = $$('.map-tabs button', root);
-  const copy    = $('.map-go', root);
+  const view    = $('.map-go', root);
   const preview = $('.map-preview img', root);
   const code    = $('.map-bar-code span', root);
 
@@ -188,7 +191,8 @@ function initMapMenu(root) {
     $('.map-bar-name', root).textContent = name;
     $('.map-bar-mode', root).textContent = $('.map-mode', item).textContent;
     code.textContent = radio.dataset.codigo;
-    copy.textContent = 'COPIAR CÓDIGO';
+    view.href = radio.dataset.pagina;
+    view.setAttribute('aria-label', `Ver el mapa ${name}`);
   };
 
   items.forEach((item) => $('input', item).addEventListener('change', () => select(item)));
@@ -202,18 +206,7 @@ function initMapMenu(root) {
     if (visible.length && !visible.some((item) => $('input', item).checked)) select(visible[0]);
   }));
 
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(code.textContent);
-      copy.textContent = '¡COPIADO!';
-    } catch (error) {
-      console.warn('[proyecto.js] no se pudo copiar el código:', error.name);
-      copy.textContent = 'NO SE PUDO COPIAR';
-    }
-  });
-
   $('.map-tabs', root).hidden = false;
-  copy.hidden = false;
   const checked = items.find((item) => $('input', item).checked);   // el navegador puede recordar la elección
   if (checked) select(checked);
 }
@@ -235,7 +228,125 @@ function initLangBars() {
 
 
 /* =====================================================================
-   5. ARRANQUE
+   5. REPRODUCTORES DE VIDEO
+   QUÉ ES:        Controles propios, con el color y el nombre del proyecto, en lugar
+                  de los del navegador.
+   CÓMO FUNCIONA: - <video controls> (carrusel): barra completa con play, tiempo, avance,
+                    sonido y pantalla completa, más un botón grande en el centro.
+                  - Videos en bucle sin "controls" (clips de teléfono): solo pausa y avance.
+                  - Sin JavaScript quedan los controles normales del navegador.
+                  - Colores y formas: css/proyecto.css §12.
+   CÓMO MODIFICAR: si un video no tiene sonido, ponle data-sin-audio para quitar ese botón.
+   ===================================================================== */
+const ICONS = {
+  play:  '<path d="M8 5v14l11-7z"/>',
+  pause: '<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>',
+  sound: '<path d="M4 9v6h4l5 5V4L8 9zM16 8.5v7a4.5 4.5 0 0 0 0-7z"/>',
+  mute:  '<path d="M4 9v6h4l5 5V4L8 9zM15 9.4l1.4-1.4 2.1 2.1L20.6 8 22 9.4 19.9 11.5 22 13.6 20.6 15l-2.1-2.1-2.1 2.1-1.4-1.4 2.1-2.1z"/>',
+  full:  '<path d="M4 4h6v2H6v4H4zM14 4h6v6h-2V6h-4zM4 14h2v4h4v2H4zM18 14h2v6h-6v-2h4z"/>',
+};
+const icon = (name) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+const clock = (s) => (Number.isFinite(s) ? `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}` : '0:00');
+
+function initPlayer(video) {
+  const full  = video.controls;
+  const sound = full && !video.hasAttribute('data-sin-audio');
+  const title = $('.proj-title')?.textContent.trim() ?? '';
+
+  const player = document.createElement('div');
+  player.className = `player ${full ? 'is-full' : 'is-mini'}`;
+  video.before(player);
+  player.append(video);
+  video.controls = false;
+
+  player.insertAdjacentHTML('beforeend', `
+    ${full ? `<span class="player-brand" aria-hidden="true"></span>
+    <button class="player-big" type="button" tabindex="-1" aria-hidden="true">${icon('play')}</button>` : ''}
+    <div class="player-bar">
+      <button class="player-btn player-toggle" type="button"></button>
+      ${full ? '<span class="player-time">0:00 / 0:00</span>' : ''}
+      <input class="player-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Avance del video">
+      ${sound ? '<button class="player-btn player-mute" type="button"></button>' : ''}
+      ${full ? `<button class="player-btn player-fs" type="button" aria-label="Pantalla completa">${icon('full')}</button>` : ''}
+    </div>`);
+  if (full) $('.player-brand', player).textContent = title;
+
+  const toggle = $('.player-toggle', player);
+  const seek   = $('.player-seek', player);
+  const time   = $('.player-time', player);
+  const mute   = $('.player-mute', player);
+
+  const playPause = () => {
+    if (!video.paused) { video.pause(); return; }
+    video.play().catch((error) => console.warn('[proyecto.js] video sin reproducir:', error.name));
+  };
+  const paintState = () => {
+    const playing = !video.paused;
+    player.classList.toggle('is-playing', playing);
+    toggle.innerHTML = icon(playing ? 'pause' : 'play');
+    toggle.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
+  };
+  const paintTime = () => {
+    const part = video.duration ? video.currentTime / video.duration : 0;
+    seek.value = Math.round(part * 1000);
+    seek.style.setProperty('--played', `${part * 100}%`);
+    seek.setAttribute('aria-valuetext', `${clock(video.currentTime)} de ${clock(video.duration)}`);
+    if (time) time.textContent = `${clock(video.currentTime)} / ${clock(video.duration)}`;
+  };
+  const paintSound = () => {
+    if (!mute) return;
+    mute.innerHTML = icon(video.muted ? 'mute' : 'sound');
+    mute.setAttribute('aria-label', video.muted ? 'Activar sonido' : 'Silenciar');
+  };
+
+  toggle.addEventListener('click', playPause);
+  video.addEventListener('click', playPause);
+  $('.player-big', player)?.addEventListener('click', playPause);
+  ['play', 'pause', 'ended'].forEach((type) => video.addEventListener(type, paintState));
+  ['timeupdate', 'loadedmetadata', 'durationchange'].forEach((type) => video.addEventListener(type, paintTime));
+  seek.addEventListener('input', () => {
+    if (!video.duration) return;
+    video.currentTime = (seek.value / 1000) * video.duration;
+    paintTime();
+  });
+  mute?.addEventListener('click', () => { video.muted = !video.muted; });
+  video.addEventListener('volumechange', paintSound);
+  $('.player-fs', player)?.addEventListener('click', () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (player.requestFullscreen) player.requestFullscreen();
+    else video.webkitEnterFullscreen?.();          // iPhone: solo permite el video, no el contenedor
+  });
+  /* dentro del carrusel, las flechas ← → mueven el video y no cambian de diapositiva */
+  player.addEventListener('keydown', (event) => { if (event.key.startsWith('Arrow')) event.stopPropagation(); });
+
+  paintState();
+  paintTime();
+  paintSound();
+}
+
+
+/* =====================================================================
+   6. COPIAR CÓDIGO (páginas de cada mapa)
+   El botón .copy-code copia su data-codigo. Está oculto sin JavaScript.
+   ===================================================================== */
+function initCopyCode(button) {
+  const label = button.textContent;
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.codigo);
+      button.textContent = '¡COPIADO!';
+    } catch (error) {
+      console.warn('[proyecto.js] no se pudo copiar el código:', error.name);
+      button.textContent = 'NO SE PUDO COPIAR';
+    }
+    setTimeout(() => { button.textContent = label; }, 2000);
+  });
+  button.hidden = false;
+}
+
+
+/* =====================================================================
+   7. ARRANQUE
    Cada módulo se inicia por separado: si uno falla, el resto sigue funcionando.
    ===================================================================== */
 const run = (init, ...args) => {
@@ -244,6 +355,8 @@ const run = (init, ...args) => {
 
 $$('.carousel').forEach((carousel) => run(initCarousel, carousel));
 $$('.map-menu').forEach((menu) => run(initMapMenu, menu));
+$$('.proj-section video, .proj-block-media video').forEach((video) => run(initPlayer, video));
+$$('.copy-code').forEach((button) => run(initCopyCode, button));
 run(initLightbox);
 run(initLangBars);
 })();

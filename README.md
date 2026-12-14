@@ -136,6 +136,11 @@ Además de fotos, el carrusel y los bloques aceptan **videos** (usa MP4 con H.26
 
 Para un video que se repita sin sonido (como un GIF) usa `autoplay muted loop playsinline` en lugar de `controls`.
 
+Los controles que se ven no son los del navegador: `js/proyecto.js` (§5) pone unos propios con el color y el nombre del proyecto (estilos en `css/proyecto.css` §12). Si un video con `controls` no tiene sonido, agrégale `data-sin-audio` para quitar el botón de silenciar.
+
+### Mapas de Fortnite
+Cada mapa tiene su tarjeta en `proyecto/fortnite.html` y su propia página `proyecto/mapa-<nombre>.html`, que se abre con el botón **VER** (`data-pagina` de la tarjeta). El nombre, el modo y el código de isla se cambian en los dos sitios. Mientras son mapas de prueba llevan `noindex` y no están en `sitemap.xml`.
+
 ### Barras de lenguajes y participantes
 - Cada lenguaje aparece dos veces con los mismos valores: como tramo de la barra apilada de arriba (`<span class="lang-seg" style="--pct:57.96; --c:#f1e05a">`) y como fila (`<li class="lang-row">`, con su `--pct`, `--c` y el texto del porcentaje). `--pct` es el porcentaje (0–100) y `--c` el color. Los comentarios del HTML explican el paso a paso. Los datos de MeDebe, Azafrán, CuantoFalta? y Booking son **una foto del 11/12/2026** y los de Nuestro Muro, Ajedrez Offline y Reating **del 12/12/2026**, tomadas de GitHub (bytes por lenguaje): si el repo cambia mucho, actualízalos a mano. La fecha de cada página se cambia en el texto «Datos al …» de su sección de lenguajes.
 - ÉLIX y Fortnite no tienen repositorio público, así que muestran «Tecnologías» (chips) en vez de barras.

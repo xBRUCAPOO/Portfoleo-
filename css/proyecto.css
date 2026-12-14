@@ -19,6 +19,8 @@
     9. Visor de imágenes (lightbox)
    10. Responsive
    11. Selector de mapas (Fortnite)
+   12. Reproductores de video
+   13. Página de cada mapa
    ===================================================================== */
 
 
@@ -700,12 +702,13 @@
   color: var(--black);
   background: var(--proj-bright);
   border: 0;
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
   transition: filter var(--dur), transform var(--dur-fast) var(--ease-out);
 }
 .map-go:hover { filter: brightness(1.15); }
 .map-go:active { transform: scale(0.96); }
-.map-go[hidden] { display: none; }
 
 @media (max-width: 768px) {
   .map-menu { padding: 0.6rem; }
@@ -714,3 +717,133 @@
   .map-preview { flex: none; }
 }
 @media (min-width: 1440px) { .map-menu { max-width: 1160px; } }
+
+
+/* =====================================================================
+   12. REPRODUCTORES DE VIDEO
+   QUÉ ES:        Los controles que crea js/proyecto.js §5 sobre cada video. Toman el color
+                  del proyecto (--proj-*), así cada página tiene el suyo.
+   ===================================================================== */
+.player { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+.player video { cursor: pointer; }
+
+.player-bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.8rem 0.8rem 0.7rem;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
+  transition: opacity var(--dur);
+}
+.player-btn {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 2.3rem; height: 2.3rem;
+  padding: 0;
+  color: #fff;
+  background: color-mix(in srgb, var(--proj-color) 22%, rgba(0, 0, 0, 0.6));
+  border: 1px solid var(--proj-color);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background var(--dur), color var(--dur);
+}
+.player-btn:hover { color: var(--black); background: var(--proj-bright); }
+.player svg { width: 1.2rem; height: 1.2rem; fill: currentColor; }
+.player-time { flex-shrink: 0; font-family: var(--font-mono); font-size: 0.75rem; color: var(--white); }
+
+/* barra de avance: lo ya visto (--played) va en el color del proyecto */
+.player-seek {
+  flex: 1;
+  min-width: 0;
+  height: 1.4rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+  touch-action: none;                 /* arrastrar aquí no desliza el carrusel */
+  -webkit-appearance: none;
+  appearance: none;
+}
+.player-seek::-webkit-slider-runnable-track {
+  height: 5px;
+  background: linear-gradient(90deg, var(--proj-bright) var(--played, 0%), rgba(255, 255, 255, 0.22) var(--played, 0%));
+  border-radius: 3px;
+}
+.player-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px; height: 13px;
+  margin-top: -4px;
+  background: #fff;
+  border: 3px solid var(--proj-bright);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--proj-glow);
+}
+.player-seek::-moz-range-track { height: 5px; background: rgba(255, 255, 255, 0.22); border-radius: 3px; }
+.player-seek::-moz-range-progress { height: 5px; background: var(--proj-bright); border-radius: 3px; }
+.player-seek::-moz-range-thumb { width: 8px; height: 8px; background: #fff; border: 3px solid var(--proj-bright); border-radius: 50%; }
+
+/* nombre del proyecto (arriba a la derecha) y botón grande del centro */
+.player-brand {
+  position: absolute;
+  top: 0.8rem; right: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.8rem;
+  font-family: var(--font-hud);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  color: var(--white);
+  background: rgba(0, 0, 0, 0.72);
+  border: 1px solid var(--proj-color);
+  border-radius: 2rem;
+  pointer-events: none;
+  transition: opacity var(--dur);
+}
+.player-brand::before { content: ''; width: 0.5rem; height: 0.5rem; background: var(--proj-bright); border-radius: 50%; box-shadow: 0 0 8px var(--proj-bright); }
+.player-big {
+  position: absolute;
+  top: 50%; left: 50%;
+  display: grid;
+  place-items: center;
+  width: 4.6rem; height: 4.6rem;
+  padding: 0;
+  color: var(--black);
+  background: var(--proj-bright);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 34px var(--proj-glow), 0 0 0 8px color-mix(in srgb, var(--proj-color) 30%, transparent);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+.player .player-big svg { width: 2.4rem; height: 2.4rem; }
+.player.is-playing .player-big { display: none; }
+
+/* clips de teléfono: controles más chicos */
+.player.is-mini .player-bar { gap: 0.5rem; padding: 1.4rem 0.6rem 0.5rem; }
+.player.is-mini .player-btn { width: 1.9rem; height: 1.9rem; }
+.player.is-mini svg { width: 1rem; height: 1rem; }
+
+/* con mouse, mientras se reproduce los controles se esconden hasta que pasas por encima */
+@media (hover: hover) {
+  .player.is-playing:not(:hover):not(:has(:focus-visible)) :is(.player-bar, .player-brand) { opacity: 0; }
+}
+.player:fullscreen video { object-fit: contain; }
+@media (max-width: 768px) {
+  .player-big { width: 3.2rem; height: 3.2rem; }
+  .player .player-big svg { width: 1.7rem; height: 1.7rem; }
+}
+
+
+/* =====================================================================
+   13. PÁGINA DE CADA MAPA (proyecto/mapa-*.html)
+   Usa la portada (§2), la ficha (§4) y el anterior / siguiente (§8).
+   ===================================================================== */
+.map-emblem { display: block; width: clamp(72px, 11vw, 128px); height: clamp(72px, 11vw, 128px); fill: none; stroke: var(--white); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 12px var(--proj-glow)); }
+.map-view { margin: 0; aspect-ratio: 16 / 9; border: 1px solid var(--grey); border-top: 2px solid var(--proj-color); box-shadow: 0 0 34px var(--proj-glow); }
+.map-view .zoom { height: 100%; }
+.map-view + .proj-text { margin-top: 1.8rem; }
+.copy-code { margin-top: 1.4rem; width: 100%; }
+.copy-code[hidden] { display: none; }
