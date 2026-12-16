@@ -35,6 +35,7 @@ const PARTICIPANTES = {
   jhola: {
     name: 'J_HØLA',
     handle: '@JOriginal123',
+    url: 'https://github.com/JOriginal123',
     letter: 'J',
     color: '#9d1cff',                       // violeta intenso
     corner: '#6e0ac8',                      // esquinas del icono (violeta oscuro)
@@ -46,16 +47,18 @@ const PARTICIPANTES = {
     name: 'Pique',
     handle: '@Liogamercrack',
     letter: 'LG',
-     color: '#33c933',                        // sombra del icono (rojo brillante); el borde del avatar usa el color de la web
-    corner: '#33c933',                      // esquinas del icono
+     color: '#33c933',                        
+    corner: '#28922d',                     
     role: 'Diseño y desarrollo',
   },
-  'amigo-verde': {
-    name: 'Valeria',
-    handle: '@valeria',
-    letter: 'V',
-    color: '#22c55e',                       // verde
-    role: 'Amigo/a que participa',
+  pitufo: {
+    name: 'Pitufo',
+    handle: '@8kthiago',
+    url: '',
+    letter: 'P',
+    color: '#1c64ff',                       
+    corner: '#063da3',                     
+    role: 'Diseño y desarrollo',
   },
   'amigo-naranja': {
     name: 'Mateo',
