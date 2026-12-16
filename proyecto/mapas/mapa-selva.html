@@ -59,9 +59,10 @@
 
   <!-- Estilos: global + de esta página -->
   <link rel="stylesheet" href="../../css/styles.css">
-  <link rel="stylesheet" href="../../css/proyecto.css?v=4">
+  <link rel="stylesheet" href="../../css/proyecto.css?v=12">
 
   <!-- Scripts: global primero, después el de esta página -->
+  <script src="../../js/participantes.js" defer></script>
   <script src="../../js/script.js" defer></script>
   <script src="../../js/proyecto.js?v=4" defer></script>
 </head>
@@ -206,26 +207,7 @@
           <h2 class="section-title mw2-reveal mw2-delay-1" id="participantes-titulo" data-decipher>PARTICIPANTES</h2>
           <div class="section-line mw2-reveal mw2-delay-2"></div>
         </div>
-        <ul class="team-grid">
-          <li>
-            <a class="tile team-card mw2-reveal" href="https://github.com/xBRUCAPOO" target="_blank" rel="noopener noreferrer"
-               aria-label="Bruca (@xBRUCAPOO), perfil de GitHub (se abre en una pestaña nueva)">
-              <div class="team-avatar"><img src="../../assets/icons/icon-512.png" alt="" width="74" height="74" loading="lazy" decoding="async"></div>
-              <p class="team-name">Bruca</p>
-              <p class="team-handle">@xBRUCAPOO</p>
-              <p class="team-role">Creación de mapas</p>
-            </a>
-          </li>
-          <!-- PARTICIPANTE PENDIENTE: reemplaza el nombre, el usuario y el rol (o borra esta card) -->
-          <li>
-            <div class="tile team-card is-pending mw2-reveal">
-              <div class="team-avatar" aria-hidden="true"><span class="team-avatar-q">?</span></div>
-              <p class="team-name">NOMBRE PENDIENTE</p>
-              <p class="team-handle">// por confirmar</p>
-              <p class="team-role">Amigo/a con quien hago los mapas</p>
-            </div>
-          </li>
-        </ul>
+        <ul class="team-grid" data-team="bruca|Creación de mapas; amigo-amarillo|Amigo/a con quien hago los mapas"></ul>
       </div>
     </section>
 

@@ -59,9 +59,10 @@
 
   <!-- Estilos: global + de esta página -->
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/proyecto.css?v=4">
+  <link rel="stylesheet" href="../css/proyecto.css?v=12">
 
   <!-- Scripts: global primero, después el de esta página -->
+  <script src="../js/participantes.js" defer></script>
   <script src="../js/script.js" defer></script>
   <script src="../js/proyecto.js?v=4" defer></script>
 </head>
@@ -106,7 +107,7 @@
     <!-- ===================================================================
          PORTADA — imagen de fondo con degradado (se desvanece hacia abajo) + icono y nombre.
          La imagen de fondo es reating/banner.webp (1600x640). Para cambiarla, reemplaza ese
-         archivo por tu imagen con el mismo nombre (ver css/proyecto.css?v=4 §2).
+         archivo por tu imagen con el mismo nombre (ver css/proyecto.css?v=12 §2).
          =================================================================== -->
     <section class="proj-hero" aria-labelledby="proj-title">
       <img class="proj-hero-bg" src="../assets/img/projects/reating/banner.webp" alt="" width="1600" height="640" fetchpriority="high" decoding="async">
@@ -122,7 +123,7 @@
           </div>
         </div>
         <p class="proj-tag mw2-reveal mw2-delay-3">[ Cartelera De Películas ]</p>
-        <div class="project-techs mw2-reveal mw2-delay-4"><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/html5.svg" alt="" width="14" height="14" loading="lazy">HTML</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/css3.svg" alt="" width="14" height="14" loading="lazy">CSS</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/javascript.svg" alt="" width="14" height="14" loading="lazy">JavaScript</span></div>
+        <div class="project-techs mw2-reveal mw2-delay-4"><a class="tech-tag" href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank" rel="noopener noreferrer" title="HTML en MDN"><img class="tech-logo" src="../assets/icons/tech/html5.svg" alt="" width="14" height="14" loading="lazy">HTML<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a><a class="tech-tag" href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer" title="CSS en MDN"><img class="tech-logo" src="../assets/icons/tech/css3.svg" alt="" width="14" height="14" loading="lazy">CSS<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a><a class="tech-tag" href="https://developer.mozilla.org/es/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" title="JavaScript en MDN"><img class="tech-logo" src="../assets/icons/tech/javascript.svg" alt="" width="14" height="14" loading="lazy">JavaScript<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a></div>
       </div>
     </section>
 
@@ -186,7 +187,7 @@
           <span class="section-tag mw2-reveal" data-decipher>// DESCRIPCIÓN</span>
           <h2 class="proj-h2 mw2-reveal mw2-delay-1" id="descripcion-titulo">SOBRE REATING</h2>
           <p class="proj-lead mw2-reveal mw2-delay-2">Reating es una página web para explorar la cartelera de películas y series: muestra lo más popular del momento, permite buscar títulos y abre una ficha con reparto, puntuaciones y opiniones.</p>
-          <p class="mw2-reveal">Los datos vienen de la API de TMDB, así que la cartelera se mantiene actualizada sin cargar nada a mano. Este producto usa la API de TMDB pero no está avalado ni certificado por TMDB.</p>
+          <p class="mw2-reveal">Los datos vienen de la <a class="term" href="https://developer.themoviedb.org/docs" target="_blank" rel="noopener noreferrer" title="API de TMDB: documentación oficial">API de TMDB</a>, así que la cartelera se mantiene actualizada sin cargar nada a mano. Este producto usa la API de TMDB pero no está avalado ni certificado por TMDB.</p>
           <p class="mw2-reveal">Está hecha con HTML, CSS y JavaScript puros, sin frameworks, y funciona con tema claro y oscuro.</p>
           <ul class="proj-features mw2-reveal">
             <li><strong>PELÍCULAS Y SERIES</strong><span>Un selector alterna entre películas y series, cada una con sus categorías: en cartelera o al aire, populares y mejor puntuadas.</span></li>
@@ -205,9 +206,9 @@
             <div><dt>CONTEXTO</dt><dd>Proyecto personal</dd></div>
             <div><dt>EQUIPO</dt><dd>1 persona</dd></div>
             <div><dt>PERÍODO</dt><dd>Oct 2026</dd></div>
-            <div><dt>DATOS</dt><dd>API de TMDB</dd></div>
+            <div><dt>DATOS</dt><dd><a class="term" href="https://developer.themoviedb.org/docs" target="_blank" rel="noopener noreferrer" title="API de TMDB: documentación oficial">API de TMDB</a></dd></div>
             <div><dt>VERSIÓN</dt><dd>1.1.0</dd></div>
-            <div><dt>TECNOLOGÍAS</dt><dd><div class="project-techs"><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/html5.svg" alt="" width="14" height="14" loading="lazy">HTML</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/css3.svg" alt="" width="14" height="14" loading="lazy">CSS</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/javascript.svg" alt="" width="14" height="14" loading="lazy">JavaScript</span></div></dd></div>
+            <div><dt>TECNOLOGÍAS</dt><dd><div class="project-techs"><a class="tech-tag" href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank" rel="noopener noreferrer" title="HTML en MDN"><img class="tech-logo" src="../assets/icons/tech/html5.svg" alt="" width="14" height="14" loading="lazy">HTML<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a><a class="tech-tag" href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer" title="CSS en MDN"><img class="tech-logo" src="../assets/icons/tech/css3.svg" alt="" width="14" height="14" loading="lazy">CSS<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a><a class="tech-tag" href="https://developer.mozilla.org/es/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" title="JavaScript en MDN"><img class="tech-logo" src="../assets/icons/tech/javascript.svg" alt="" width="14" height="14" loading="lazy">JavaScript<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a></div></dd></div>
           </dl>
         </aside>
       </div>
@@ -257,7 +258,7 @@
         <div class="proj-text mw2-reveal mw2-delay-1">
           <span class="section-tag">// 03</span>
           <h2 class="proj-h2" id="bloque-3">CONSUMIR UNA API</h2>
-          <p>Reating no guarda ninguna película: pide todo a la API de TMDB cuando hace falta. Lo que se ve en pantalla se arma en el navegador con JavaScript a partir de las respuestas.</p>
+          <p>Reating no guarda ninguna película: pide todo a la <a class="term" href="https://developer.themoviedb.org/docs" target="_blank" rel="noopener noreferrer" title="API de TMDB: documentación oficial">API de TMDB</a> cuando hace falta. Lo que se ve en pantalla se arma en el navegador con JavaScript a partir de las respuestas.</p>
         </div>
       </div>
     </section>
@@ -305,7 +306,7 @@
     </section>
 
     <!-- ===================================================================
-         PARTICIPANTES — una card por persona (ver css/proyecto.css?v=4 §7 para agregar o quitar).
+         PARTICIPANTES — se dibujan desde js/participantes.js (registro global). Para agregar o quitar, edita data-team.
          =================================================================== -->
     <section class="proj-section" id="participantes" aria-labelledby="participantes-titulo">
       <div class="proj-wrap">
@@ -314,17 +315,7 @@
           <h2 class="section-title mw2-reveal mw2-delay-1" id="participantes-titulo" data-decipher>PARTICIPANTES</h2>
           <div class="section-line mw2-reveal mw2-delay-2"></div>
         </div>
-        <ul class="team-grid">
-          <li>
-            <a class="tile team-card mw2-reveal" href="https://github.com/xBRUCAPOO" target="_blank" rel="noopener noreferrer"
-               aria-label="Bruca (@xBRUCAPOO), perfil de GitHub (se abre en una pestaña nueva)">
-              <div class="team-avatar"><img src="../assets/icons/icon-512.png" alt="" width="74" height="74" loading="lazy" decoding="async"></div>
-              <p class="team-name">Bruca</p>
-              <p class="team-handle">@xBRUCAPOO</p>
-              <p class="team-role">Diseño y desarrollo completo</p>
-            </a>
-          </li>
-        </ul>
+        <ul class="team-grid" data-team="bruca|Diseño y desarrollo completo"></ul>
       </div>
     </section>
 

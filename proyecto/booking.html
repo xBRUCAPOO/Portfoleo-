@@ -59,9 +59,10 @@
 
   <!-- Estilos: global + de esta página -->
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/proyecto.css?v=4">
+  <link rel="stylesheet" href="../css/proyecto.css?v=12">
 
   <!-- Scripts: global primero, después el de esta página -->
+  <script src="../js/participantes.js" defer></script>
   <script src="../js/script.js" defer></script>
   <script src="../js/proyecto.js?v=4" defer></script>
 </head>
@@ -106,7 +107,7 @@
     <!-- ===================================================================
          PORTADA — imagen de fondo con degradado (se desvanece hacia abajo) + icono y nombre.
          La imagen de fondo es booking/banner.webp (1600x640). Para cambiarla, reemplaza ese
-         archivo por tu imagen con el mismo nombre (ver css/proyecto.css?v=4 §2).
+         archivo por tu imagen con el mismo nombre (ver css/proyecto.css?v=12 §2).
          =================================================================== -->
     <section class="proj-hero" aria-labelledby="proj-title">
       <img class="proj-hero-bg" src="../assets/img/projects/booking/banner.webp" alt="" width="1600" height="640" fetchpriority="high" decoding="async">
@@ -122,14 +123,14 @@
           </div>
         </div>
         <p class="proj-tag mw2-reveal mw2-delay-3">[ Gestor De Estudio ]</p>
-        <div class="project-techs mw2-reveal mw2-delay-4"><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/html5.svg" alt="" width="14" height="14" loading="lazy">HTML</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/css3.svg" alt="" width="14" height="14" loading="lazy">CSS</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/javascript.svg" alt="" width="14" height="14" loading="lazy">JavaScript</span></div>
+        <div class="project-techs mw2-reveal mw2-delay-4"><a class="tech-tag" href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank" rel="noopener noreferrer" title="HTML en MDN"><img class="tech-logo" src="../assets/icons/tech/html5.svg" alt="" width="14" height="14" loading="lazy">HTML<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a><a class="tech-tag" href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer" title="CSS en MDN"><img class="tech-logo" src="../assets/icons/tech/css3.svg" alt="" width="14" height="14" loading="lazy">CSS<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a><a class="tech-tag" href="https://developer.mozilla.org/es/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" title="JavaScript en MDN"><img class="tech-logo" src="../assets/icons/tech/javascript.svg" alt="" width="14" height="14" loading="lazy">JavaScript<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a></div>
       </div>
     </section>
 
     <!-- ===================================================================
          GALERÍA — carrusel de capturas (js/proyecto.js?v=4). Las imágenes son las de ejemplo
-         booking/captura-1.webp … captura-4.webp: reemplázalas por tus capturas con el MISMO nombre.
-         Para agregar una más, copia un <li class="carousel-slide"> y su miniatura (y cambia "de 4").
+         booking/captura-1.webp … captura-5.webp: reemplázalas por tus capturas con el MISMO nombre.
+         Para agregar una más, copia un <li class="carousel-slide"> y su miniatura (y cambia "de 5").
          =================================================================== -->
     <section class="proj-section" id="galeria" aria-labelledby="galeria-titulo">
       <div class="proj-wrap">
@@ -142,36 +143,42 @@
         <div class="carousel mw2-reveal" role="group" aria-roledescription="carrusel" aria-label="Capturas de Booking">
           <div class="carousel-viewport">
             <ul class="carousel-track" tabindex="0" aria-label="Capturas (usa las flechas ← → para cambiar)">
-            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="1 de 4">
+            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="1 de 5">
               <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Booking, captura 1">
                 <img src="../assets/img/projects/booking/captura-1.webp" alt="Booking: la pantalla de inicio con materias y tareas" width="1280" height="720" decoding="async">
               </button>
             </li>
-            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="2 de 4">
+            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="2 de 5">
               <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Booking, captura 2">
-                <img src="../assets/img/projects/booking/captura-2.webp" alt="Booking: captura 2" width="1280" height="720" loading="lazy" decoding="async">
+                <img src="../assets/img/projects/booking/captura-2.webp" alt="Booking: la pantalla de inicio completa, con tareas pendientes, calendario y próximas pruebas" width="1280" height="720" loading="lazy" decoding="async">
               </button>
             </li>
-            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="3 de 4">
+            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="3 de 5">
               <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Booking, captura 3">
-                <img src="../assets/img/projects/booking/captura-3.webp" alt="Booking: captura 3" width="1280" height="720" loading="lazy" decoding="async">
+                <img src="../assets/img/projects/booking/captura-3.webp" alt="Booking: la sección de horarios con el resumen de la semana" width="1280" height="720" loading="lazy" decoding="async">
               </button>
             </li>
-            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="4 de 4">
+            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="4 de 5">
               <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Booking, captura 4">
-                <img src="../assets/img/projects/booking/captura-4.webp" alt="Booking: captura 4" width="1280" height="720" loading="lazy" decoding="async">
+                <img src="../assets/img/projects/booking/captura-4.webp" alt="Booking: la versión para celular, con el menú y la pantalla de inicio" width="1280" height="720" loading="lazy" decoding="async">
+              </button>
+            </li>
+            <li class="carousel-slide" aria-roledescription="diapositiva" aria-label="5 de 5">
+              <button class="zoom" type="button" data-zoom aria-label="Ampliar imagen: Booking, captura 5">
+                <img src="../assets/img/projects/booking/captura-5.webp" alt="Booking: el temporizador de CuantoFalta? con el tiempo que falta para salir y el próximo recreo" width="1280" height="720" loading="lazy" decoding="async">
               </button>
             </li>
             </ul>
             <button class="carousel-btn carousel-prev" type="button" aria-label="Captura anterior"><span class="material-symbols-outlined" aria-hidden="true">chevron_left</span></button>
             <button class="carousel-btn carousel-next" type="button" aria-label="Captura siguiente"><span class="material-symbols-outlined" aria-hidden="true">chevron_right</span></button>
-            <span class="carousel-count" aria-hidden="true">1 / 4</span>
+            <span class="carousel-count" aria-hidden="true">1 / 5</span>
           </div>
           <ul class="carousel-thumbs">
             <li><button type="button" aria-label="Ir a la captura 1"><img src="../assets/img/projects/booking/captura-1.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button></li>
             <li><button type="button" aria-label="Ir a la captura 2"><img src="../assets/img/projects/booking/captura-2.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button></li>
             <li><button type="button" aria-label="Ir a la captura 3"><img src="../assets/img/projects/booking/captura-3.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button></li>
             <li><button type="button" aria-label="Ir a la captura 4"><img src="../assets/img/projects/booking/captura-4.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button></li>
+            <li><button type="button" aria-label="Ir a la captura 5"><img src="../assets/img/projects/booking/captura-5.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></button></li>
           </ul>
         </div>
       </div>
@@ -198,7 +205,7 @@
             <div><dt>EQUIPO</dt><dd>Yo y unos amigos</dd></div>
             <div><dt>ESTADO</dt><dd>En desarrollo</dd></div>
             <div><dt>PERÍODO</dt><dd>Desde Jun 2026</dd></div>
-            <div><dt>TECNOLOGÍAS</dt><dd><div class="project-techs"><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/html5.svg" alt="" width="14" height="14" loading="lazy">HTML</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/css3.svg" alt="" width="14" height="14" loading="lazy">CSS</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/javascript.svg" alt="" width="14" height="14" loading="lazy">JavaScript</span></div></dd></div>
+            <div><dt>TECNOLOGÍAS</dt><dd><div class="project-techs"><a class="tech-tag" href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank" rel="noopener noreferrer" title="HTML en MDN"><img class="tech-logo" src="../assets/icons/tech/html5.svg" alt="" width="14" height="14" loading="lazy">HTML<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a><a class="tech-tag" href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer" title="CSS en MDN"><img class="tech-logo" src="../assets/icons/tech/css3.svg" alt="" width="14" height="14" loading="lazy">CSS<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a><a class="tech-tag" href="https://developer.mozilla.org/es/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" title="JavaScript en MDN"><img class="tech-logo" src="../assets/icons/tech/javascript.svg" alt="" width="14" height="14" loading="lazy">JavaScript<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a></div></dd></div>
           </dl>
         </aside>
       </div>
@@ -295,7 +302,7 @@
     </section>
 
     <!-- ===================================================================
-         PARTICIPANTES — una card por persona (ver css/proyecto.css?v=4 §7 para agregar o quitar).
+         PARTICIPANTES — se dibujan desde js/participantes.js (registro global). Para agregar o quitar, edita data-team.
          =================================================================== -->
     <section class="proj-section" id="participantes" aria-labelledby="participantes-titulo">
       <div class="proj-wrap">
@@ -304,35 +311,7 @@
           <h2 class="section-title mw2-reveal mw2-delay-1" id="participantes-titulo" data-decipher>PARTICIPANTES</h2>
           <div class="section-line mw2-reveal mw2-delay-2"></div>
         </div>
-        <ul class="team-grid">
-          <li>
-            <a class="tile team-card mw2-reveal" href="https://github.com/xBRUCAPOO" target="_blank" rel="noopener noreferrer"
-               aria-label="Bruca (@xBRUCAPOO), perfil de GitHub (se abre en una pestaña nueva)">
-              <div class="team-avatar"><img src="../assets/icons/icon-512.png" alt="" width="74" height="74" loading="lazy" decoding="async"></div>
-              <p class="team-name">Bruca</p>
-              <p class="team-handle">@xBRUCAPOO</p>
-              <p class="team-role">Desarrollo</p>
-            </a>
-          </li>
-          <!-- PARTICIPANTE PENDIENTE: reemplaza el nombre, el usuario y el rol (o borra esta card) -->
-          <li>
-            <div class="tile team-card is-pending mw2-reveal">
-              <div class="team-avatar" aria-hidden="true"><span class="team-avatar-q">?</span></div>
-              <p class="team-name">NOMBRE PENDIENTE</p>
-              <p class="team-handle">// por confirmar</p>
-              <p class="team-role">Amigo/a del curso que desarrolla Booking</p>
-            </div>
-          </li>
-          <!-- PARTICIPANTE PENDIENTE: reemplaza el nombre, el usuario y el rol (o borra esta card) -->
-          <li>
-            <div class="tile team-card is-pending mw2-reveal">
-              <div class="team-avatar" aria-hidden="true"><span class="team-avatar-q">?</span></div>
-              <p class="team-name">NOMBRE PENDIENTE</p>
-              <p class="team-handle">// por confirmar</p>
-              <p class="team-role">Amigo/a del curso que desarrolla Booking</p>
-            </div>
-          </li>
-        </ul>
+        <ul class="team-grid" data-team="bruca|Desarrollo; amigo-naranja|Amigo/a del curso que desarrolla Booking; amigo-cian|Amigo/a del curso que desarrolla Booking"></ul>
       </div>
     </section>
 

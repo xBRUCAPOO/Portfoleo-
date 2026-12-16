@@ -45,6 +45,23 @@
 .proj-text p { margin-bottom: 1.2rem; font-size: 1.08rem; line-height: 1.85; color: var(--text-muted); }
 .proj-text p:last-child { margin-bottom: 0; }
 .proj-text a { color: var(--accent-text); }
+
+/* Términos técnicos clicables (Cloudflare Pages, PWA, MySQL...): llevan a su web oficial o a una
+   explicación. Conservan el color del texto que los rodea y se marcan con subrayado punteado rojo.
+   CÓMO USARLO: <a class="term" href="..." target="_blank" rel="noopener noreferrer" title="...">Término</a> */
+a.term {
+  color: inherit;
+  text-decoration: underline dotted var(--accent-text);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+  transition: color var(--dur), text-decoration-color var(--dur);
+}
+a.term:hover, a.term:focus-visible {
+  color: var(--accent-bright);
+  text-decoration-style: solid;
+  text-decoration-color: var(--accent-bright);
+}
 .proj-text .section-tag { text-align: left; }
 
 /* Botones de imagen (abren el visor): sin aspecto de botón */
@@ -435,7 +452,7 @@
                   grises hasta que tengan dueño.
                   Ejemplo para dar a un amigo su color:
                   <a class="tile team-card" style="--person-color: #ff8a00" ...>
-   CÓMO AGREGAR UNO: copia un <li class="tile team-card"> y cambia nombre, usuario, rol e imagen.
+   CÓMO AGREGAR UNO: ya no se copian tarjetas; las personas se definen en js/participantes.js y cada página las llama con data-team.
                   Las cards con la clase is-pending (borde punteado y "?") son marcadores:
                   reemplázalas por los datos reales de la persona.
    ===================================================================== */
@@ -474,13 +491,20 @@
   border-radius: 50%;
   box-shadow: 0 0 24px var(--person-glow);
 }
-.team-avatar img { width: 74px; height: 74px; object-fit: contain; }
-.team-avatar-q { font-family: var(--font-hud); font-size: 2.2rem; color: var(--text-muted); }
+/* Avatar con letras en SVG (js/participantes.js): mantiene el círculo con el borde del color de la persona */
+.team-avatar.is-icon { background: #0a0a0a; }
+.team-icon { display: block; width: 100%; height: 100%; }
+.team-avatar-letter { font-family: var(--font-hud); font-size: 2.6rem; line-height: 1; color: var(--person-bright); text-shadow: 0 0 14px var(--person-glow); }
 .team-name { font-family: var(--font-hud); font-size: 0.95rem; letter-spacing: 0.1em; color: var(--white); }
 .team-handle { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; color: var(--person-bright); }
 .team-role { font-size: 1rem; line-height: 1.4; color: var(--text-muted); }
 .team-card.is-pending { background: transparent; border-style: dashed; }
+/* Tarjeta «por confirmar» con color propio (viene de js/participantes.js): sigue punteada pero toma su color */
+.team-card.is-pending.has-color { border-color: color-mix(in srgb, var(--person-color) 55%, transparent); }
+.team-card.is-pending.has-color .team-avatar { box-shadow: 0 0 18px var(--person-glow); }
+.team-card.is-pending.has-color .team-name { color: var(--white); }
 .team-card.is-pending .team-avatar { border-style: dashed; box-shadow: none; }
+.team-card.is-pending:not(.has-color) .team-avatar-letter { color: var(--text-muted); text-shadow: none; }
 .team-card.is-pending .team-name { color: var(--text-muted); }
 
 

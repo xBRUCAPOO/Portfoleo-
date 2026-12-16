@@ -59,9 +59,10 @@
 
   <!-- Estilos: global + de esta página -->
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/proyecto.css?v=4">
+  <link rel="stylesheet" href="../css/proyecto.css?v=12">
 
   <!-- Scripts: global primero, después el de esta página -->
+  <script src="../js/participantes.js" defer></script>
   <script src="../js/script.js" defer></script>
   <script src="../js/proyecto.js?v=4" defer></script>
 </head>
@@ -106,7 +107,7 @@
     <!-- ===================================================================
          PORTADA — imagen de fondo con degradado (se desvanece hacia abajo) + icono y nombre.
          La imagen de fondo es medebe/banner.webp (1600x640). Para cambiarla, reemplaza ese
-         archivo por tu imagen con el mismo nombre (ver css/proyecto.css?v=4 §2).
+         archivo por tu imagen con el mismo nombre (ver css/proyecto.css?v=12 §2).
          =================================================================== -->
     <section class="proj-hero" aria-labelledby="proj-title">
       <img class="proj-hero-bg" src="../assets/img/projects/medebe/banner.webp" alt="" width="1600" height="640" fetchpriority="high" decoding="async">
@@ -122,7 +123,7 @@
           </div>
         </div>
         <p class="proj-tag mw2-reveal mw2-delay-3">[ Control De Deudas ]</p>
-        <div class="project-techs mw2-reveal mw2-delay-4"><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/html5.svg" alt="" width="14" height="14" loading="lazy">HTML</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/css3.svg" alt="" width="14" height="14" loading="lazy">CSS</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/javascript.svg" alt="" width="14" height="14" loading="lazy">JavaScript</span></div>
+        <div class="project-techs mw2-reveal mw2-delay-4"><a class="tech-tag" href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank" rel="noopener noreferrer" title="HTML en MDN"><img class="tech-logo" src="../assets/icons/tech/html5.svg" alt="" width="14" height="14" loading="lazy">HTML<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a><a class="tech-tag" href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer" title="CSS en MDN"><img class="tech-logo" src="../assets/icons/tech/css3.svg" alt="" width="14" height="14" loading="lazy">CSS<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a><a class="tech-tag" href="https://developer.mozilla.org/es/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" title="JavaScript en MDN"><img class="tech-logo" src="../assets/icons/tech/javascript.svg" alt="" width="14" height="14" loading="lazy">JavaScript<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a></div>
       </div>
     </section>
 
@@ -187,7 +188,7 @@
           <h2 class="proj-h2 mw2-reveal mw2-delay-1" id="descripcion-titulo">SOBRE MEDEBE</h2>
           <p class="proj-lead mw2-reveal mw2-delay-2">MeDebe es una aplicación web de uso personal para llevar el control de dos cosas: el dinero de una recompensa que depende de las notas del colegio y las deudas con otras personas.</p>
           <p class="mw2-reveal">Se divide en dos módulos. El Control Académico lleva el saldo de una recompensa económica que depende de las calificaciones, con sus ingresos, retiros e historial. Los Perfiles permiten registrar deudas con personas, cada una con su propio saldo y su propio historial.</p>
-          <p class="mw2-reveal">Está pensada para usarse desde el celular: es una web que se puede instalar como aplicación (PWA) y que corre completa sobre Cloudflare, sin servidores propios y sin pagar facturación.</p>
+          <p class="mw2-reveal">Está pensada para usarse desde el celular: es una web que se puede instalar como aplicación (<a class="term" href="https://developer.mozilla.org/es/docs/Web/Progressive_web_apps" target="_blank" rel="noopener noreferrer" title="Qué es una PWA (MDN)">PWA</a>) y que corre completa sobre <a class="term" href="https://www.cloudflare.com/" target="_blank" rel="noopener noreferrer" title="Sitio oficial de Cloudflare">Cloudflare</a>, sin servidores propios y sin pagar facturación.</p>
           <ul class="proj-features mw2-reveal">
             <li><strong>CONTROL ACADÉMICO</strong><span>Saldo de la recompensa, ingresos y retiros con su nota, y un historial de todos los movimientos.</span></li>
             <li><strong>PERFILES DE DEUDAS</strong><span>Cada persona tiene su perfil, con saldo, estadísticas e historial propios.</span></li>
@@ -201,12 +202,12 @@
         <aside class="proj-facts mw2-reveal mw2-delay-2" aria-label="Ficha del proyecto">
           <p class="proj-facts-title">// FICHA</p>
           <dl>
-            <div><dt>TIPO</dt><dd>App web instalable (PWA)</dd></div>
+            <div><dt>TIPO</dt><dd><a class="term" href="https://developer.mozilla.org/es/docs/Web/Progressive_web_apps" target="_blank" rel="noopener noreferrer" title="Qué es una PWA (MDN)">App web instalable (PWA)</a></dd></div>
             <div><dt>CONTEXTO</dt><dd>Uso personal</dd></div>
             <div><dt>EQUIPO</dt><dd>1 persona</dd></div>
             <div><dt>PERÍODO</dt><dd>Jun – Nov 2026</dd></div>
-            <div><dt>ALOJAMIENTO</dt><dd>Cloudflare Pages + D1</dd></div>
-            <div><dt>TECNOLOGÍAS</dt><dd><div class="project-techs"><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/html5.svg" alt="" width="14" height="14" loading="lazy">HTML</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/css3.svg" alt="" width="14" height="14" loading="lazy">CSS</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/javascript.svg" alt="" width="14" height="14" loading="lazy">JavaScript</span></div></dd></div>
+            <div><dt>ALOJAMIENTO</dt><dd><a class="term" href="https://pages.cloudflare.com/" target="_blank" rel="noopener noreferrer" title="Cloudflare Pages: sitio oficial">Cloudflare Pages</a> + <a class="term" href="https://developers.cloudflare.com/d1/" target="_blank" rel="noopener noreferrer" title="Cloudflare D1: documentación oficial">D1</a></dd></div>
+            <div><dt>TECNOLOGÍAS</dt><dd><div class="project-techs"><a class="tech-tag" href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank" rel="noopener noreferrer" title="HTML en MDN"><img class="tech-logo" src="../assets/icons/tech/html5.svg" alt="" width="14" height="14" loading="lazy">HTML<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a><a class="tech-tag" href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer" title="CSS en MDN"><img class="tech-logo" src="../assets/icons/tech/css3.svg" alt="" width="14" height="14" loading="lazy">CSS<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a><a class="tech-tag" href="https://developer.mozilla.org/es/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" title="JavaScript en MDN"><img class="tech-logo" src="../assets/icons/tech/javascript.svg" alt="" width="14" height="14" loading="lazy">JavaScript<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a></div></dd></div>
           </dl>
         </aside>
       </div>
@@ -256,7 +257,7 @@
         <div class="proj-text mw2-reveal mw2-delay-1">
           <span class="section-tag">// 03</span>
           <h2 class="proj-h2" id="bloque-3">BACKEND EN CLOUDFLARE</h2>
-          <p>No hay un servidor tradicional: el frontend se sirve con Cloudflare Pages, la API son Pages Functions (rutas /api/...) y los datos viven en Cloudflare D1.</p>
+          <p>No hay un servidor tradicional: el frontend se sirve con <a class="term" href="https://pages.cloudflare.com/" target="_blank" rel="noopener noreferrer" title="Cloudflare Pages: sitio oficial">Cloudflare Pages</a>, la API son <a class="term" href="https://developers.cloudflare.com/pages/functions/" target="_blank" rel="noopener noreferrer" title="Pages Functions: documentación oficial">Pages Functions</a> (rutas /api/...) y los datos viven en <a class="term" href="https://developers.cloudflare.com/d1/" target="_blank" rel="noopener noreferrer" title="Cloudflare D1: documentación oficial">Cloudflare D1</a>.</p>
           <p>Las fotos adjuntas se guardan dentro de la propia base de datos y el frontend valida que pesen menos de 700 KB antes de subirlas.</p>
         </div>
       </div>
@@ -305,7 +306,7 @@
     </section>
 
     <!-- ===================================================================
-         PARTICIPANTES — una card por persona (ver css/proyecto.css?v=4 §7 para agregar o quitar).
+         PARTICIPANTES — se dibujan desde js/participantes.js (registro global). Para agregar o quitar, edita data-team.
          =================================================================== -->
     <section class="proj-section" id="participantes" aria-labelledby="participantes-titulo">
       <div class="proj-wrap">
@@ -314,17 +315,7 @@
           <h2 class="section-title mw2-reveal mw2-delay-1" id="participantes-titulo" data-decipher>PARTICIPANTES</h2>
           <div class="section-line mw2-reveal mw2-delay-2"></div>
         </div>
-        <ul class="team-grid">
-          <li>
-            <a class="tile team-card mw2-reveal" href="https://github.com/xBRUCAPOO" target="_blank" rel="noopener noreferrer"
-               aria-label="Bruca (@xBRUCAPOO), perfil de GitHub (se abre en una pestaña nueva)">
-              <div class="team-avatar"><img src="../assets/icons/icon-512.png" alt="" width="74" height="74" loading="lazy" decoding="async"></div>
-              <p class="team-name">Bruca</p>
-              <p class="team-handle">@xBRUCAPOO</p>
-              <p class="team-role">Diseño y desarrollo completo</p>
-            </a>
-          </li>
-        </ul>
+        <ul class="team-grid" data-team="bruca|Diseño y desarrollo completo"></ul>
       </div>
     </section>
 

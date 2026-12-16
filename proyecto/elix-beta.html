@@ -59,9 +59,10 @@
 
   <!-- Estilos: global + de esta página -->
   <link rel="stylesheet" href="../css/styles.css">
-  <link rel="stylesheet" href="../css/proyecto.css?v=4">
+  <link rel="stylesheet" href="../css/proyecto.css?v=12">
 
   <!-- Scripts: global primero, después el de esta página -->
+  <script src="../js/participantes.js" defer></script>
   <script src="../js/script.js" defer></script>
   <script src="../js/proyecto.js?v=4" defer></script>
 </head>
@@ -106,7 +107,7 @@
     <!-- ===================================================================
          PORTADA — imagen de fondo con degradado (se desvanece hacia abajo) + icono y nombre.
          La imagen de fondo es elix-beta/banner.webp (1600x640). Para cambiarla, reemplaza ese
-         archivo por tu imagen con el mismo nombre (ver css/proyecto.css?v=4 §2).
+         archivo por tu imagen con el mismo nombre (ver css/proyecto.css?v=12 §2).
          =================================================================== -->
     <section class="proj-hero" aria-labelledby="proj-title">
       <img class="proj-hero-bg" src="../assets/img/projects/elix-beta/banner.webp" alt="" width="1600" height="640" fetchpriority="high" decoding="async">
@@ -122,7 +123,7 @@
           </div>
         </div>
         <p class="proj-tag mw2-reveal mw2-delay-3">[ Red Social ]</p>
-        <div class="project-techs mw2-reveal mw2-delay-4"><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/python.webp" alt="" width="14" height="14" loading="lazy">Python</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/flet.webp" alt="" width="14" height="14" loading="lazy">Python - Flet</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/mysql.webp" alt="" width="14" height="14" loading="lazy">MySQL</span></div>
+        <div class="project-techs mw2-reveal mw2-delay-4"><a class="tech-tag" href="https://www.python.org/" target="_blank" rel="noopener noreferrer" title="Sitio oficial de Python"><img class="tech-logo" src="../assets/icons/tech/python.webp" alt="" width="14" height="14" loading="lazy">Python<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a><a class="tech-tag" href="https://flet.dev/" target="_blank" rel="noopener noreferrer" title="Sitio oficial de Flet"><img class="tech-logo" src="../assets/icons/tech/flet.webp" alt="" width="14" height="14" loading="lazy">Python - Flet<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a><a class="tech-tag" href="https://www.mysql.com/" target="_blank" rel="noopener noreferrer" title="Sitio oficial de MySQL"><img class="tech-logo" src="../assets/icons/tech/mysql.webp" alt="" width="14" height="14" loading="lazy">MySQL<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a></div>
       </div>
     </section>
 
@@ -185,8 +186,8 @@
         <div class="proj-text">
           <span class="section-tag mw2-reveal" data-decipher>// DESCRIPCIÓN</span>
           <h2 class="proj-h2 mw2-reveal mw2-delay-1" id="descripcion-titulo">SOBRE ÉLIX - BETA</h2>
-          <p class="proj-lead mw2-reveal mw2-delay-2">ÉLIX es una mini red social que programé en Python con Flet junto a 2 amigos para una feria de ciencias.</p>
-          <p class="mw2-reveal">Esta es la primera versión. La <a href="elix.html">versión actual de ÉLIX</a> se rehízo como web con HTML, CSS, JavaScript, Node.js, Express, Socket.IO y MySQL.</p>
+          <p class="proj-lead mw2-reveal mw2-delay-2">ÉLIX es una mini red social que programé en <a class="term" href="https://www.python.org/" target="_blank" rel="noopener noreferrer" title="Sitio oficial de Python">Python</a> con <a class="term" href="https://flet.dev/" target="_blank" rel="noopener noreferrer" title="Sitio oficial de Flet">Flet</a> junto a 2 amigos para una feria de ciencias.</p>
+          <p class="mw2-reveal">Esta es la primera versión. La <a href="elix.html">versión actual de ÉLIX</a> se rehízo como web con <a class="term" href="https://developer.mozilla.org/es/docs/Web/HTML" target="_blank" rel="noopener noreferrer" title="HTML en MDN">HTML</a>, <a class="term" href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer" title="CSS en MDN">CSS</a>, <a class="term" href="https://developer.mozilla.org/es/docs/Web/JavaScript" target="_blank" rel="noopener noreferrer" title="JavaScript en MDN">JavaScript</a>, <a class="term" href="https://nodejs.org/es" target="_blank" rel="noopener noreferrer" title="Sitio oficial de Node.js">Node.js</a>, <a class="term" href="https://expressjs.com/es/" target="_blank" rel="noopener noreferrer" title="Sitio oficial de Express">Express</a>, <a class="term" href="https://socket.io/" target="_blank" rel="noopener noreferrer" title="Sitio oficial de Socket.IO">Socket.IO</a> y <a class="term" href="https://www.mysql.com/" target="_blank" rel="noopener noreferrer" title="Sitio oficial de MySQL">MySQL</a>.</p>
           <p class="mw2-reveal">Fue un proyecto para aprender haciendo: juntar en una sola aplicación la interfaz, la lógica en Python y una base de datos MySQL, y presentarlo en una feria de ciencias.</p>
           <p class="mw2-reveal">Fue el proyecto con el que más me metí en Python con Flet, la librería que hoy es una de mis herramientas principales.</p>
         </div>
@@ -197,7 +198,7 @@
             <div><dt>TIPO</dt><dd>Red social</dd></div>
             <div><dt>CONTEXTO</dt><dd>Feria de ciencias</dd></div>
             <div><dt>EQUIPO</dt><dd>3 personas (yo y 2 amigos)</dd></div>
-            <div><dt>TECNOLOGÍAS</dt><dd><div class="project-techs"><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/python.webp" alt="" width="14" height="14" loading="lazy">Python</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/flet.webp" alt="" width="14" height="14" loading="lazy">Python - Flet</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/mysql.webp" alt="" width="14" height="14" loading="lazy">MySQL</span></div></dd></div>
+            <div><dt>TECNOLOGÍAS</dt><dd><div class="project-techs"><a class="tech-tag" href="https://www.python.org/" target="_blank" rel="noopener noreferrer" title="Sitio oficial de Python"><img class="tech-logo" src="../assets/icons/tech/python.webp" alt="" width="14" height="14" loading="lazy">Python<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a><a class="tech-tag" href="https://flet.dev/" target="_blank" rel="noopener noreferrer" title="Sitio oficial de Flet"><img class="tech-logo" src="../assets/icons/tech/flet.webp" alt="" width="14" height="14" loading="lazy">Python - Flet<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a><a class="tech-tag" href="https://www.mysql.com/" target="_blank" rel="noopener noreferrer" title="Sitio oficial de MySQL"><img class="tech-logo" src="../assets/icons/tech/mysql.webp" alt="" width="14" height="14" loading="lazy">MySQL<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a></div></dd></div>
           </dl>
         </aside>
       </div>
@@ -230,7 +231,7 @@
         <div class="proj-text mw2-reveal mw2-delay-1">
           <span class="section-tag">// 02</span>
           <h2 class="proj-h2" id="bloque-2">PYTHON + FLET</h2>
-          <p>Flet es una librería de Python que permite armar la interfaz de una aplicación —pantallas, botones, formularios, listas— escribiendo únicamente Python, sin HTML ni CSS.</p>
+          <p><a class="term" href="https://flet.dev/" target="_blank" rel="noopener noreferrer" title="Sitio oficial de Flet">Flet</a> es una librería de <a class="term" href="https://www.python.org/" target="_blank" rel="noopener noreferrer" title="Sitio oficial de Python">Python</a> que permite armar la interfaz de una aplicación —pantallas, botones, formularios, listas— escribiendo únicamente Python, sin HTML ni CSS.</p>
           <p>Así, toda ÉLIX, desde lo que se ve en pantalla hasta el código que la maneja, está escrita en el mismo lenguaje.</p>
         </div>
       </div>
@@ -247,7 +248,7 @@
         <div class="proj-text mw2-reveal mw2-delay-1">
           <span class="section-tag">// 03</span>
           <h2 class="proj-h2" id="bloque-3">BASE DE DATOS MYSQL</h2>
-          <p>La información de la aplicación se guarda en una base de datos MySQL: así los datos no se pierden al cerrar el programa y todos los usuarios consultan la misma fuente.</p>
+          <p>La información de la aplicación se guarda en una base de datos <a class="term" href="https://www.mysql.com/" target="_blank" rel="noopener noreferrer" title="Sitio oficial de MySQL">MySQL</a>: así los datos no se pierden al cerrar el programa y todos los usuarios consultan la misma fuente.</p>
           <p>Diseñar bien las tablas y sus relaciones es lo que permite que el resto de la aplicación funcione de forma ordenada.</p>
         </div>
       </div>
@@ -265,13 +266,13 @@
           <div class="section-line mw2-reveal mw2-delay-2"></div>
         </div>
         <div class="tech-card mw2-reveal">
-          <div class="project-techs"><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/python.webp" alt="" width="14" height="14" loading="lazy">Python</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/flet.webp" alt="" width="14" height="14" loading="lazy">Python - Flet</span><span class="tech-tag"><img class="tech-logo" src="../assets/icons/tech/mysql.webp" alt="" width="14" height="14" loading="lazy">MySQL</span></div>
+          <div class="project-techs"><a class="tech-tag" href="https://www.python.org/" target="_blank" rel="noopener noreferrer" title="Sitio oficial de Python"><img class="tech-logo" src="../assets/icons/tech/python.webp" alt="" width="14" height="14" loading="lazy">Python<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a><a class="tech-tag" href="https://flet.dev/" target="_blank" rel="noopener noreferrer" title="Sitio oficial de Flet"><img class="tech-logo" src="../assets/icons/tech/flet.webp" alt="" width="14" height="14" loading="lazy">Python - Flet<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a><a class="tech-tag" href="https://www.mysql.com/" target="_blank" rel="noopener noreferrer" title="Sitio oficial de MySQL"><img class="tech-logo" src="../assets/icons/tech/mysql.webp" alt="" width="14" height="14" loading="lazy">MySQL<span class="material-symbols-outlined text-icon" aria-hidden="true">open_in_new</span></a></div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         PARTICIPANTES — una card por persona (ver css/proyecto.css?v=4 §7 para agregar o quitar).
+         PARTICIPANTES — se dibujan desde js/participantes.js (registro global). Para agregar o quitar, edita data-team.
          =================================================================== -->
     <section class="proj-section" id="participantes" aria-labelledby="participantes-titulo">
       <div class="proj-wrap">
@@ -280,35 +281,7 @@
           <h2 class="section-title mw2-reveal mw2-delay-1" id="participantes-titulo" data-decipher>PARTICIPANTES</h2>
           <div class="section-line mw2-reveal mw2-delay-2"></div>
         </div>
-        <ul class="team-grid">
-          <li>
-            <a class="tile team-card mw2-reveal" href="https://github.com/xBRUCAPOO" target="_blank" rel="noopener noreferrer"
-               aria-label="Bruca (@xBRUCAPOO), perfil de GitHub (se abre en una pestaña nueva)">
-              <div class="team-avatar"><img src="../assets/icons/icon-512.png" alt="" width="74" height="74" loading="lazy" decoding="async"></div>
-              <p class="team-name">Bruca</p>
-              <p class="team-handle">@xBRUCAPOO</p>
-              <p class="team-role">Programación en Python con Flet</p>
-            </a>
-          </li>
-          <!-- PARTICIPANTE PENDIENTE: reemplaza el nombre, el usuario y el rol (o borra esta card) -->
-          <li>
-            <div class="tile team-card is-pending mw2-reveal">
-              <div class="team-avatar" aria-hidden="true"><span class="team-avatar-q">?</span></div>
-              <p class="team-name">NOMBRE PENDIENTE</p>
-              <p class="team-handle">// por confirmar</p>
-              <p class="team-role">Amigo/a que programó ÉLIX conmigo</p>
-            </div>
-          </li>
-          <!-- PARTICIPANTE PENDIENTE: reemplaza el nombre, el usuario y el rol (o borra esta card) -->
-          <li>
-            <div class="tile team-card is-pending mw2-reveal">
-              <div class="team-avatar" aria-hidden="true"><span class="team-avatar-q">?</span></div>
-              <p class="team-name">NOMBRE PENDIENTE</p>
-              <p class="team-handle">// por confirmar</p>
-              <p class="team-role">Amigo/a que programó ÉLIX conmigo</p>
-            </div>
-          </li>
-        </ul>
+        <ul class="team-grid" data-team="bruca|Programación en Python con Flet; amigo-azul|Amigo/a que programó ÉLIX conmigo; amigo-verde|Amigo/a que programó ÉLIX conmigo"></ul>
       </div>
     </section>
 
